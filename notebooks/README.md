@@ -1,28 +1,30 @@
 # Interactive examples
 
+For the same 17 topics in MATLAB, see the [illustrated walkthroughs](../examples/matlab/README.md). Each guide includes MATLAB code and a check on the output.
+
 Browse the [local HTML gallery](gallery.html) after cloning, or select any notebook below on GitHub. Each notebook contains its own inputs or links to the required data. The [execution report](execution_report.json) covers 77 code cells and 36 figure outputs. Each figure is also available in [PNG and PDF](figures). The [animation check](animation_qa.json) records 230 frames at 500 ms per frame for each Tasman GIF.
 
 Start with the [five real-data walkthroughs](../docs/field_cases.md) below. Open the [offline track explorer](explorer.html) locally to step through days in notebooks 14–16.
 
-| Notebook | Question | Required inputs |
-|---|---|---|
-| [01 · Tracking concepts](01_tracking_concepts.ipynb) | How does a split or merge affect a track? | Included fixtures |
-| [02 · A 731-day field](02_real_3d.ipynb) | How many surface events persist for at least five days? | Included surface data |
-| [03 · Regular 4-D](03_regular_4d.ipynb) | Which depth and time offsets can cross a longitude seam? | Included fixtures |
-| [04 · LLC90 seams](04_llc_seams.ipynb) | How are the 6,910 horizontal contacts oriented and tested? | Included topology |
-| [05 · Smoothing and SPN](05_auxiliary_spn.ipynb) | Where do the MATLAB and Julia fields differ numerically? | Included fixtures |
-| [06 · Validation and timing](06_validation_performance.ipynb) | Are cell assignments conserved each day? | Included surface data and reports |
-| [07 · Tasman Sea](07_tasman_sea_spn.ipynb) | How does the 230-day event evolve in geographic and normalized coordinates? | [Five original files](../data/tasman_sea/README.md) |
-| [08 · Motion across 0°](08_direct_motion.ipynb) | What changes when a moving footprint has no day-to-day overlap? | Included fixtures |
-| [09 · Spherical KNN](09_knn_smoothing.ipynb) | Which wet neighbors influence a coastal or high-latitude center? | Included fixtures |
-| [10 · Archived 4-D events](10_archived_events.ipynb) | Do two real events stay connected across storage boundaries? | Included compact extracts |
-| [11 · Corner contacts](11_corner_contacts.ipynb) | Which tracks need vertex-only connections? | Included topology |
-| [12 · A disk across 0°](12_spn_dateline.ipynb) | How does a source buffer affect values near the disk rim? | Included fixtures |
-| [13 · Coastal smoothing](13_atlantic_neighbors.ipynb) | Reproduce a saved surface fraction and inspect one coastal neighborhood. | [Included data](../data/cases) |
-| [14 · Eastern tropical Pacific](14_pacific_tracks.ipynb) | Track the same 61-day field by daily overlap and direct connectivity. | [Included data](../data/cases) |
-| [15 · Southern Ocean date line](15_dateline_tracks.ipynb) | Recover three events and rotate the grid to check longitude wrapping. | [Included data](../data/cases) |
-| [16 · Subsurface North Atlantic](16_llc_tracks.ipynb) | Recover four native LLC events and trace a contact between tiles 3 and 11. | [Included data](../data/cases) |
-| [17 · Australian heatwave](17_australia_era5.ipynb) | Replay 13 days of ERA5 air temperature and sample a moving disk out to 2R. | [Included data](../data/cases) |
+| Julia notebook | Question | Required inputs | MATLAB |
+|---|---|---|---|
+| [01 · Tracking concepts](01_tracking_concepts.ipynb) | How does a split or merge affect a track? | Included fixtures | [Guide 01](../examples/matlab/01_overlap.md) |
+| [02 · A 731-day field](02_real_3d.ipynb) | How many surface events persist for at least five days? | Included surface data | [Guide 02](../examples/matlab/02_surface.md) |
+| [03 · Regular 4-D](03_regular_4d.ipynb) | Which depth and time offsets can cross a longitude seam? | Included fixtures | [Guide 03](../examples/matlab/03_lonlat.md) |
+| [04 · LLC90 seams](04_llc_seams.ipynb) | How are the 6,910 horizontal contacts oriented and tested? | Included topology | [Guide 04](../examples/matlab/04_llc.md) |
+| [05 · Smoothing and SPN](05_auxiliary_spn.ipynb) | Where do the MATLAB and Julia fields differ numerically? | Included fixtures | [Guide 05](../examples/matlab/05_normalization.md) |
+| [06 · Validation and timing](06_validation_performance.ipynb) | Are cell assignments conserved each day? | Included surface data and reports | [Guide 06](../examples/matlab/06_audit.md) |
+| [07 · Tasman Sea](07_tasman_sea_spn.ipynb) | How does the 230-day event evolve in geographic and normalized coordinates? | [Five original files](../data/tasman_sea/README.md) | [Guide 07](../examples/matlab/07_tasman.md) |
+| [08 · Motion across 0°](08_direct_motion.ipynb) | What changes when a moving footprint has no day-to-day overlap? | Included fixtures | [Guide 08](../examples/matlab/08_motion.md) |
+| [09 · Spherical KNN](09_knn_smoothing.ipynb) | Which wet neighbors influence a coastal or high-latitude center? | Included fixtures | [Guide 09](../examples/matlab/09_smoothing.md) |
+| [10 · Archived 4-D events](10_archived_events.ipynb) | Do two real events stay connected across storage boundaries? | Included compact extracts | [Guide 10](../examples/matlab/10_replay.md) |
+| [11 · Corner contacts](11_corner_contacts.ipynb) | Which tracks need vertex-only connections? | Included topology | [Guide 11](../examples/matlab/11_contacts.md) |
+| [12 · A disk across 0°](12_spn_dateline.ipynb) | How does a source buffer affect values near the disk rim? | Included fixtures | [Guide 12](../examples/matlab/12_buffer.md) |
+| [13 · Coastal smoothing](13_atlantic_neighbors.ipynb) | Reproduce a saved surface fraction and inspect one coastal neighborhood. | [Included data](../data/cases) | [Guide 13](../examples/matlab/13_atlantic.md) |
+| [14 · Eastern tropical Pacific](14_pacific_tracks.ipynb) | Track the same 61-day field by daily overlap and direct connectivity. | [Included data](../data/cases) | [Guide 14](../examples/matlab/14_pacific.md) |
+| [15 · Southern Ocean date line](15_dateline_tracks.ipynb) | Recover three events and rotate the grid to check longitude wrapping. | [Included data](../data/cases) | [Guide 15](../examples/matlab/15_dateline.md) |
+| [16 · Subsurface North Atlantic](16_llc_tracks.ipynb) | Recover four native LLC events and trace a contact between tiles 3 and 11. | [Included data](../data/cases) | [Guide 16](../examples/matlab/16_llc.md) |
+| [17 · Australian heatwave](17_australia_era5.ipynb) | Replay 13 days of ERA5 air temperature and sample a moving disk out to 2R. | [Included data](../data/cases) | [Guide 17](../examples/matlab/17_australia.md) |
 
 ## Figure settings
 

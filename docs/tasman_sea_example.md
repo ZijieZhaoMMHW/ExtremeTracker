@@ -1,6 +1,6 @@
 # The 2015–2016 Tasman Sea event
 
-[Open the executed notebook](../notebooks/07_tasman_sea_spn.ipynb) · [MATLAB](../examples/example_tasman_spn.m) · [Julia](../examples/example_tasman_spn.jl) · [Original example](https://github.com/ZijieZhaoMMHW/MHW_tracking/blob/main/example.md)
+[MATLAB walkthrough](../examples/matlab/07_tasman.md) · [Open the executed notebook](../notebooks/07_tasman_sea_spn.ipynb) · [MATLAB code](../examples/example_tasman_spn.m) · [Julia code](../examples/example_tasman_spn.jl) · [Original example](https://github.com/ZijieZhaoMMHW/MHW_tracking/blob/main/example.md)
 
 The example follows one supplied surface event from 3 October 2015 to 19 May 2016. Its absolute days 12329–12558 use 1 January 1982 as day 1. The 400 × 160 × 230 anomaly array begins at day 12329. Preserve the original day labels and use the earliest event day to locate the first slice. There are 38 split records. The 144 × 72 global snapshot and wet mask belong to a separate smoothing example.
 

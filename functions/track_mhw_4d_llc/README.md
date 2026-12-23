@@ -2,7 +2,7 @@
 
 Track connected volumes across LLC tiles.
 
-[Julia source](julia/track_mhw_4d_llc.jl) · [MATLAB source](matlab/track_mhw_4d_llc.m) · [Julia example](../../examples/example_4d_llc.jl) · [MATLAB example](../../examples/example_4d_llc.m) · [Notebook](../../notebooks/04_llc_seams.ipynb) · [Tests](../../test/test_tracking_4d.jl)
+[Julia source](julia/track_mhw_4d_llc.jl) · [MATLAB source](matlab/track_mhw_4d_llc.m) · [Julia example](../../examples/example_4d_llc.jl) · [MATLAB example](../../examples/example_4d_llc.m) · [MATLAB walkthrough](../../examples/matlab/04_llc.md) · [Julia notebook](../../notebooks/04_llc_seams.ipynb) · [Tests](../../test/test_tracking_4d.jl)
 
 ## Julia
 
@@ -26,4 +26,4 @@ Both languages default to the [LLC90 shared-vertex table](../../data/llc_grid/RE
 
 ## Real-data walkthrough
 
-[Subsurface North Atlantic](../../notebooks/16_llc_tracks.ipynb) · Recover four native LLC events and trace a contact between tiles 3 and 11. [Julia](../../examples/example_volume.jl) · [MATLAB](../../examples/example_volume.m)
+[Subsurface North Atlantic](../../notebooks/16_llc_tracks.ipynb) · Recover four native LLC events and trace a contact between tiles 3 and 11. [Julia](../../examples/example_volume.jl) · [MATLAB walkthrough](../../examples/matlab/16_llc.md) · [MATLAB code](../../examples/example_volume.m)

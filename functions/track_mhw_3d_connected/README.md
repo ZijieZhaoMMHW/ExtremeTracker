@@ -2,7 +2,7 @@
 
 Join touching cells through longitude, latitude and time.
 
-[Julia source](julia/track_mhw_3d_connected.jl) · [MATLAB source](matlab/track_mhw_3d_connected.m) · [Julia example](../../examples/example_connected.jl) · [MATLAB example](../../examples/example_connected.m) · [Notebook](../../notebooks/08_direct_motion.ipynb) · [Tests](../../test/test_direct.jl)
+[Julia source](julia/track_mhw_3d_connected.jl) · [MATLAB source](matlab/track_mhw_3d_connected.m) · [Julia example](../../examples/example_connected.jl) · [MATLAB example](../../examples/example_connected.m) · [MATLAB walkthrough](../../examples/matlab/08_motion.md) · [Julia notebook](../../notebooks/08_direct_motion.ipynb) · [Tests](../../test/test_direct.jl)
 
 ## Julia
 
@@ -26,4 +26,4 @@ Each track contains day, idx3 and nvoxels. Indices are one-based in the full col
 
 ## Real-data walkthrough
 
-[Eastern tropical Pacific](../../notebooks/14_pacific_tracks.ipynb) · Track the same 61-day field by daily overlap and direct connectivity. [Julia](../../examples/example_pacific.jl) · [MATLAB](../../examples/example_pacific.m)
+[Eastern tropical Pacific](../../notebooks/14_pacific_tracks.ipynb) · Track the same 61-day field by daily overlap and direct connectivity. [Julia](../../examples/example_pacific.jl) · [MATLAB walkthrough](../../examples/matlab/14_pacific.md) · [MATLAB code](../../examples/example_pacific.m)

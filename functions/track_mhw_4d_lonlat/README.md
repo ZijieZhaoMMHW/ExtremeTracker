@@ -2,7 +2,7 @@
 
 Track connected volumes on a regular longitude × latitude × depth × time grid.
 
-[Julia source](julia/track_mhw_4d_lonlat.jl) · [MATLAB source](matlab/track_mhw_4d_lonlat.m) · [Julia example](../../examples/example_4d_lonlat.jl) · [MATLAB example](../../examples/example_4d_lonlat.m) · [Notebook](../../notebooks/03_regular_4d.ipynb) · [Tests](../../test/test_tracking_4d.jl)
+[Julia source](julia/track_mhw_4d_lonlat.jl) · [MATLAB source](matlab/track_mhw_4d_lonlat.m) · [Julia example](../../examples/example_4d_lonlat.jl) · [MATLAB example](../../examples/example_4d_lonlat.m) · [MATLAB walkthrough](../../examples/matlab/03_lonlat.md) · [Julia notebook](../../notebooks/03_regular_4d.ipynb) · [Tests](../../test/test_tracking_4d.jl)
 
 ## Julia
 
@@ -26,4 +26,4 @@ See [the two archived events](../../notebooks/10_archived_events.ipynb) and [the
 
 ## Real-data walkthrough
 
-[Southern Ocean date line](../../notebooks/15_dateline_tracks.ipynb) · Recover three events and rotate the grid to check longitude wrapping. [Julia](../../examples/example_volume.jl) · [MATLAB](../../examples/example_volume.m)
+[Southern Ocean date line](../../notebooks/15_dateline_tracks.ipynb) · Recover three events and rotate the grid to check longitude wrapping. [Julia](../../examples/example_volume.jl) · [MATLAB walkthrough](../../examples/matlab/15_dateline.md) · [MATLAB code](../../examples/example_volume.m)

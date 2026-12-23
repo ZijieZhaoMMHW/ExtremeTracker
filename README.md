@@ -2,7 +2,7 @@
 
 Track marine heatwaves on regular longitude–latitude and tiled LLC ocean grids in **Julia and MATLAB**. Start with an event mask. Choose daily overlap to follow splits and merges, or connected components to follow continuous structures through space and time. Compare surface events on a common polar grid and five lifetime stages.
 
-[Example gallery](notebooks/README.md) · [Function guide](functions/README.md) · [Validation results](docs/validation_report.md) · [Tasman Sea walkthrough](docs/tasman_sea_example.md) · [JOSS draft](paper.md)
+[MATLAB walkthroughs](examples/matlab/README.md) · [Julia notebooks](notebooks/README.md) · [Function guide](functions/README.md) · [Validation results](docs/validation_report.md) · [Tasman Sea walkthrough](docs/tasman_sea_example.md) · [JOSS draft](paper.md)
 
 ![Geographic snapshots and event-centered views of the 2015–2016 Tasman Sea event](docs/tasman_normalization.png)
 
@@ -10,13 +10,13 @@ Track marine heatwaves on regular longitude–latitude and tiled LLC ocean grids
 
 [Five worked cases](docs/field_cases.md) run offline from the included MAT files. The [daily track explorer](notebooks/explorer.html) runs in a browser after cloning. Scrub through dates, switch layers and compare the recovered IDs with native LLC tiles.
 
-| Dataset | Question | Notebook |
-|---|---|---|
-| Eastern tropical Pacific, May–June 1997 | How can two trackers retain the same cells and return 19 and 6 tracks? | [Compare identities](notebooks/14_pacific_tracks.ipynb) |
-| Southern Ocean, July–August 1995 | Does moving the longitude seam change any track? | [Rotate a 4-D grid](notebooks/15_dateline_tracks.ipynb) |
-| North Atlantic, March 1995 | Which two native tile cells connect a subsurface event? | [Inspect the LLC seam](notebooks/16_llc_tracks.ipynb) |
-| Western North Atlantic, July 2015 | Which wet neighbors enter a coastal average? | [Check the smoothing](notebooks/13_atlantic_neighbors.ipynb) |
-| Australia, January 2013 | Does peak intensity coincide with the midpoint of a heatwave? | [Normalize ERA5 anomalies](notebooks/17_australia_era5.ipynb) |
+| Dataset | Question | MATLAB | Julia |
+|---|---|---|---|
+| Eastern tropical Pacific, May–June 1997 | How can two trackers retain the same cells and return 19 and 6 tracks? | [Compare identities](examples/matlab/14_pacific.md) | [Notebook 14](notebooks/14_pacific_tracks.ipynb) |
+| Southern Ocean, July–August 1995 | Does moving the longitude seam change any track? | [Rotate a 4-D grid](examples/matlab/15_dateline.md) | [Notebook 15](notebooks/15_dateline_tracks.ipynb) |
+| North Atlantic, March 1995 | Which two native tile cells connect a subsurface event? | [Inspect the LLC seam](examples/matlab/16_llc.md) | [Notebook 16](notebooks/16_llc_tracks.ipynb) |
+| Western North Atlantic, July 2015 | Which wet neighbors enter a coastal average? | [Check the smoothing](examples/matlab/13_atlantic.md) | [Notebook 13](notebooks/13_atlantic_neighbors.ipynb) |
+| Australia, January 2013 | Does peak intensity coincide with the midpoint of a heatwave? | [Normalize ERA5 anomalies](examples/matlab/17_australia.md) | [Notebook 17](notebooks/17_australia_era5.ipynb) |
 
 ![The same Pacific surface mask tracked by daily overlap and by direct connectivity](notebooks/figures/14_pacific_identities.png)
 
@@ -24,12 +24,12 @@ The rows use separate color keys. The first method preserves multiple identities
 
 ## Choose an event definition
 
-| Input axes | Function | What links two cells? | Walkthrough |
-|---|---|---|---|
-| Longitude, latitude, day | [track_mhw_3d](functions/track_mhw_3d) · MATLAB `mhwtrack` | Daily 8-connected patches with ≥50% overlap relative to the smaller patch | [Splits and merges](notebooks/01_tracking_concepts.ipynb) · [731 real days](notebooks/02_real_3d.ipynb) |
-| Longitude, latitude, day | [track_mhw_3d_connected](functions/track_mhw_3d_connected) | Direct 6- or 26-neighbor paths through time | [A moving cell](notebooks/08_direct_motion.ipynb) |
-| Longitude, latitude, depth, day | [track_mhw_4d_lonlat](functions/track_mhw_4d_lonlat) | 80 neighbors, including the longitude seam | [Regular 4-D](notebooks/03_regular_4d.ipynb) |
-| i, j, tile, depth, day | [track_mhw_4d_llc](functions/track_mhw_4d_llc) | 80 neighbors inside each tile and exact shared-vertex pairs across tiles | [LLC90](notebooks/04_llc_seams.ipynb) · [Corner contacts](notebooks/11_corner_contacts.ipynb) |
+| Input axes | Function | What links two cells? | MATLAB | Julia |
+|---|---|---|---|---|
+| Longitude, latitude, day | [track_mhw_3d](functions/track_mhw_3d) · MATLAB `mhwtrack` | Daily 8-connected patches with ≥50% overlap relative to the smaller patch | [Splits and merges](examples/matlab/01_overlap.md) · [731 real days](examples/matlab/02_surface.md) | [Notebook 01](notebooks/01_tracking_concepts.ipynb) · [Notebook 02](notebooks/02_real_3d.ipynb) |
+| Longitude, latitude, day | [track_mhw_3d_connected](functions/track_mhw_3d_connected) | Direct 6- or 26-neighbor paths through time | [A moving cell](examples/matlab/08_motion.md) | [Notebook 08](notebooks/08_direct_motion.ipynb) |
+| Longitude, latitude, depth, day | [track_mhw_4d_lonlat](functions/track_mhw_4d_lonlat) | 80 neighbors, including the longitude seam | [Regular 4-D](examples/matlab/03_lonlat.md) | [Notebook 03](notebooks/03_regular_4d.ipynb) |
+| i, j, tile, depth, day | [track_mhw_4d_llc](functions/track_mhw_4d_llc) | 80 neighbors inside each tile and exact shared-vertex pairs across tiles | [LLC90](examples/matlab/04_llc.md) · [Corner contacts](examples/matlab/11_contacts.md) | [Notebook 04](notebooks/04_llc_seams.ipynb) · [Notebook 11](notebooks/11_corner_contacts.ipynb) |
 
 Time and depth are bounded. Regular grids wrap the first axis from the last longitude back to the first. Use a complete zonal grid for that physical assumption. For a regional crop, add an inactive column at each longitude end and account for the index offset if the edges must remain separate. The bundled regional regression deliberately keeps the original periodic rule. LLC tile numbers never imply adjacency.
 
@@ -55,7 +55,7 @@ direct, info = track_mhw_3d_connected(mask)
 
 ## Run MATLAB
 
-Run from the same root. The tracking routines use Image Processing Toolbox. The original window smoother uses `nanmean` from Statistics and Machine Learning Toolbox. The reference runs used R2020a.
+Open the [MATLAB walkthroughs](examples/matlab/README.md) for runnable code, figures and expected results. Start MATLAB in the repository root. The tracking routines use Image Processing Toolbox. The original window smoother uses `nanmean` from Statistics and Machine Learning Toolbox. The reference runs used R2020a.
 
 ```matlab
 setup_extremetracker
@@ -65,7 +65,7 @@ mask([1 12],4,:) = true;
 [direct,info] = track_mhw_3d_connected(mask);
 assert(numel(tracks)==1 && numel(direct)==1)
 example_connected
-figure; example_replay('llc')
+example_replay('llc')
 ```
 
 ## Prepare your data
@@ -79,7 +79,7 @@ The overlap tracker requires a binary mask. For the supplied `mhw_ts.mat`, finit
 
 ## Reproduce the examples
 
-[Paired scripts](examples/README.md) and [seventeen notebooks](notebooks/README.md) cover every tracker and auxiliary method. The tiny 4-D fixtures replay two archived tracks without downloading the full archives. To fetch the five original Tasman Sea files from the author's repository, run `python3 examples/fetch_tasman.py`. The script verifies SHA-256 before installing each file. For local copies set `MHW_TASMAN_DATA_DIR`.
+Each of the [17 examples](examples/README.md) has a [MATLAB walkthrough](examples/matlab/README.md) and a [Julia notebook](notebooks/README.md). All inputs except the full Tasman Sea example are included. The tiny 4-D fixtures replay two archived tracks without downloading the full archives. To fetch the five original Tasman Sea files from the author's repository, run `python3 examples/fetch_tasman.py`. The script verifies SHA-256 before installing each file. For local copies set `MHW_TASMAN_DATA_DIR`.
 
 [Validation](docs/validation_report.md) includes exact event memberships and metadata, every daily audit entry, all 6,910 supplied LLC90 seam pairs, periodic-longitude controls and numerical field comparisons. [Performance measurements](docs/performance.md) describe the input and timing scope.
 

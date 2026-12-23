@@ -6,7 +6,7 @@ Start with a question about the algorithm. Each case includes a processed input,
 
 ## 1. How can two definitions retain the same cells and return different tracks?
 
-[Pacific notebook](../notebooks/14_pacific_tracks.ipynb) · [Julia](../examples/example_pacific.jl) · [MATLAB](../examples/example_pacific.m)
+[MATLAB walkthrough](../examples/matlab/14_pacific.md) · [Pacific notebook](../notebooks/14_pacific_tracks.ipynb) · [Julia code](../examples/example_pacific.jl) · [MATLAB code](../examples/example_pacific.m)
 
 Start from a 61-day binary surface field. Insert an inactive column at each longitude edge so that the ends of the regional crop cannot touch. Compare daily patch overlap with 6- and 26-neighbor paths. Audit ownership before filtering, then inspect the retained sets. The two direct partitions coincide here. The daily overlap method preserves 19 identities within six connected components. Both remove 61 of the 199,131 active cell-days under the five-day rule. These counts apply only to this cropped observation window.
 
@@ -27,7 +27,7 @@ paths, info = track_mhw_3d_connected(p.mask; connectivity=26)
 
 ## 2. Does moving the date line change the event?
 
-[Southern Ocean notebook](../notebooks/15_dateline_tracks.ipynb) · [Julia](../examples/example_volume.jl) · [MATLAB](../examples/example_volume.m)
+[MATLAB walkthrough](../examples/matlab/15_dateline.md) · [Southern Ocean notebook](../notebooks/15_dateline_tracks.ipynb) · [Julia code](../examples/example_volume.jl) · [MATLAB code](../examples/example_volume.m)
 
 Mix three complete selected tracks into one binary volume. A bounded search finds five fragments. Connecting the longitude ends produces three events. Rotate longitude by 360 grid columns, track again, invert the rotation, then compare every occupied index. The two results agree. The maps use a continuous longitude axis so the event remains visible on both sides of 180°.
 
@@ -49,7 +49,7 @@ group = vec(f["member"])
 
 ## 3. What connects two LLC tiles below the surface?
 
-[Native LLC notebook](../notebooks/16_llc_tracks.ipynb) · [Julia](../examples/example_volume.jl) · [MATLAB](../examples/example_volume.m)
+[MATLAB walkthrough](../examples/matlab/16_llc.md) · [Native LLC notebook](../notebooks/16_llc_tracks.ipynb) · [Julia code](../examples/example_volume.jl) · [MATLAB code](../examples/example_volume.m)
 
 Track four selected subsurface events on the native grid. Withhold the seam table to isolate five tile components. Restore it to recover the four original groups. Inspect an occupied pair across tiles 3 and 11 with both native indices, layer depths and dates. The maps retain the original cell centers.
 
@@ -72,7 +72,7 @@ The two 4-D examples evaluate grouping, indexing and boundary logic on the suppl
 
 ## 4. Does a 3° window always contain 49 wet centers?
 
-[Atlantic notebook](../notebooks/13_atlantic_neighbors.ipynb) · [Julia](../examples/example_atlantic.jl) · [MATLAB](../examples/example_atlantic.m)
+[MATLAB walkthrough](../examples/matlab/13_atlantic.md) · [Atlantic notebook](../notebooks/13_atlantic_neighbors.ipynb) · [Julia code](../examples/example_atlantic.jl) · [MATLAB code](../examples/example_atlantic.m)
 
 Reproduce the saved full-grid average on the interior of the crop. A 7 × 7 coordinate window can contain fewer than 49 wet centers near a coast. Compare its result to the 49 nearest available wet centers by spherical distance, using a 0.5 threshold. Decisions differ at 18 of 1,831 wet interior points on this date. The KNN candidates are restricted to the supplied window.
 
@@ -82,7 +82,7 @@ Reproduce the saved full-grid average on the interior of the crop. A 7 × 7 coor
 
 ## 5. When does an Australian heatwave peak?
 
-[ERA5 notebook](../notebooks/17_australia_era5.ipynb) · [Julia](../examples/example_australia.jl) · [MATLAB](../examples/example_australia.m)
+[MATLAB walkthrough](../examples/matlab/17_australia.md) · [ERA5 notebook](../notebooks/17_australia_era5.ipynb) · [Julia code](../examples/example_australia.jl) · [MATLAB code](../examples/example_australia.m)
 
 The [upstream atmospheric example](https://github.com/ZijieZhaoMMHW/MHW_tracking/tree/cc36f494930b023dcdeed8f0476cd9e599877cc4/examples/AustraliaHW) includes an existing track and daily air temperature anomalies. Reconstruct the occupied pixels, check connectivity and integrate the anomaly over their area each day. Normalize the field around the moving center using a disk of radius 2R. For this event the peak falls on 7 January 2013, three days before the midpoint.
 

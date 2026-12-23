@@ -2,7 +2,7 @@
 
 Build a rectangular coordinate window around each grid center.
 
-[Julia source](julia/grid_nearby_index.jl) · [MATLAB source](matlab/grid_nearby_index.m) · [Julia example](../../examples/example_smoothing.jl) · [MATLAB example](../../examples/example_smoothing.m) · [Notebook](../../notebooks/05_auxiliary_spn.ipynb) · [Tests](../../test/test_auxiliary.jl)
+[Julia source](julia/grid_nearby_index.jl) · [MATLAB source](matlab/grid_nearby_index.m) · [Julia example](../../examples/example_smoothing.jl) · [MATLAB example](../../examples/example_smoothing.m) · [MATLAB walkthrough](../../examples/matlab/09_smoothing.md) · [Julia notebook](../../notebooks/09_knn_smoothing.ipynb) · [Tests](../../test/test_auxiliary.jl)
 
 ## Julia
 
@@ -24,4 +24,4 @@ Use longitude in [0,360) and latitude in degrees. The third argument is the half
 
 ## Real-data walkthrough
 
-[Coastal smoothing](../../notebooks/13_atlantic_neighbors.ipynb) · Reproduce a saved surface fraction and inspect one coastal neighborhood. [Julia](../../examples/example_atlantic.jl) · [MATLAB](../../examples/example_atlantic.m)
+[Coastal smoothing](../../notebooks/13_atlantic_neighbors.ipynb) · Reproduce a saved surface fraction and inspect one coastal neighborhood. [Julia](../../examples/example_atlantic.jl) · [MATLAB walkthrough](../../examples/matlab/13_atlantic.md) · [MATLAB code](../../examples/example_atlantic.m)

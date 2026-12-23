@@ -2,7 +2,7 @@
 
 Compare surface events using a common polar disk and five lifetime stages.
 
-[Julia source](julia/spn.jl) · [MATLAB source](matlab/spn.m) · [Julia example](../../examples/example_tasman_spn.jl) · [MATLAB example](../../examples/example_tasman_spn.m) · [Notebook](../../notebooks/07_tasman_sea_spn.ipynb) · [Tests](../../test/test_auxiliary.jl)
+[Julia source](julia/spn.jl) · [MATLAB source](matlab/spn.m) · [Julia example](../../examples/example_tasman_spn.jl) · [MATLAB example](../../examples/example_tasman_spn.m) · [MATLAB walkthrough](../../examples/matlab/07_tasman.md) · [Julia notebook](../../notebooks/07_tasman_sea_spn.ipynb) · [Tests](../../test/test_auxiliary.jl)
 
 ## Julia
 
@@ -28,4 +28,4 @@ The bundled MATLAB spn_reference preserves the upstream linear default. Both pub
 
 ## Real-data walkthrough
 
-[Australian heatwave](../../notebooks/17_australia_era5.ipynb) · Replay 13 days of ERA5 air temperature and sample a moving disk out to 2R. [Julia](../../examples/example_australia.jl) · [MATLAB](../../examples/example_australia.m)
+[Australian heatwave](../../notebooks/17_australia_era5.ipynb) · Replay 13 days of ERA5 air temperature and sample a moving disk out to 2R. [Julia](../../examples/example_australia.jl) · [MATLAB walkthrough](../../examples/matlab/17_australia.md) · [MATLAB code](../../examples/example_australia.m)

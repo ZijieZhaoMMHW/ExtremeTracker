@@ -2,7 +2,7 @@
 
 Track surface events by daily patch overlap.
 
-[Julia source](julia/track_mhw_3d.jl) · [MATLAB source](matlab/mhwtrack.m) · [Julia example](../../examples/example_3d.jl) · [MATLAB example](../../examples/example_3d.m) · [Notebook](../../notebooks/02_real_3d.ipynb) · [Tests](../../test/test_tracking_3d.jl)
+[Julia source](julia/track_mhw_3d.jl) · [MATLAB source](matlab/mhwtrack.m) · [Julia example](../../examples/example_3d.jl) · [MATLAB example](../../examples/example_3d.m) · [MATLAB walkthrough](../../examples/matlab/02_surface.md) · [Julia notebook](../../notebooks/02_real_3d.ipynb) · [Tests](../../test/test_tracking_3d.jl)
 
 ## Julia
 
@@ -26,4 +26,4 @@ Each track has day, xloc, yloc, ori_day, ori_order, split_num and split_day. Aud
 
 ## Real-data walkthrough
 
-[Eastern tropical Pacific](../../notebooks/14_pacific_tracks.ipynb) · Track the same 61-day field by daily overlap and direct connectivity. [Julia](../../examples/example_pacific.jl) · [MATLAB](../../examples/example_pacific.m)
+[Eastern tropical Pacific](../../notebooks/14_pacific_tracks.ipynb) · Track the same 61-day field by daily overlap and direct connectivity. [Julia](../../examples/example_pacific.jl) · [MATLAB walkthrough](../../examples/matlab/14_pacific.md) · [MATLAB code](../../examples/example_pacific.m)
