@@ -82,5 +82,40 @@
     "png_outputs": 1,
     "errors": 0,
     "seconds": 11.36
+  },
+  {
+    "notebook": "13_atlantic_neighbors.ipynb",
+    "code_cells": 4,
+    "png_outputs": 2,
+    "errors": 0,
+    "seconds": 25.03
+  },
+  {
+    "notebook": "14_pacific_tracks.ipynb",
+    "code_cells": 5,
+    "png_outputs": 2,
+    "errors": 0,
+    "seconds": 31.5
+  },
+  {
+    "notebook": "15_dateline_tracks.ipynb",
+    "code_cells": 5,
+    "png_outputs": 2,
+    "errors": 0,
+    "seconds": 35.92
+  },
+  {
+    "notebook": "16_llc_tracks.ipynb",
+    "code_cells": 6,
+    "png_outputs": 2,
+    "errors": 0,
+    "seconds": 30.94
+  },
+  {
+    "notebook": "17_australia_era5.ipynb",
+    "code_cells": 4,
+    "png_outputs": 2,
+    "errors": 0,
+    "seconds": 32.09
   }
 ]

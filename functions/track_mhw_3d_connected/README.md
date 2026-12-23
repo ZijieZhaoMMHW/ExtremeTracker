@@ -23,3 +23,7 @@ The first and last longitude columns touch. Latitude and time are bounded. Conne
 Each track contains day, idx3 and nvoxels. Indices are one-based in the full column-major array. The duration threshold counts distinct mapped days. Time and MaskSize map local positions to a larger grid.
 
 [Comparison protocol and results](../../docs/validation_report.md)
+
+## Real-data walkthrough
+
+[Eastern tropical Pacific](../../notebooks/14_pacific_tracks.ipynb) · Track the same 61-day field by daily overlap and direct connectivity. [Julia](../../examples/example_pacific.jl) · [MATLAB](../../examples/example_pacific.m)

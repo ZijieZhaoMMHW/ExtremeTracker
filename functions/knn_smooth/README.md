@@ -23,3 +23,7 @@ Use a longitude × latitude field with coordinate vectors in degrees and a binar
 The search compares every wet target to all wet centers. Reuse the returned table with convzz for later time steps on a fixed grid. A fixed k does not impose a fixed physical radius.
 
 [Comparison protocol and results](../../docs/validation_report.md)
+
+## Real-data walkthrough
+
+[Coastal smoothing](../../notebooks/13_atlantic_neighbors.ipynb) · Reproduce a saved surface fraction and inspect one coastal neighborhood. [Julia](../../examples/example_atlantic.jl) · [MATLAB](../../examples/example_atlantic.m)

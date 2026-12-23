@@ -1,6 +1,8 @@
 # Interactive examples
 
-Browse the [local HTML gallery](gallery.html) after cloning, or select any notebook below on GitHub. Each notebook contains its own inputs or links to the required data. The [execution report](execution_report.json) covers 53 code cells and 26 figure outputs. Each figure is also available in [PNG and PDF](figures). The [animation check](animation_qa.json) records 230 frames at 500 ms per frame for each Tasman GIF.
+Browse the [local HTML gallery](gallery.html) after cloning, or select any notebook below on GitHub. Each notebook contains its own inputs or links to the required data. The [execution report](execution_report.json) covers 77 code cells and 36 figure outputs. Each figure is also available in [PNG and PDF](figures). The [animation check](animation_qa.json) records 230 frames at 500 ms per frame for each Tasman GIF.
+
+Start with the [five real-data walkthroughs](../docs/field_cases.md) below. Open the [offline track explorer](explorer.html) locally to step through days in notebooks 14–16.
 
 | Notebook | Question | Required inputs |
 |---|---|---|
@@ -16,6 +18,11 @@ Browse the [local HTML gallery](gallery.html) after cloning, or select any noteb
 | [10 · Archived 4-D events](10_archived_events.ipynb) | Do two real events stay connected across storage boundaries? | Included compact extracts |
 | [11 · Corner contacts](11_corner_contacts.ipynb) | Which tracks need vertex-only connections? | Included topology |
 | [12 · A disk across 0°](12_spn_dateline.ipynb) | How does a source buffer affect values near the disk rim? | Included fixtures |
+| [13 · Coastal smoothing](13_atlantic_neighbors.ipynb) | Reproduce a saved surface fraction and inspect one coastal neighborhood. | [Included data](../data/cases) |
+| [14 · Eastern tropical Pacific](14_pacific_tracks.ipynb) | Track the same 61-day field by daily overlap and direct connectivity. | [Included data](../data/cases) |
+| [15 · Southern Ocean date line](15_dateline_tracks.ipynb) | Recover three events and rotate the grid to check longitude wrapping. | [Included data](../data/cases) |
+| [16 · Subsurface North Atlantic](16_llc_tracks.ipynb) | Recover four native LLC events and trace a contact between tiles 3 and 11. | [Included data](../data/cases) |
+| [17 · Australian heatwave](17_australia_era5.ipynb) | Replay 13 days of ERA5 air temperature and sample a moving disk out to 2R. | [Included data](../data/cases) |
 
 ## Reproduce
 

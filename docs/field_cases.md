@@ -1,0 +1,123 @@
+# Five real-data walkthroughs
+
+Start with a question about the algorithm. Each case includes a processed input, MATLAB and Julia scripts, an executed notebook and a check against MATLAB. All five inputs together occupy about 520 KiB. See [input fields and provenance](../data/cases/README.md) and [validation](validation_report.md).
+
+**Explore the tracks offline.** Open [explorer.html](../notebooks/explorer.html) from your local copy. Select a date or press Play. Switch between the Pacific surface data, the date line and LLC90. The 4-D examples also let you choose a depth. GitHub displays the source of HTML files, so use the notebook links below for a browser preview on GitHub.
+
+## 1. How can two definitions retain the same cells and return different tracks?
+
+[Pacific notebook](../notebooks/14_pacific_tracks.ipynb) · [Julia](../examples/example_pacific.jl) · [MATLAB](../examples/example_pacific.m)
+
+Start from a 61-day binary surface field. Insert an inactive column at each longitude edge so that the ends of the regional crop cannot touch. Compare daily patch overlap with 6- and 26-neighbor paths. Audit ownership before filtering, then inspect the retained sets. The two direct partitions coincide here. The daily overlap method preserves 19 identities within six connected components. Both remove 61 of the 199,131 active cell-days under the five-day rule. These counts apply only to this cropped observation window.
+
+The main calls in the [Julia script](../examples/example_pacific.jl) use the same longitude padding and time window. To compare footprints, convert both lists into label arrays before testing which cells are positive.
+
+```julia
+using MHWTracking
+include("examples/example_pacific.jl")
+p = example_pacific()
+tracks, audit = track_mhw_3d(p.mask, p.lon, p.lat, 1; return_audit=true)
+paths, info = track_mhw_3d_connected(p.mask; connectivity=26)
+@assert (labels(tracks, size(p.mask)) .> 0) == (labels(paths, size(p.mask)) .> 0)
+```
+
+![Overlap identities inside direct components, with split markers](../notebooks/figures/14_pacific_lifetimes.png)
+
+**Try it.** Use day 40 in the explorer. Follow the same areas through the following three dates. A continuous region can contain several overlap identities. Navigate to notebook 08 for a minimal case in which the two direct connectivities disagree.
+
+## 2. Does moving the date line change the event?
+
+[Southern Ocean notebook](../notebooks/15_dateline_tracks.ipynb) · [Julia](../examples/example_volume.jl) · [MATLAB](../examples/example_volume.m)
+
+Mix three complete selected tracks into one binary volume. A bounded search finds five fragments. Connecting the longitude ends produces three events. Rotate longitude by 360 grid columns, track again, invert the rotation, then compare every occupied index. The two results agree. The maps use a continuous longitude axis so the event remains visible on both sides of 180°.
+
+A sparse mask lets Julia process the occupied indices directly. The archive grouping enters the comparison after tracking.
+
+```julia
+using MHWTracking, MAT
+f = matread("data/cases/dateline.mat")
+dims = Tuple(Int.(vec(f["dims"])))
+idx = Int.(vec(f["indices"]))
+tracks, info = track_mhw_4d_lonlat(SparseMask(dims, idx))
+group = vec(f["member"])
+@assert event_partition(tracks) == sort([idx[group .== i] for i in unique(group)])
+```
+
+![One event on both sides of the date line with daily voxel counts](../notebooks/figures/15_dateline_history.png)
+
+**Try it.** Select 28 July and compare a single layer with the full column. A column contributes one point on a projected map and can contribute many voxels to the daily count.
+
+## 3. What connects two LLC tiles below the surface?
+
+[Native LLC notebook](../notebooks/16_llc_tracks.ipynb) · [Julia](../examples/example_volume.jl) · [MATLAB](../examples/example_volume.m)
+
+Track four selected subsurface events on the native grid. Withhold the seam table to isolate five tile components. Restore it to recover the four original groups. Inspect an occupied pair across tiles 3 and 11 with both native indices, layer depths and dates. The maps retain the original cell centers.
+
+MATLAB can load the compact input into a logical array. Leave `member` out of the call.
+
+```matlab
+setup_extremetracker
+s = load(fullfile('data','cases','llc.mat'));
+mask = false(double(s.dims));
+mask(s.indices) = true;
+[tracks,info] = track_mhw_4d_llc(mask,load_seam_edges());
+assert(info.n_tile_components==5 && numel(tracks)==4)
+```
+
+![Native centers of four LLC tracks and their occupied depths](../notebooks/figures/16_llc_volumes.png)
+
+**Try it.** Select 10 March, then compare event color and tile color at the western end of the largest footprint. The tile boundary can be hard to see when one tile contributes only a few centers.
+
+The two 4-D examples evaluate grouping, indexing and boundary logic on the supplied events. They do not evaluate detection from temperature or recover the surrounding archive.
+
+## 4. Does a 3° window always contain 49 wet centers?
+
+[Atlantic notebook](../notebooks/13_atlantic_neighbors.ipynb) · [Julia](../examples/example_atlantic.jl) · [MATLAB](../examples/example_atlantic.m)
+
+Reproduce the saved full-grid average on the interior of the crop. A 7 × 7 coordinate window can contain fewer than 49 wet centers near a coast. Compare its result to the 49 nearest available wet centers by spherical distance, using a 0.5 threshold. Decisions differ at 18 of 1,831 wet interior points on this date. The KNN candidates are restricted to the supplied window.
+
+![Window and spherical nearest wet neighbors at a changed decision](../notebooks/figures/13_neighbor_decision.png)
+
+**Try it.** Inspect how many neighbors remain if dry centers are removed. Treat dry centers as missing and inactive wet cells as zero when calculating the fraction.
+
+## 5. When does an Australian heatwave peak?
+
+[ERA5 notebook](../notebooks/17_australia_era5.ipynb) · [Julia](../examples/example_australia.jl) · [MATLAB](../examples/example_australia.m)
+
+The [upstream atmospheric example](https://github.com/ZijieZhaoMMHW/MHW_tracking/tree/cc36f494930b023dcdeed8f0476cd9e599877cc4/examples/AustraliaHW) includes an existing track and daily air temperature anomalies. Reconstruct the occupied pixels, check connectivity and integrate the anomaly over their area each day. Normalize the field around the moving center using a disk of radius 2R. For this event the peak falls on 7 January 2013, three days before the midpoint.
+
+![Australian air temperature anomalies in geographic and event-centered coordinates](../notebooks/figures/17_australia_moving_disk.png)
+
+**Try it.** Compare stages two and three. With 13 daily observations, the five stages land exactly on days 1, 4, 7, 10 and 13. Other track lengths can require temporal interpolation.
+
+## Run the examples
+
+Run Julia from the repository root after installing the [package dependencies](../README.md#run-julia). Each function returns its intermediate results for inspection. The Julia scripts print checks when launched directly. The notebooks supply figures.
+
+```julia
+using MHWTracking
+include("examples/example_pacific.jl")
+include("examples/example_volume.jl")
+include("examples/example_atlantic.jl")
+include("examples/example_australia.jl")
+p = example_pacific()
+south = example_volume("dateline")
+north = example_volume("llc")
+a = example_atlantic()
+hw = example_australia()
+@assert (p.byday .> 0) == (p.bypath .> 0)
+```
+
+Run MATLAB at the same root. Each example displays a figure by default. Append `false` as the last argument to skip display.
+
+```matlab
+setup_extremetracker
+p = example_pacific();
+south = example_volume('dateline');
+north = example_volume('llc');
+a = example_atlantic();
+hw = example_australia();
+assert(isequal(p.byDay>0,p.byPath>0))
+```
+
+To refresh only these MATLAB outputs run `case_references` after setup. Run `julia --project=. -e 'using Pkg; Pkg.test()'` to compare both implementations. The [offline explorer builder](../notebooks/build_explorer.py) uses Python with NumPy and SciPy to encode the checked MATLAB labels. Run `python3 notebooks/build_explorer.py` after refreshing the fixtures. Display coordinates are rounded to four decimal places only in the viewer.

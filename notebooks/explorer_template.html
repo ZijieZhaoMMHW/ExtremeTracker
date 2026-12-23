@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Track explorer · ExtremeTracker</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f6f5;color:#163345;font:16px/1.5 system-ui,sans-serif;margin:0}
+main{max-width:1230px;margin:auto;padding:30px 3vw 48px}header,nav,.controls,.row,.keys,.stat{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.row{justify-content:space-between}header{padding-bottom:24px}a{color:#146b69;text-underline-offset:4px}
+header strong,.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:2px;color:#196762}h1{font:500 clamp(30px,4vw,47px)/1.1 Georgia,serif;letter-spacing:-.7px;margin:17px 0 10px}
+h2{font-size:17px;margin:8px 0}p{margin:5px 0 12px;color:#3c5662}button,select{background:white;color:#123e50;padding:9px 14px;font:inherit;cursor:pointer;border:1px solid #bdcfd2;border-radius:6px}
+button[aria-pressed=true],#play{background:#133e4e;color:white;border-color:#133e4e}button:hover{border-color:#126663}input{accent-color:#0c7772;flex:1;min-width:120px}output{font-weight:650;font-variant-numeric:tabular-nums}
+section{margin-top:19px;background:white;border-radius:12px;padding:18px 22px;border:1px solid #d9e2e3}
+.controls{padding-bottom:14px;border-bottom:1px solid #e5ebed}.controls label{font-weight:600;font-size:14px}
+.figures{display:grid;grid-template-columns:1fr 1fr;gap:22px}figure{margin:6px 0;min-width:0}
+canvas{display:block;width:100%;aspect-ratio:570/375}figcaption{color:#4b626c;font-size:14px}
+.keys span{display:inline-flex;align-items:center;gap:7px}.keys{gap:14px;font-size:13px}.keys i{height:11px;width:11px;border-radius:2px}
+.note{padding:13px 0 0;font-size:14px;color:#395362}.stat{font-size:14px;gap:18px}
+#explain{max-width:940px}#read{font-size:14px}#stamp{min-width:106px}
+@media(max-width:780px){.figures{grid-template-columns:1fr}main{padding:18px 12px}section{padding:12px}button,select{font-size:14px;padding:7px 10px}.controls input{order:5;flex-basis:100%}nav{gap:6px}.figures{gap:4px}h2{font-size:16px}}
+</style></head>
+<body><main>
+<header><strong>ExtremeTracker &nbsp; / &nbsp; Track explorer</strong><a href="gallery.html">Notebook gallery ↗</a></header>
+<nav aria-label="Data selection"><button data-case="pacific">Eastern Pacific</button><button data-case="dateline">Date line</button><button data-case="llc">North Atlantic LLC</button></nav>
+<div class="row"><h1 id="title"></h1><a id="read">Open walkthrough ↗</a></div><p id="explain"></p>
+<section>
+<div class="controls">
+<button id="play">Play</button><button id="prev" aria-label="Previous day">−1 day</button><button id="next" aria-label="Next day">+1 day</button>
+<output id="stamp" for="position"></output><input id="position" type="range" aria-label="Date" min="0" value="0" step="1">
+<label id="depthControl">Layer <select id="layer"></select></label>
+</div>
+<div class="figures"><figure><h2 id="leftTitle"></h2><canvas width="1140" height="750" id="left"></canvas><figcaption id="leftSummary"></figcaption></figure>
+<figure><h2 id="rightTitle"></h2><canvas width="1140" height="750" id="right"></canvas><figcaption id="rightSummary"></figcaption></figure></div>
+<div id="legend" class="keys"></div>
+</section><p class="note" id="note"></p>
+</main>
+<script>
+"use strict";
+const data=/*DATA*/null;
+const el=id=>document.getElementById(id);
+const palette=["#14756e","#d06032","#395b9a","#bf4574","#71569f","#bc891b","#5f8534","#009ab3","#803535","#09689a","#ee9345","#297d60","#9b72bd","#ce4763","#83ae47","#413888","#008694","#ab6a36","#637997"];
+const meta={
+ pacific:["Two ways to follow the same mask","Compare daily overlap and direct 26-neighbor connectivity across a 61-day ECCO surface window. Follow an individual color through time within one panel. The panels assign their IDs independently.","14_pacific_tracks",39,"Colors identify retained tracks within each panel. Light gray marks cells without a retained track. Both methods use a five-day minimum and inactive longitude margins. Lifetimes can extend outside this crop."],
+ dateline:["Across the 180° meridian","Follow three selected Southern Ocean events. Color on the left identifies a recovered event. On the right it indicates which side of the periodic boundary the cell occupies.","15_dateline_tracks",11,"The dashed line marks 180°. The display uses continuous longitudes. Tracking used the full periodic axis. Each center appears once per event in the horizontal projection."],
+ llc:["One event on two native tiles","Explore four selected North Atlantic events. Compare the computed track identities with the native LLC90 tile numbers at the same locations. Select a layer to isolate the subsurface structure.","16_llc_tracks",11,"Points are plotted at their native LLC centers. The same center can appear at several depths. The tracker uses shared vertices across tiles. It never infers neighbors from tile numbers."]
+};
+let key,d,timer;
+const slider=el("position"), layer=el("layer");
+function axes(id,heading){
+ const canvas=el(id);canvas.setAttribute("aria-label",heading);canvas.setAttribute("role","img");
+ const ctx=canvas.getContext("2d");ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,570,375);
+ const X=x=>58+485*(x-d.x[0])/(d.x[1]-d.x[0]),Y=y=>318-300*(y-d.y[0])/(d.y[1]-d.y[0]);
+ ctx.fillStyle="#eef3f5";ctx.fillRect(58,18,485,300);
+ ctx.font="14px system-ui";ctx.fillStyle="#435969";ctx.strokeStyle="#d6e0e3";ctx.textAlign="center";
+ function line(x,y,u,v){ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(u,v);ctx.stroke()}
+ function ticks(r,step){let a=[];for(let i=Math.ceil(r[0]/step)*step;i<=r[1];i+=step)a.push(i);return a}
+ for(const x of ticks(d.x,key==="pacific"?10:key==="llc"?4:3)){
+  line(X(x),18,X(x),318);ctx.fillText(Math.abs(x)+"°"+(x<0?"W":"E"),X(x),339)
+ }
+ ctx.textAlign="right";
+ for(const y of ticks(d.y,key==="pacific"?10:key==="llc"?4:3)){
+  line(58,Y(y),543,Y(y));ctx.fillText(Math.abs(y)+"°"+(y<0?"S":y>0?"N":""),50,Y(y)+4)
+ }
+ if(key==="dateline"){ctx.strokeStyle="#234f65";ctx.setLineDash([5,4]);line(X(180),18,X(180),318);ctx.setLineDash([])}
+ ctx.textAlign="center";ctx.fillText("Longitude",300,366);
+ return {ctx,X,Y}
+}
+function surface(id,panel,title,t){
+ const {ctx}=axes(id,title);const cells=d.panels[panel][t], labels=new Set();let n=0;
+ for(let i=0;i<cells.length;i+=3){
+  const pos=cells[i],size=cells[i+1],k=cells[i+2];ctx.fillStyle=palette[k-1];labels.add(k);n+=size;
+  for(let j=pos;j<pos+size;j++)ctx.fillRect(58+(j%d.nx)*485/d.nx,318-(Math.floor(j/d.nx)+1)*300/d.ny,485/d.nx+.18,300/d.ny+.18);
+ }
+ el(id+"Summary").textContent=labels.size+" active tracks  ·  "+n.toLocaleString("en")+" occupied cells"
+}
+function volume(id,side,title,t){
+ const {ctx,X,Y}=axes(id,title);const seen=new Set(),groups=new Set();let n=0;
+ for(const [x,y,z,track,region] of d.frames[t]){
+  if(layer.value!=="all"&&z!==Number(layer.value))continue;
+  const tag=side?region:track,hash=[x,y,tag].join("|");n++;groups.add(tag);
+  if(seen.has(hash))continue;seen.add(hash);
+  ctx.fillStyle=side?((region===3||region===0)?"#147296":"#cf632e"):palette[track-1];
+  ctx.beginPath();ctx.arc(X(x),Y(y),key==="llc"?7:4.1,0,2*Math.PI);ctx.fill()
+ }
+ el(id+"Summary").textContent=n? (side?n.toLocaleString("en")+" occupied voxels":groups.size+" active event"+(groups.size===1?"":"s")+"  ·  "+seen.size+" projected points"):"No occupied centers in this layer on this date."
+}
+function render(){
+ const t=Number(slider.value),date=new Date(d.start+"T00:00:00Z");date.setUTCDate(date.getUTCDate()+t);
+ el("stamp").textContent=date.toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric",timeZone:"UTC"});
+ for(const [j,id] of ["left","right"].entries()){
+  const headline=key==="pacific"?["Daily overlap","Direct connectivity"][j]:["Recovered events",key==="llc"?"Native tiles":"Longitude sectors"][j];
+  el(id+"Title").textContent=headline;
+  if(key==="pacific")surface(id,j,headline,t);else volume(id,j,headline,t)
+ }
+}
+function stop(){clearInterval(timer);timer=null;el("play").textContent="Play"}
+function move(delta){slider.value=(Number(slider.value)+delta+d.n)%d.n;render()}
+function select(k){
+ stop();key=k;d=data[k];const [title,desc,stem,initial,note]=meta[k];
+ for(const b of document.querySelectorAll("button[data-case]"))b.setAttribute("aria-pressed",String(b.dataset.case===key));
+ el("title").textContent=title;el("explain").textContent=desc;el("note").textContent=note;
+ el("read").href="html/"+stem+".html";slider.max=d.n-1;slider.value=initial;
+ el("depthControl").hidden=!d.depth;layer.replaceChildren(new Option("All depths","all"));
+ if(d.depth)d.depth.forEach((z,j)=>layer.add(new Option(z.toFixed(1)+" m",String(j))));
+ const legend=el("legend");legend.replaceChildren();
+ function entry(color,label){const item=document.createElement("span"),chip=document.createElement("i");chip.style.background=color;item.append(chip,label);legend.appendChild(item)}
+ if(d.depth){
+  for(let i=0;i<(key==="llc"?4:3);i++)entry(palette[i],"Event "+(i+1));
+  entry("#147296",key==="llc"?"Tile 3":"West of 180°");entry("#cf632e",key==="llc"?"Tile 11":"East of 180°")
+ }
+ render()
+}
+for(const b of document.querySelectorAll("button[data-case]"))b.onclick=()=>select(b.dataset.case);
+el("play").onclick=()=>{if(timer)stop();else{el("play").textContent="Pause";timer=setInterval(()=>move(1),520)}};
+el("prev").onclick=()=>{stop();move(-1)};el("next").onclick=()=>{stop();move(1)};
+slider.oninput=()=>{stop();render()};layer.onchange=render;
+if(data)select("pacific");
+</script></body></html>

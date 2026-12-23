@@ -4,6 +4,12 @@ from html import escape
 
 directory = Path(__file__).resolve().parent
 topics = [
+    ('13_atlantic_neighbors', 'Coastal smoothing', 'Reproduce a saved surface fraction and inspect one coastal neighborhood.'),
+    ('14_pacific_tracks', 'Eastern tropical Pacific', 'Track the same 61-day field by daily overlap and direct connectivity.'),
+    ('15_dateline_tracks', 'Southern Ocean date line', 'Recover three events and rotate the grid to check longitude wrapping.'),
+    ('16_llc_tracks', 'Subsurface North Atlantic', 'Recover four native LLC events and trace a contact between tiles 3 and 11.'),
+    ('17_australia_era5', 'Australian heatwave', 'Replay 13 days of ERA5 air temperature and sample a moving disk out to 2R.'),
+
     ("01_tracking_concepts", "3-D tracking and boundaries", "MATLAB-verified periodic boundaries, splits, and merges; two different 3-D event definitions."),
     ("02_real_3d", "Real three-dimensional data", "400×160×731: occurrence frequency, event statistics, and real event evolution."),
     ("03_regular_4d", "Regular four-dimensional connectivity", "Periodic longitude and depth/time diagonals; exact event membership comparisons."),
@@ -35,8 +41,8 @@ page = '''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewp
 header{background:#102e45;color:white;padding:48px max(24px,calc((100vw - 1250px)/2)) 36px}header p{max-width:850px;color:#cddfe9}
 h1{font-size:34px;letter-spacing:-.5px;margin:4px 0}main{max-width:1300px;margin:auto;padding:28px 24px}section{background:white;margin-bottom:28px;padding:24px;border:1px solid #dde5eb;border-radius:14px}
 .topic{display:flex;align-items:center;gap:14px}.topic span{background:#e4f3f2;color:#066f71;font-size:22px;font-weight:700;padding:8px 14px;border-radius:8px}h2{margin:0;font-size:24px}nav{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}a{color:#056977}nav a{background:#edf6f6;padding:8px 16px;text-decoration:none;border-radius:7px}.figures{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:18px}figure{margin:0;border:1px solid #e4e9ed;border-radius:8px;overflow:hidden}img{width:100%;display:block;background:white}figcaption{font-size:12px;padding:9px 12px;background:#f8fafb;color:#52616d}footer{padding:10px 0 30px;color:#52616d;font-size:14px}.tag{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#8bd3ce}
-</style><header><div class="tag">Julia · MATLAB validation · ocean events</div><h1>MHWTracking · Notebooks & Figures</h1><p>Twelve runnable Julia notebooks with figures from actual execution and MATLAB validation assertions. Each notebook identifies real 3-D data, synthetic 4-D cases, actual LLC topology, and recorded performance measurements.</p></header><main>'''
-page = page.replace("Twelve runnable Julia notebooks", "Seven runnable Julia notebooks")
+</style><header><div class="tag">Julia · MATLAB validation · ocean events</div><h1>MHWTracking · Notebooks & Figures</h1><p>Start with five compact cases from ECCO and ERA5. The collection also includes the Tasman Sea event, algorithm demonstrations and MATLAB comparisons.</p><nav><a href="explorer.html">Explore daily tracks ↗</a></nav></header><main>'''
+
 page += "".join(cards)
 page += '<footer>See README.md for the notebook environment and reproduction commands. Each HTML notebook embeds code outputs and figures. Scientific definitions and validation scope are documented in the project docs.</footer></main></html>'
 (directory / "gallery.html").write_text(page)

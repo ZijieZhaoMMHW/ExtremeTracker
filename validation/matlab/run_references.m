@@ -5,6 +5,7 @@ if nargin==0, full_data=false; end
 root=fileparts(fileparts(fileparts(mfilename('fullpath'))));
 addpath(root); setup_extremetracker();
 generate_reference(root);
+case_references();
 direct_reference(root);
 spn_options_reference(root);
 event_reference(root);

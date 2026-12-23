@@ -22,3 +22,8 @@ The supplied LLC90 seams and the separate spherical vertex table are from
 LLC_vertex_20261202. The compact NetCDF event excerpts retain occupied cell
 indices and archive metadata only. The Tasman inputs retain their original
 source and are retrieved separately. See data/ and docs/validation_report.md.
+
+The five worked cases use regional extracts from processed ECCOv4r4 masks
+and tracks, and the public AustraliaHW example at the upstream revision above.
+The Australian example contains modified Copernicus Climate Change Service
+information from ERA5. See data/cases/README.md for sources and scope.

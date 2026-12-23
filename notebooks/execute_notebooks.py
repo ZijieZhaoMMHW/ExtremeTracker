@@ -25,13 +25,13 @@ def main():
         parser.error("Julia executable not found; pass --julia")
 
     # Keep registration/runtime files inside this workspace, not in user-wide Jupyter config.
-    data = DIRECTORY / ".jupyter"
-    kernel_dir = data / "kernels" / "mhwtracking-local"
+    jupyter_data = DIRECTORY / ".jupyter"
+    kernel_dir = jupyter_data / "kernels" / "mhwtracking-local"
     kernel_dir.mkdir(parents=True, exist_ok=True)
-    runtime = data / "runtime"
+    runtime = jupyter_data / "runtime"
     runtime.mkdir(parents=True, exist_ok=True)
     os.environ["JUPYTER_RUNTIME_DIR"] = str(runtime)
-    os.environ["IPYTHONDIR"] = str(data / "ipython")
+    os.environ["IPYTHONDIR"] = str(jupyter_data / "ipython")
     spec = {
         "argv": [args.julia, "-i", "--startup-file=no", f"--project={DIRECTORY}",
                  "-e", "import IJulia; IJulia.run_kernel()", "{connection_file}"],
@@ -49,7 +49,7 @@ def main():
         print(f"Executing {path.name} ...", flush=True)
         notebook = nbformat.read(path, as_version=4)
         manager = KernelManager(kernel_name="mhwtracking-local",
-            kernel_spec_manager=KernelSpecManager(kernel_dirs=[str(data / "kernels")]))
+            kernel_spec_manager=KernelSpecManager(kernel_dirs=[str(jupyter_data / "kernels")]))
         client = NotebookClient(notebook, km=manager, timeout=900, startup_timeout=300,
             resources={"metadata": {"path": str(DIRECTORY)}}, allow_errors=False, record_timing=True)
         start = time.monotonic()

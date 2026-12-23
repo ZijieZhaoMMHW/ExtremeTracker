@@ -23,3 +23,7 @@ Use a binary longitude × latitude × day array. Both versions reject unmasked m
 Each track has day, xloc, yloc, ori_day, ori_order, split_num and split_day. Audit columns are expected cells, assigned cells, duplicates within a track, duplicates across tracks, missing cells, unexpected cells and active tracks. Ownership checks run before lifetime filtering. Julia also accepts min_duration and overlap_ratio overrides. Use their defaults for comparison.
 
 [Comparison protocol and results](../../docs/validation_report.md)
+
+## Real-data walkthrough
+
+[Eastern tropical Pacific](../../notebooks/14_pacific_tracks.ipynb) · Track the same 61-day field by daily overlap and direct connectivity. [Julia](../../examples/example_pacific.jl) · [MATLAB](../../examples/example_pacific.m)

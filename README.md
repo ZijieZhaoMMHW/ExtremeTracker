@@ -6,6 +6,22 @@ Track marine heatwaves on regular longitude–latitude and tiled LLC ocean grids
 
 ![Geographic snapshots and event-centered views of the 2015–2016 Tasman Sea event](docs/tasman_normalization.png)
 
+## Start with real tracks
+
+[Five worked cases](docs/field_cases.md) run offline from the included MAT files. The [daily track explorer](notebooks/explorer.html) runs in a browser after cloning. Scrub through dates, switch layers and compare the recovered IDs with native LLC tiles.
+
+| Dataset | Question | Notebook |
+|---|---|---|
+| Eastern tropical Pacific, May–June 1997 | How can two trackers retain the same cells and return 19 and 6 tracks? | [Compare identities](notebooks/14_pacific_tracks.ipynb) |
+| Southern Ocean, July–August 1995 | Does moving the longitude seam change any track? | [Rotate a 4-D grid](notebooks/15_dateline_tracks.ipynb) |
+| North Atlantic, March 1995 | Which two native tile cells connect a subsurface event? | [Inspect the LLC seam](notebooks/16_llc_tracks.ipynb) |
+| Western North Atlantic, July 2015 | Which wet neighbors enter a coastal average? | [Check the smoothing](notebooks/13_atlantic_neighbors.ipynb) |
+| Australia, January 2013 | Does peak intensity coincide with the midpoint of a heatwave? | [Normalize ERA5 anomalies](notebooks/17_australia_era5.ipynb) |
+
+![The same Pacific surface mask tracked by daily overlap and by direct connectivity](notebooks/figures/14_pacific_identities.png)
+
+The rows use separate color keys. The first method preserves multiple identities through a merger. The second follows continuous paths through space and time. These counts describe the selected window only.
+
 ## Choose an event definition
 
 | Input axes | Function | What links two cells? | Walkthrough |
@@ -63,7 +79,7 @@ The overlap tracker requires a binary mask. For the supplied `mhw_ts.mat`, finit
 
 ## Reproduce the examples
 
-[Paired scripts](examples/README.md) and [twelve notebooks](notebooks/README.md) cover every tracker and auxiliary method. The tiny 4-D fixtures replay two archived tracks without downloading the full archives. To fetch the five original Tasman Sea files from the author's repository, run `python3 examples/fetch_tasman.py`. The script verifies SHA-256 before installing each file. For local copies set `MHW_TASMAN_DATA_DIR`.
+[Paired scripts](examples/README.md) and [seventeen notebooks](notebooks/README.md) cover every tracker and auxiliary method. The tiny 4-D fixtures replay two archived tracks without downloading the full archives. To fetch the five original Tasman Sea files from the author's repository, run `python3 examples/fetch_tasman.py`. The script verifies SHA-256 before installing each file. For local copies set `MHW_TASMAN_DATA_DIR`.
 
 [Validation](docs/validation_report.md) includes exact event memberships and metadata, every daily audit entry, all 6,910 supplied LLC90 seam pairs, periodic-longitude controls and numerical field comparisons. [Performance measurements](docs/performance.md) describe the input and timing scope.
 

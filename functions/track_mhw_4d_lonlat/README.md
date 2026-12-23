@@ -23,3 +23,7 @@ Every interior voxel has up to 80 neighbors. Across the longitude seam, latitude
 See [the two archived events](../../notebooks/10_archived_events.ipynb) and [the boundary suite](../../validation/validate_seams.jl).
 
 [Comparison protocol and results](../../docs/validation_report.md)
+
+## Real-data walkthrough
+
+[Southern Ocean date line](../../notebooks/15_dateline_tracks.ipynb) · Recover three events and rotate the grid to check longitude wrapping. [Julia](../../examples/example_volume.jl) · [MATLAB](../../examples/example_volume.m)

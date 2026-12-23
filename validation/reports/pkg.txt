@@ -1,4 +1,10 @@
 Compared 89830 LLC90 pairs, 125 longitude offsets and two controls.
+Wet interior cells 1831, changed decisions 18
+Daily overlap 19, direct 6, axial 6, unfiltered 10
+dateline, 9937 occupied voxels, 5 components before joining, 3 after
+llc, 3057 occupied voxels, 5 components before joining, 4 after
+Peak day 4 of 13, R = 1988.337 km
+ERA5 maximum absolute errors (K), daily and stage fields 8.926193117986259e-14 4.984901380566953e-14
 Test Summary: | Pass  Total   Time
-MHWTracking   | 2194   2194  28.3s
+MHWTracking   | 2419   2419  32.0s
      Testing MHWTracking tests passed

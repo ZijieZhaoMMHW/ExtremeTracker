@@ -23,3 +23,7 @@ Input dimensions are i × j × tile × depth × time. The four physical axes hav
 Both languages default to the [LLC90 shared-vertex table](../../data/llc_grid/README.md). For another grid pass its N × 2 matrix as the second argument. Julia also accepts a reusable LLCTopology. See [corner contacts](../../notebooks/11_corner_contacts.ipynb) and [the two archived events](../../notebooks/10_archived_events.ipynb).
 
 [Comparison protocol and results](../../docs/validation_report.md)
+
+## Real-data walkthrough
+
+[Subsurface North Atlantic](../../notebooks/16_llc_tracks.ipynb) · Recover four native LLC events and trace a contact between tiles 3 and 11. [Julia](../../examples/example_volume.jl) · [MATLAB](../../examples/example_volume.m)

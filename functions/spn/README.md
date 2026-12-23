@@ -25,3 +25,7 @@ Optional arguments after the flag are radius_factor, res, extrap_method and buff
 The bundled MATLAB spn_reference preserves the upstream linear default. Both public spn front ends default to none. For linear extrapolation Julia invokes MATLAB in batch mode via MATLAB_BIN, optionally with MATLAB_ARCH. See [the full walkthrough](../../docs/tasman_sea_example.md) and [the 0° crossing](../../notebooks/12_spn_dateline.ipynb).
 
 [Comparison protocol and results](../../docs/validation_report.md)
+
+## Real-data walkthrough
+
+[Australian heatwave](../../notebooks/17_australia_era5.ipynb) · Replay 13 days of ERA5 air temperature and sample a moving disk out to 2R. [Julia](../../examples/example_australia.jl) · [MATLAB](../../examples/example_australia.m)
