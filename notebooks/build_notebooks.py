@@ -6,7 +6,7 @@ import nbformat
 DIRECTORY = Path(__file__).resolve().parent
 
 
-def build(path):
+def read_cells(path):
     cells, lines, kind = [], [], "code"
 
     def flush():
@@ -28,6 +28,11 @@ def build(path):
         else:
             lines.append(line)
     flush()
+    return cells
+
+
+def build(path):
+    cells = read_cells(path)
     notebook = nbformat.v4.new_notebook(cells=cells, metadata={
         "kernelspec": {"display_name": "Julia 1.12", "language": "julia", "name": "julia-1.12"},
         "language_info": {"name": "julia", "version": "1.12.3", "file_extension": ".jl", "mimetype": "application/julia"},

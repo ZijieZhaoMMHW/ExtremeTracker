@@ -7511,17 +7511,19 @@ a.anchor-link {
 <!-- End of mermaid configuration --></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=024c82e6e43836d6">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=447b4e366fd09774">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="13-%C2%B7-Which-neighbors-count-near-a-coast?">13 · Which neighbors count near a coast?<a class="anchor-link" href="#13-%C2%B7-Which-neighbors-count-near-a-coast?">¶</a></h1><p>On 1 July 2015, the half-degree ECCOv4r4 surface mask contains active water next to dry cells in the western North Atlantic. Restore the wet mask, reproduce a saved 3° average, then test what happens when the neighbor count stays fixed. The same data run in MATLAB with <code>example_atlantic</code>.</p>
+<h1 id="13-%C2%B7-Which-ocean-cells-enter-a-coastal-average?">13 · Which ocean cells enter a coastal average?<a class="anchor-link" href="#13-%C2%B7-Which-ocean-cells-enter-a-coastal-average?">¶</a></h1><p>Compare a 3° window and the 49 nearest wet centers in the western North Atlantic on 1 July 2015. Both methods start with the same binary heatwave mask.</p>
+<p>Run the steps in order from the repository root. Each figure uses the arrays computed above it.</p>
+<h2 id="1.-Set-up-the-session">1. Set up the session<a class="anchor-link" href="#1.-Set-up-the-session">¶</a></h2><p>Load the package and the plotting defaults. The style settings control fonts, panel spacing and colors.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=08f95e2b949d0431">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=60cc22b259fda9a8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7531,10 +7533,6 @@ a.anchor-link {
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-julia"><pre><span></span><span class="n">include</span><span class="p">(</span><span class="n">isfile</span><span class="p">(</span><span class="s">"bootstrap.jl"</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">"bootstrap.jl"</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">"notebooks/bootstrap.jl"</span><span class="p">)</span>
 <span class="n">include</span><span class="p">(</span><span class="n">joinpath</span><span class="p">(</span><span class="n">ROOT</span><span class="p">,</span><span class="s">"notebooks"</span><span class="p">,</span><span class="s">"case_plots.jl"</span><span class="p">))</span>
-<span class="n">include</span><span class="p">(</span><span class="n">joinpath</span><span class="p">(</span><span class="n">ROOT</span><span class="p">,</span><span class="s">"examples"</span><span class="p">,</span><span class="s">"example_atlantic.jl"</span><span class="p">))</span>
-<span class="n">a</span><span class="o">=</span><span class="n">example_atlantic</span><span class="p">()</span>
-<span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="o">=</span><span class="n">a</span><span class="o">.</span><span class="n">ix</span><span class="p">,</span><span class="n">a</span><span class="o">.</span><span class="n">iy</span>
-<span class="n">println</span><span class="p">(</span><span class="s">"Input "</span><span class="p">,</span><span class="n">size</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">raw</span><span class="p">),</span><span class="s">" with a three-cell margin. Wet centers in the interior "</span><span class="p">,</span><span class="n">count</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">wet</span><span class="p">[</span><span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="p">]))</span>
 </pre></div>
 </div>
 </div>
@@ -7548,31 +7546,23 @@ a.anchor-link {
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>Julia 1.12.3 | MHWTracking 0.2.0
-Wet interior cells 1831, changed decisions 18</pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>
-Input (60, 48) with a three-cell margin. Wet centers in the interior 1831
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c62069f056424ac6">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=19d168fcbf24be54">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Restore-the-original-window">Restore the original window<a class="anchor-link" href="#Restore-the-original-window">¶</a></h2><p>At 0.5° spacing, ±1.5° covers up to 49 grid centers. A dry point is missing, while an inactive wet point contributes zero. Compare only the interior to the result computed on the full grid. Gray marks unavailable or dry centers. Spherical KNN uses the 49 nearest wet points available in this excerpt, including the target.</p>
+<h2 id="2.-Read-the-coastal-snapshot">2. Read the coastal snapshot<a class="anchor-link" href="#2.-Read-the-coastal-snapshot">¶</a></h2><p>Convert the presence mask to floating point. Exclude land by setting its values to NaN. Keep zero for ocean cells without a heatwave.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3aa61932a4176591">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=656e47658fcfd2e9">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7580,11 +7570,98 @@ Input (60, 48) with a three-cell margin. Wet centers in the interior 1831
 <div class="jp-InputPrompt jp-InputArea-prompt">In [2]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-julia"><pre><span></span><span class="n">box</span><span class="o">=</span><span class="n">convzz</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">raw</span><span class="p">,</span><span class="n">grid_nearby_index</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">lon</span><span class="p">,</span><span class="n">a</span><span class="o">.</span><span class="n">lat</span><span class="p">,</span><span class="mf">1.5</span><span class="p">),</span><span class="n">a</span><span class="o">.</span><span class="n">wet</span><span class="p">)</span>
-<span class="n">source</span><span class="o">=</span><span class="n">matread</span><span class="p">(</span><span class="n">joinpath</span><span class="p">(</span><span class="n">ROOT</span><span class="p">,</span><span class="s">"data"</span><span class="p">,</span><span class="s">"cases"</span><span class="p">,</span><span class="s">"atlantic.mat"</span><span class="p">))</span>
-<span class="nd">@test</span><span class="w"> </span><span class="n">isequal</span><span class="p">(</span><span class="n">box</span><span class="p">[</span><span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="p">],</span><span class="n">source</span><span class="p">[</span><span class="s">"window_reference"</span><span class="p">][</span><span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="p">])</span>
-<span class="nd">@test</span><span class="w"> </span><span class="n">all</span><span class="p">(</span><span class="n">isnan</span><span class="p">,</span><span class="n">box</span><span class="p">[</span><span class="o">.!</span><span class="n">a</span><span class="o">.</span><span class="n">wet</span><span class="p">])</span>
-<span class="n">fig</span><span class="o">=</span><span class="n">Figure</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">1180</span><span class="p">,</span><span class="mi">387</span><span class="p">))</span>
+<div class="highlight hl-julia"><pre><span></span><span class="n">f</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">matread</span><span class="p">(</span><span class="n">joinpath</span><span class="p">(</span><span class="n">ROOT</span><span class="p">,</span><span class="w"> </span><span class="s">"data"</span><span class="p">,</span><span class="w"> </span><span class="s">"cases"</span><span class="p">,</span><span class="w"> </span><span class="s">"atlantic.mat"</span><span class="p">))</span>
+<span class="n">lon</span><span class="p">,</span><span class="w"> </span><span class="n">lat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">vec</span><span class="p">(</span><span class="n">f</span><span class="p">[</span><span class="s">"lon"</span><span class="p">]),</span><span class="w"> </span><span class="n">vec</span><span class="p">(</span><span class="n">f</span><span class="p">[</span><span class="s">"lat"</span><span class="p">])</span>
+<span class="n">wet</span><span class="p">,</span><span class="w"> </span><span class="n">raw</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">Bool</span><span class="o">.</span><span class="p">(</span><span class="n">f</span><span class="p">[</span><span class="s">"wet"</span><span class="p">]),</span><span class="w"> </span><span class="kt">Float64</span><span class="o">.</span><span class="p">(</span><span class="n">f</span><span class="p">[</span><span class="s">"raw"</span><span class="p">])</span>
+<span class="n">raw</span><span class="p">[</span><span class="o">.!</span><span class="n">wet</span><span class="p">]</span><span class="w"> </span><span class="o">.=</span><span class="w"> </span><span class="nb">NaN</span><span class="w">  </span><span class="c"># Exclude missing neighbors from the denominator.</span>
+<span class="n">println</span><span class="p">(</span><span class="n">size</span><span class="p">(</span><span class="n">raw</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>(60, 48)
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=bd7e57f524d4d669">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="3.-Calculate-the-two-fractions">3. Calculate the two fractions<a class="anchor-link" href="#3.-Calculate-the-two-fractions">¶</a></h2><p>Use a 1.5° half-width and compare with the 49 nearest wet centers. The three-cell margin supplies neighbors to the coordinate window. Count changes only in the interior at an inclusive threshold of 0.5.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9aac15d236316fc8">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [3]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-julia"><pre><span></span><span class="n">window</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">grid_nearby_index</span><span class="p">(</span><span class="n">lon</span><span class="p">,</span><span class="w"> </span><span class="n">lat</span><span class="p">,</span><span class="w"> </span><span class="mf">1.5</span><span class="p">)</span>
+<span class="n">box</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">convzz</span><span class="p">(</span><span class="n">raw</span><span class="p">,</span><span class="w"> </span><span class="n">window</span><span class="p">,</span><span class="w"> </span><span class="n">wet</span><span class="p">)</span>
+<span class="n">near</span><span class="p">,</span><span class="w"> </span><span class="n">neighbors</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">knn_smooth</span><span class="p">(</span><span class="n">raw</span><span class="p">,</span><span class="w"> </span><span class="n">lon</span><span class="p">,</span><span class="w"> </span><span class="n">lat</span><span class="p">,</span><span class="w"> </span><span class="n">wet</span><span class="p">,</span><span class="w"> </span><span class="mi">49</span><span class="p">)</span>
+<span class="nd">@assert</span><span class="w"> </span><span class="n">isequal</span><span class="p">(</span><span class="n">near</span><span class="p">,</span><span class="w"> </span><span class="n">convzz</span><span class="p">(</span><span class="n">raw</span><span class="p">,</span><span class="w"> </span><span class="n">neighbors</span><span class="p">,</span><span class="w"> </span><span class="n">wet</span><span class="p">))</span>
+<span class="n">ix</span><span class="p">,</span><span class="w"> </span><span class="n">iy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="o">:</span><span class="n">length</span><span class="p">(</span><span class="n">lon</span><span class="p">)</span><span class="o">-</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="o">:</span><span class="n">length</span><span class="p">(</span><span class="n">lat</span><span class="p">)</span><span class="o">-</span><span class="mi">3</span>
+<span class="nd">@assert</span><span class="w"> </span><span class="n">isequal</span><span class="p">(</span><span class="n">box</span><span class="p">[</span><span class="n">ix</span><span class="p">,</span><span class="n">iy</span><span class="p">],</span><span class="w"> </span><span class="n">f</span><span class="p">[</span><span class="s">"window_reference"</span><span class="p">][</span><span class="n">ix</span><span class="p">,</span><span class="n">iy</span><span class="p">])</span>
+<span class="n">changed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">box</span><span class="w"> </span><span class="o">.&gt;=</span><span class="w"> </span><span class="mf">0.5</span><span class="p">)</span><span class="w"> </span><span class="o">.!=</span><span class="w"> </span><span class="p">(</span><span class="n">near</span><span class="w"> </span><span class="o">.&gt;=</span><span class="w"> </span><span class="mf">0.5</span><span class="p">)</span>
+<span class="n">println</span><span class="p">(</span><span class="s">"Wet interior cells </span><span class="si">$</span><span class="p">(</span><span class="n">count</span><span class="p">(</span><span class="n">wet</span><span class="p">[</span><span class="n">ix</span><span class="p">,</span><span class="n">iy</span><span class="p">]))</span><span class="s">, changed decisions </span><span class="si">$</span><span class="p">(</span><span class="n">count</span><span class="p">(</span><span class="n">changed</span><span class="p">[</span><span class="n">ix</span><span class="p">,</span><span class="n">iy</span><span class="p">]))</span><span class="s">"</span><span class="p">)</span>
+<span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(;</span><span class="n">raw</span><span class="p">,</span><span class="n">lon</span><span class="p">,</span><span class="n">lat</span><span class="p">,</span><span class="n">wet</span><span class="p">,</span><span class="n">box</span><span class="p">,</span><span class="n">near</span><span class="p">,</span><span class="n">window</span><span class="p">,</span><span class="n">neighbors</span><span class="p">,</span><span class="n">changed</span><span class="p">)</span>
+<span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ix</span><span class="p">,</span><span class="n">iy</span>
+<span class="n">println</span><span class="p">(</span><span class="n">count</span><span class="p">(</span><span class="n">wet</span><span class="p">[</span><span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="p">]),</span><span class="s">" wet centers and "</span><span class="p">,</span><span class="n">count</span><span class="p">(</span><span class="n">changed</span><span class="p">[</span><span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="p">]),</span><span class="s">" changes"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>Wet interior cells 1831, changed decisions 18
+1831 wet centers and 18 changes
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=06835cd5eeafe609">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="4.-Map-the-interior">4. Map the interior<a class="anchor-link" href="#4.-Map-the-interior">¶</a></h2><p>The black line follows the edge of the wet mask. Gray marks land. At a common scale, compare the two gradients along the coast.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d94f65f627db28ec">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [4]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-julia"><pre><span></span><span class="n">fig</span><span class="o">=</span><span class="n">Figure</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">1180</span><span class="p">,</span><span class="mi">387</span><span class="p">))</span>
 <span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">j</span><span class="p">,(</span><span class="n">title</span><span class="p">,</span><span class="n">field</span><span class="p">))</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">enumerate</span><span class="p">(</span><span class="n">zip</span><span class="p">([</span><span class="s">"(a) MHW mask"</span><span class="p">,</span><span class="s">"(b) 3° window"</span><span class="p">,</span><span class="s">"(c) 49 nearest neighbors"</span><span class="p">],[</span><span class="n">a</span><span class="o">.</span><span class="n">raw</span><span class="p">,</span><span class="n">box</span><span class="p">,</span><span class="n">a</span><span class="o">.</span><span class="n">near</span><span class="p">]))</span>
 <span class="w">    </span><span class="n">ax</span><span class="o">=</span><span class="n">Axis</span><span class="p">(</span><span class="n">fig</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="n">j</span><span class="p">];</span><span class="n">title</span><span class="p">,</span><span class="n">xlabel</span><span class="o">=</span><span class="s">"Longitude (°E)"</span><span class="p">,</span><span class="n">ylabel</span><span class="o">=</span><span class="n">j</span><span class="o">==</span><span class="mi">1</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">"Latitude (°N)"</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">""</span><span class="p">)</span>
 <span class="w">    </span><span class="n">geographic!</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span><span class="o">-</span><span class="mi">70</span><span class="o">:</span><span class="mi">5</span><span class="o">:-</span><span class="mi">55</span><span class="p">,</span><span class="mi">30</span><span class="o">:</span><span class="mi">5</span><span class="o">:</span><span class="mi">45</span><span class="p">;</span><span class="n">col</span><span class="o">=</span><span class="n">j</span><span class="p">)</span>
@@ -7611,29 +7688,29 @@ Input (60, 48) with a three-cell margin. Wet centers in the interior 1831
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=078ae4071511e47d">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=97a332069c403b5a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Inspect-one-changed-decision">Inspect one changed decision<a class="anchor-link" href="#Inspect-one-changed-decision">¶</a></h2><p>Use the same inclusive 0.5 threshold for both smoothers. Pick the first changed center with the largest difference in fraction. Each dot below is an actual wet neighbor. Orange indicates active cells, blue indicates inactive cells and the black cross marks the target. All selections use the supplied crop.</p>
+<h2 id="5.-Inspect-the-largest-change-across-the-threshold">5. Inspect the largest change across the threshold<a class="anchor-link" href="#5.-Inspect-the-largest-change-across-the-threshold">¶</a></h2><p>Of 1,831 wet centers, 18 change classification. Find the largest difference among them. The cross marks the target, orange marks active neighbors and blue marks inactive neighbors.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a6f5ceabd7ef6a2f">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=2173a6490372913d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [3]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [5]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-julia"><pre><span></span><span class="n">changed</span><span class="o">=</span><span class="n">findall</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">changed</span><span class="p">[</span><span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="p">])</span>
-<span class="nd">@test</span><span class="w"> </span><span class="o">!</span><span class="n">isempty</span><span class="p">(</span><span class="n">changed</span><span class="p">)</span>
-<span class="n">candidates</span><span class="o">=</span><span class="p">[</span><span class="kt">CartesianIndex</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">[</span><span class="mi">1</span><span class="p">]],</span><span class="n">y</span><span class="p">[</span><span class="n">i</span><span class="p">[</span><span class="mi">2</span><span class="p">]])</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">changed</span><span class="p">]</span>
+<div class="highlight hl-julia"><pre><span></span><span class="n">selected</span><span class="o">=</span><span class="n">findall</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">changed</span><span class="p">[</span><span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="p">])</span>
+<span class="nd">@test</span><span class="w"> </span><span class="o">!</span><span class="n">isempty</span><span class="p">(</span><span class="n">selected</span><span class="p">)</span>
+<span class="n">candidates</span><span class="o">=</span><span class="p">[</span><span class="kt">CartesianIndex</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">[</span><span class="mi">1</span><span class="p">]],</span><span class="n">y</span><span class="p">[</span><span class="n">i</span><span class="p">[</span><span class="mi">2</span><span class="p">]])</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">selected</span><span class="p">]</span>
 <span class="n">p</span><span class="o">=</span><span class="n">candidates</span><span class="p">[</span><span class="n">argmax</span><span class="p">([</span><span class="n">abs</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">near</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">-</span><span class="n">a</span><span class="o">.</span><span class="n">box</span><span class="p">[</span><span class="n">i</span><span class="p">])</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">candidates</span><span class="p">])]</span>
-<span class="n">println</span><span class="p">(</span><span class="s">"Threshold changes "</span><span class="p">,</span><span class="n">length</span><span class="p">(</span><span class="n">changed</span><span class="p">),</span><span class="s">" / "</span><span class="p">,</span><span class="n">count</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">wet</span><span class="p">[</span><span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="p">]),</span><span class="s">" wet centers"</span><span class="p">)</span>
+<span class="n">println</span><span class="p">(</span><span class="s">"Threshold changes "</span><span class="p">,</span><span class="n">length</span><span class="p">(</span><span class="n">selected</span><span class="p">),</span><span class="s">" / "</span><span class="p">,</span><span class="n">count</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">wet</span><span class="p">[</span><span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="p">]),</span><span class="s">" wet centers"</span><span class="p">)</span>
 <span class="n">fig</span><span class="o">=</span><span class="n">Figure</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">960</span><span class="p">,</span><span class="mi">450</span><span class="p">))</span>
 <span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">j</span><span class="p">,(</span><span class="n">title</span><span class="p">,</span><span class="n">ids</span><span class="p">))</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">enumerate</span><span class="p">([(</span><span class="s">"Window"</span><span class="p">,</span><span class="n">a</span><span class="o">.</span><span class="n">window</span><span class="p">[</span><span class="n">p</span><span class="p">]),(</span><span class="s">"Spherical KNN"</span><span class="p">,</span><span class="n">a</span><span class="o">.</span><span class="n">neighbors</span><span class="p">[</span><span class="n">p</span><span class="p">])])</span>
 <span class="w">    </span><span class="n">q</span><span class="o">=</span><span class="n">filter</span><span class="p">(</span><span class="n">i</span><span class="o">-&gt;</span><span class="n">a</span><span class="o">.</span><span class="n">wet</span><span class="p">[</span><span class="n">i</span><span class="p">],</span><span class="n">ids</span><span class="p">)</span>
@@ -7661,13 +7738,7 @@ Input (60, 48) with a three-cell margin. Wet centers in the interior 1831
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Threshold changes 18</pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre> / 1831 wet centers
+<pre>Threshold changes 18 / 1831 wet centers
 </pre>
 </div>
 </div>
@@ -7680,22 +7751,22 @@ Input (60, 48) with a three-cell margin. Wet centers in the interior 1831
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cfcb58332a50b71f">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=59744d012b3d1c43">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Audit-against-MATLAB">Audit against MATLAB<a class="anchor-link" href="#Audit-against-MATLAB">¶</a></h2><p>Check the order of every selected neighbor and every finite or missing fraction. For a larger application, compute the neighbor table on the desired domain and reuse it on each day with <code>convzz</code>.</p>
+<h2 id="6.-Verify-the-neighbor-lists">6. Verify the neighbor lists<a class="anchor-link" href="#6.-Verify-the-neighbor-lists">¶</a></h2><p>Check the stored ordering, both means and all changed classifications. Reuse a neighbor list for another day only when the grid and the wet mask stay fixed.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=bdbdd34605e08263">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cefe2acbc85236a8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [4]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [6]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-julia"><pre><span></span><span class="n">ref</span><span class="o">=</span><span class="n">refcase</span><span class="p">(</span><span class="s">"atlantic"</span><span class="p">)</span>
@@ -7712,10 +7783,21 @@ Input (60, 48) with a three-cell margin. Wet centers in the interior 1831
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[4]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[6]:</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
 <pre><span class="ansi-green-intense-fg ansi-bold">Test Passed</span></pre>
 </div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3fdd717e8806d1a1">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="What-to-look-for">What to look for<a class="anchor-link" href="#What-to-look-for">¶</a></h2><p>At the selected center, the window contains 0 active cells out of 18. The spherical search extends farther across the available ocean and finds 25 out of 49. These neighbor lists are specific to the supplied crop.</p>
 </div>
 </div>
 </div>

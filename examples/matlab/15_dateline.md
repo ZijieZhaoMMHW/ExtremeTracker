@@ -1,50 +1,167 @@
-# Does moving the longitude seam change a track?
+# 15 · Does moving the longitude seam change a track?
 
-[MATLAB examples](README.md) · [Full MATLAB code](../example_volume.m) · [Julia notebook](../../notebooks/15_dateline_tracks.ipynb)
+[MATLAB index](README.md) · [Run the full script](code/walk_15_dateline.m) · [Julia notebook](../../notebooks/15_dateline_tracks.ipynb)
 
-Recover three selected Southern Ocean events from a single binary volume. The ECCOv4r4 window runs from 17 July to 4 August 1995 and keeps all 720 longitude columns.
+Recover three selected Southern Ocean events in an ECCOv4r4 window from 17 July to 4 August 1995. Keep all 720 longitude columns and the original half-degree spacing.
 
-Run the blocks in order from the repository root.
+Run the steps in order from the repository root. Each figure uses the arrays computed above it.
 
-## Find the fragments
+## 1. Set up the session
+
+Load the package and the plotting defaults. The style settings control fonts, panel spacing and colors.
 
 ```matlab
-setup_extremetracker
-v = example_volume('dateline');
-disp([v.info.n_components_before_periodic_union numel(v.tracks)])
-disp(arrayfun(@(t) sum(t.nvoxels),v.tracks))
+root = setup_extremetracker();
+style = walkthrough_style();
 ```
 
-![Southern Ocean event locations on either side of 180 degrees and occupied layer depths over 19 days.](figures/15_dateline.png)
+## 2. Read the occupied cells
 
-Five components on the grid with closed edges become **three events** after joining the longitude edges. The largest contains 8,804 occupied space–time cells. The dashed line marks 180°. The map displays longitudes continuously across that line. The second panel uses positive layer-center depths in meters. A single map point can represent multiple layers and days.
-
-## Move the seam and compare every occupied index
+Use only the dimensions and occupied indices to form the input mask. Reserve the archived group labels for the final check. The longitude and latitude vectors contain the coordinates of occupied cells in index order.
 
 ```matlab
-s = load(fullfile('data','cases','dateline.mat'));
-dims = double(s.dims);
-mask = false(dims);
-mask(s.indices) = true;
+f = load(fullfile(root,'data','cases','dateline.mat'));
+dims = double(f.dims); idx = double(f.indices(:));
+mask = false(dims); mask(idx) = true;
+assert(issorted(idx) && nnz(mask)==numel(idx))
+lon = f.lon(:); lat = f.lat(:); depth = f.depth(:);
+dates = datenum(f.start,'yyyy-mm-dd')+(0:dims(end)-1);
+disp([dims nnz(mask)])
+```
+
+## 3. Track the combined mask
+
+Join the first and last longitude columns after the bounded search. Five fragments become three events containing 9,937 occupied positions.
+
+```matlab
+[tracks,info] = track_mhw_4d_lonlat(mask,'Verbose',false);
+before = info.n_components_before_periodic_union;
+assert(isequal([before numel(tracks) nnz(mask)],[5 3 9937]))
+disp([before numel(tracks)])
+```
+
+## 4. Recover the label, layer and date of every occupied cell
+
+Match the tracker’s daily index lists to the original indices. A complete reconstruction assigns every occupied position exactly once.
+
+```matlab
+predicted = zeros(size(idx));
+for k = 1:numel(tracks)
+    ids = double(vertcat(tracks(k).idx4{:}));
+    [found,loc] = ismember(ids,idx);
+    assert(all(found) && ~any(predicted(loc)))
+    predicted(loc) = k;
+end
+assert(all(predicted>0))
+[i,j,z,day] = ind2sub(dims,idx);
+```
+
+## 5. Map the tracks and their vertical extent
+
+Use continuous longitudes around 180° only for the map. The dashed line marks the date line. The second panel shows layer centers in meters, with depth increasing downward.
+
+```matlab
+x = mod(lon,360);
+markers = {'o','s','^','d'};
+ax = style.axes(1,2,1170,510,false,132);
+for k = 1:numel(tracks)
+    ids = find(predicted==k);
+    axes(ax(1)); hold on
+    handles(k) = scatter(x(ids),lat(ids),68,style.colors(k,:),markers{k},'filled');
+    names{k} = sprintf('Event %d (%d d)',k,numel(tracks(k).day));
+    axes(ax(2)); hold on
+    scatter(day(ids),depth(z(ids)),70,style.colors(k,:),markers{k},'filled');
+end
+axes(ax(1)); xline(180,'k--');
+style.panel(gca,1,'Event footprints',171:3:183,-74:3:-59);
+axes(ax(2)); set(gca,'YDir','reverse'); grid on
+marks = round(linspace(1,numel(dates),5));
+xticks(marks); xticklabels(datestr(dates(marks),'dd mmm'));
+xlabel('Date in 1995'); ylabel('Layer center depth (m)');
+style.panel(gca,2,'Vertical extent');
+legend(ax(1),handles,names,'Location','southoutside','NumColumns',2,'FontSize',13);
+style.save(gcf,'15_dateline_volumes');
+```
+
+![Map the tracks and their vertical extent](figures/15_dateline_volumes.png)
+
+## 6. Count the largest event on each side
+
+Group the largest event by side of 180°. Show the first and last days and the busiest interior day with both sides occupied. The two colors now identify sides of the boundary. Each bar counts occupied cells across all layers.
+
+```matlab
+[~,k] = max(arrayfun(@(tr) sum(tr.nvoxels),tracks));
+keep = predicted==k; days = double(tracks(k).day(:));
+side = 1+(i>360);
+sides = unique(side(keep)); names = {'East of 180°','West of 180°'};
+counts = zeros(numel(days),2);
+for j = 1:numel(days)
+    for u = 1:2
+        counts(j,u) = nnz(keep & day==days(j) & side==sides(u));
+    end
+end
+assert(isequal(sum(counts,2),double(tracks(k).nvoxels(:))))
+both = find(all(counts>0,2)); [~,b] = max(sum(counts(both,:),2));
+slots = [1 max(2,min(both(b),numel(days)-1)) numel(days)];
+colors = [0 .447 .741;.85 .325 .098];
+ax = style.axes(2,3,1150,675);
+for p = 1:3
+    axes(ax(1,p)); hold on; d = days(slots(p));
+    for u = 1:2
+        q = keep & day==d & side==sides(u);
+        scatter(x(q),lat(q),80,colors(u,:),'filled');
+    end
+    xlim([min(x(keep))-.8 max(x(keep))+.8]);
+    ylim([min(lat(keep))-.45 max(lat(keep))+.45]);
+    xline(180,'k--'); style.panel(gca,p,datestr(dates(d),'dd mmm yyyy'),177:3:183,-62:1:-59,false,p>1);
+end
+pos = ax(2,1).Position; pos(3) = sum(ax(2,3).Position([1 3]))-pos(1);
+delete(ax(2,2:3)); axes(ax(2,1)); set(gca,'Position',pos);
+bars = bar(counts,'grouped');
+for u = 1:2, bars(u).FaceColor = colors(u,:); end
+marks = round(linspace(1,numel(days),5));
+xticks(marks); xticklabels(datestr(dates(days(marks)),'dd mmm'));
+ylabel('Voxels'); set(gca,'YGrid','on');
+legend(names,'Location','southoutside','Orientation','horizontal','FontSize',14);
+style.panel(gca,4,'Daily voxel count');
+style.save(gcf,'15_dateline_history');
+```
+
+![Count the largest event on each side](figures/15_dateline_history.png)
+
+## 7. Rotate the grid and compare every index
+
+Move the seam by half a turn. The bounded search now finds three groups immediately. Undo the rotation for every index and confirm that each event has exactly the original members.
+
+```matlab
 shift = dims(1)/2;
-[moved,info] = track_mhw_4d_lonlat(circshift(mask,shift,1),'Verbose',false);
-assert(info.n_components_before_periodic_union==3 && numel(moved)==3)
+[moved,meta] = track_mhw_4d_lonlat(circshift(mask,shift,1),'Verbose',false);
+assert(meta.n_components_before_periodic_union==3 && numel(moved)==3)
 for k = 1:numel(moved)
     ids = double(vertcat(moved(k).idx4{:}));
-    [x,y,z,t] = ind2sub(dims,ids);
-    x = mod(x-1-shift,dims(1))+1;
-    original = sub2ind(dims,x,y,z,t);
-    [found,loc] = ismember(original,double(s.indices(:)));
-    assert(all(found))
-    group = unique(v.predicted(loc));
-    assert(isscalar(group))
-    expected = double(s.indices(v.predicted==group));
-    assert(isequal(sort(original(:)),sort(expected(:))))
+    [a,b,c,t] = ind2sub(dims,ids);
+    original = sub2ind(dims,mod(a-1-shift,dims(1))+1,b,c,t);
+    [found,loc] = ismember(original,idx); assert(all(found))
+    group = unique(predicted(loc)); assert(isscalar(group))
+    assert(isequal(sort(original(:)),idx(predicted==group)))
 end
 ```
 
-After the half-turn, the search already finds three groups before joining the grid edges. Undoing the shift gives the original membership of all **9,937** occupied cells. Comparing counts alone could miss a cell that moved to a different group.
+## 8. Compare with the archive
 
-The file stores complete selected tracks. Its `member` labels are reserved for checking the result. The input omits unrelated events, so these counts apply only to this exercise.
+Only now use the archived membership labels. Match whole sets of indices so renumbering events leaves the check unchanged. Also check the stored reference tracks.
 
-[Regular-grid two-cell test](03_lonlat.md) · [Data layout and provenance](../../data/cases/README.md)
+```matlab
+member = double(f.member(:));
+assert(numel(unique(member))==numel(tracks))
+for k = 1:numel(tracks)
+    group = unique(member(predicted==k));
+    assert(isscalar(group) && isequal(idx(member==group),idx(predicted==k)))
+end
+ref = load(fullfile(root,'test','fixtures','case_dateline.mat'));
+assert(isequaln(tracks,ref.tracks))
+```
+
+## What to look for
+
+The largest event contains 8,804 occupied positions. Moving the seam preserves the membership of all 9,937 positions. These checks cover the selected archive excerpts. They do not estimate detection performance for the full record.

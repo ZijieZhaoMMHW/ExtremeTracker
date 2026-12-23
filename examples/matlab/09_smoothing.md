@@ -1,39 +1,78 @@
-# What does a fixed number of ocean neighbors mean near a pole?
+# 09 · Which neighbors count at high latitudes?
 
-[MATLAB examples](README.md) · [Full MATLAB code](../example_smoothing.m) · [Julia notebook](../../notebooks/09_knn_smoothing.ipynb)
+[MATLAB index](README.md) · [Run the full script](code/walk_09_smoothing.m) · [Julia notebook](../../notebooks/09_knn_smoothing.ipynb)
 
-Use a coarse grid with 30° longitude spacing and 15° latitude spacing. The northernmost row illustrates how longitude lines converge at high latitude.
+As longitude lines converge, a fixed angular window and a fixed number of wet centers can cover different regions. Compare both at 0°, 75°N.
 
-Run the blocks in order from the repository root.
+Run the steps in order from the repository root. Each figure uses the arrays computed above it.
 
-## Compare two means
+## 1. Set up the session
 
-```matlab
-setup_extremetracker
-[window,knn] = example_smoothing();
-disp([window(1,end) knn(1,end)])
-```
-
-![Binary input, the rectangular window mean and the nine-neighbor mean on a coarse grid with missing land cells.](figures/09_smoothing.png)
-
-The top-left center lies at 0°, 75°N. The rightmost column at 330°E lies just west of this center across the periodic boundary. The window gives **1.00** here and the nine-neighbor mean gives **0.67**. Gray cells are excluded. The rectangular window extends 30° in each direction and includes fewer latitude rows near the northern edge.
-
-## See which centers enter KNN
+Load the package and the plotting defaults. The style settings control fonts, panel spacing and colors.
 
 ```matlab
-lon = 0:30:330;
-lat = -75:15:75;
-wet = true(12,11);
-wet(3:5,4:7) = false;
-data = zeros(12,11);
-data([1 2 12],9:11) = 1;
-data(~wet) = NaN;
-[mean9,ids] = knn_smooth(data,lon,lat,wet,9);
-[i,j] = ind2sub(size(wet),ids{1,end});
-disp([lon(i)' lat(j)'])
-assert(isequaln(mean9,knn) && isequaln(mean9,convzz(data,ids,wet)))
+root = setup_extremetracker();
+style = walkthrough_style();
 ```
 
-KNN includes the target center. Missing values are omitted after choosing the nearest wet centers. You can reuse `ids` with `convzz` on another day if the grid and wet mask stay fixed. Choose the averaging rule before thresholding the fractions and running a tracker.
+## 2. Create the grid and mask land
 
-[Inspect a real coastal threshold change](13_atlantic.md) · [KNN function](../../functions/knn_smooth/README.md)
+The grid spacing is 30° in longitude and 15° in latitude. Exclude missing cells before averaging.
+
+```matlab
+lon = 0:30:330; lat = -75:15:75;
+ocean = true(12,11); ocean(3:5,4:7) = false;
+data = zeros(12,11); data([1 2 12],9:11) = 1;
+data(~ocean) = NaN;
+```
+
+## 3. Calculate the two local means
+
+Use a half-width of 30° in both directions, then select the nine nearest wet centers on the sphere. Reuse the neighbor lists to check the second mean.
+
+```matlab
+near = grid_nearby_index(lon,lat,30);
+window = convzz(data,near,ocean);
+[spherical,neighbors] = knn_smooth(data,lon,lat,ocean,9);
+assert(isequaln(spherical,convzz(data,neighbors,ocean)))
+disp([window(1,end) spherical(1,end)])
+```
+
+## 4. Map the fractions and mark the nine centers
+
+Gray cells are excluded. White circles show the nine selected centers. The western neighbor of the first column lies at 330°E on the right edge.
+
+```matlab
+fields = {data,window,spherical};
+names = {'Presence','Coordinate window','Nine ocean centers'};
+ax = style.axes(1,3,1230,365,true);
+colormap(style.viridis);
+for j = 1:3
+    axes(ax(j)); z = fields{j}';
+    imagesc(lon,lat,z,'AlphaData',isfinite(z)); axis xy; caxis([0 1]);
+    set(gca,'Color',[.75 .75 .75]); hold on
+    if j==3
+        [i,k] = ind2sub(size(ocean),neighbors{1,end});
+        scatter(lon(i),lat(k),75,'w','LineWidth',1.5);
+    end
+    style.panel(gca,j,names{j},0:90:270,-60:30:60,false,j>1);
+end
+style.scale(ax,'Active fraction');
+style.save(gcf,'09_neighbor_selection');
+```
+
+![Map the fractions and mark the nine centers](figures/09_neighbor_selection.png)
+
+## 5. Check ties at the poles
+
+A second grid contains both poles. The target comes first. Equal distances are ordered by linear index. Validate each list and its mean against the stored values.
+
+```matlab
+f = load(fullfile(root,'test','fixtures','direct.mat'));
+[s,nn] = knn_smooth(f.data,f.lon,f.lat,f.ocean,4);
+assert(isequaln(s,f.smoothed) && isequal(nn,f.neighbors))
+```
+
+## What to look for
+
+The window gives 1.00 at the selected northern center. Six of the nine nearest wet centers are active, giving 0.67. Example 13 traces the effect of a similar choice near a coast.

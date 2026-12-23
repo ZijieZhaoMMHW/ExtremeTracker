@@ -1,43 +1,72 @@
-# Can the tracker reconstruct an archived event?
+# 10 · Can the tracker reconstruct two archived events?
 
-[MATLAB examples](README.md) · [Full MATLAB code](../example_replay.m) · [Julia notebook](../../notebooks/10_archived_events.ipynb)
+[MATLAB index](README.md) · [Run the full script](code/walk_10_replay.m) · [Julia notebook](../../notebooks/10_archived_events.ipynb)
 
-Replay one event on a regular grid and one on LLC90. Each input contains just the occupied cells of one archived event. The test checks how the tracker groups them and preserves their indices.
+Replay one regular-grid event and one native LLC90 event. Each input contains the occupied cells of a single known event. This checks grouping and indexing within those excerpts.
 
-Run the blocks in order from the repository root.
+Run the steps in order from the repository root. Each figure uses the arrays computed above it.
 
-## Rebuild a regular-grid mask
+## 1. Set up the session
 
-```matlab
-setup_extremetracker
-regular = example_replay('lonlat');
-assert(numel(regular.day)==6 && sum(regular.nvoxels)==210)
-disp([double(regular.day(:)) double(regular.nvoxels(:))])
-```
-
-![Horizontal cells in regular-grid event 1154 by archive day and depth index.](figures/10_lonlat.png)
-
-Event **1154** spans six days and four layers on a 720 × 360 grid. Read down a column and add the counts to get that day’s `nvoxels`. The daily totals are 36, 40, 40, 40, 40 and 14. The archive starts this excerpt at day 33 and depth index 40. The replay numbers both from one.
-
-## Restore the archive coordinates on LLC90
+Load the package and the plotting defaults. The style settings control fonts, panel spacing and colors.
 
 ```matlab
-llc = example_replay('llc');
-assert(numel(llc.day)==12 && sum(llc.nvoxels)==429)
-s = load(fullfile('test','fixtures','event_llc.mat'));
-ids = double(vertcat(llc.idx5{:}));
-assert(isequal(sort(ids(:)),sort(double(s.indices(:)))))
-[i,j,tile,z,t] = ind2sub(double(s.dims),ids);
-day = double(s.first_day)+t-1;
-layer = double(s.first_depth)+z-1;
-disp([min(day) max(day) min(layer) max(layer)])
-assert(isequal(accumarray(t(:),1),double(llc.nvoxels(:))))
+root = setup_extremetracker();
+style = walkthrough_style();
 ```
 
-![Horizontal cells in native LLC90 event 18 by archive day and depth index.](figures/10_llc.png)
+## 2. Read the occupied indices
 
-Event **18** spans archive days 1–12 and layers 6–8. The colors count occupied horizontal cells in a layer on one day. The two grids have different cell areas and independent color scales.
+The original horizontal dimensions are preserved. Only the time and depth origins shift. Build a logical mask for each excerpt from its one-based, column-major indices.
 
-These excerpts start from known event footprints. They can test a boundary join, but cannot show whether nearby events would also have joined in the full archive.
+```matlab
+a = load(fullfile(root,'test','fixtures','event_lonlat.mat'));
+b = load(fullfile(root,'test','fixtures','event_llc.mat'));
+regular = false(double(a.dims)); regular(a.indices) = true;
+llc = false(double(b.dims)); llc(b.indices) = true;
+disp(size(regular)); disp(size(llc))
+```
 
-[Move the longitude seam](15_dateline.md) · [Replay multiple LLC events](16_llc.md)
+## 3. Join the fragments and check membership
+
+Each bounded search initially finds multiple fragments. Longitude wrapping recovers all 210 cells of event 1154 over six days. The LLC seams recover all 429 cells of event 18 over twelve days.
+
+```matlab
+[tr,info] = track_mhw_4d_lonlat(regular,'Verbose',false);
+[tc,meta] = track_mhw_4d_llc(llc,load_seam_edges(),'Verbose',false);
+assert(info.n_components_before_periodic_union>1 && meta.n_tile_components>1)
+assert(numel(tr)==1 && numel(tc)==1)
+assert(isequal(sort(double(vertcat(tr.idx4{:}))),find(regular)))
+assert(isequal(sort(double(vertcat(tc.idx5{:}))),find(llc)))
+disp([sum(tr.nvoxels) sum(tc.nvoxels)])
+```
+
+## 4. Restore archive dates and layer numbers
+
+Sum each column to recover the daily voxel count. Color denotes occupied horizontal cells at a given layer and time. Grid cells differ in area and the two panels use independent scales.
+
+```matlab
+ax = style.axes(1,2,1200,410,true,205);
+colormap(style.viridis);
+files = {a,b}; tracks = {tr,tc}; occupied = {tr.idx4,tc.idx5};
+names = {'Regular grid, event 1154','LLC90, event 18'};
+for k = 1:2
+    f = files{k}; dims = double(f.dims); nz = dims(end-1); nt = dims(end);
+    ids = double(vertcat(occupied{k}{:}));
+    [~,z,t] = ind2sub([prod(dims(1:end-2)) nz nt],ids);
+    counts = accumarray([z t],1,[nz nt]);
+    assert(isequal(sum(counts,1)',double(tracks{k}.nvoxels(:))))
+    days = double(f.first_day)+(0:nt-1);
+    layers = double(f.first_depth)+(0:nz-1);
+    axes(ax(k)); imagesc(days,layers,counts); yticks(layers);
+    xlabel('Archive day'); ylabel('Depth index');
+    style.scale(ax(k),'Cells'); style.panel(gca,k,names{k});
+end
+style.save(gcf,'10_archived_depth_time');
+```
+
+![Restore archive dates and layer numbers](figures/10_archived_depth_time.png)
+
+## What to look for
+
+The regular record begins on archive day 33 at layer 40. Its daily totals are 36, 40, 40, 40, 40 and 14. The LLC record covers days 1–12 and layers 6–8. Other events were excluded from both masks.

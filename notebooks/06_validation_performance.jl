@@ -1,14 +1,62 @@
 # %% [markdown]
-# # 06 · MATLAB agreement and performance results
-# Rerun exact comparisons with the packaged MATLAB fixtures, then display recorded full real-data timings and current warm synthetic four-dimensional measurements in the notebook environment.
-# Equal event counts alone do not establish agreement; full fields and space-time membership are also compared.
+# # 06 · Where did the missing cell-days go?
+#
+# Audit the 61-day Pacific record before and after the duration filter. Then check three sets of saved tracks and separate recorded performance measurements from a local timing exercise.
+#
+# Run the steps in order from the repository root. Each figure uses the arrays computed above it.
+#
+# ## 1. Set up the session
+#
+# Load the package and the plotting defaults. The style settings control fonts, panel spacing and colors.
 # %%
 include(isfile("bootstrap.jl") ? "bootstrap.jl" : "notebooks/bootstrap.jl")
-using Random
 # %% [markdown]
-# ## Rerun small MATLAB numeric references
-# The figure counts fixtures recomputed here and verified exactly. A case has different meanings across categories, so the bars are not a common statistical denominator or a coverage percentage.
-# Additional function and numeric checks appear in notebooks 04/05 and standard `Pkg.test()`.
+# ## 2. Read the Pacific mask and isolate the edges
+#
+# Add two inactive longitude columns. Use one cell as the minimum patch size so every active position enters the ownership check.
+# %%
+f = matread(joinpath(ROOT,"data","cases","pacific.mat"))
+x,lat = vec(f["lon"]),vec(f["lat"])
+lon = [first(x)-0.5; x; last(x)+0.5]
+mask = falses(length(lon),length(lat),size(f["mask"],3))
+mask[2:end-1,:,:] .= f["mask"]
+println(count(mask)," active cell-days")
+# %% [markdown]
+# ## 3. Compare assigned and retained cells
+#
+# Columns 1 and 2 count eligible and assigned cells before filtering. Columns 3–6 count duplicate, missing and outside assignments. Column 7 counts active tracks. Sum the daily sizes of the returned tracks separately to measure the effect of the five-day minimum.
+# %%
+tracks,audit = track_mhw_3d(mask,lon,lat,1;return_audit=true)
+@test audit[:,1]==audit[:,2]==vec(sum(mask;dims=(1,2)))
+@test all(iszero,audit[:,3:6])
+retained = zeros(Int,size(mask,3))
+for tr in tracks, (j,d) in enumerate(tr.day)
+    retained[d] += length(tr.xloc[j])
+end
+removed = audit[:,1] .- retained
+@test all(>=(0),removed) && sum(removed)==61
+@test audit==matread(joinpath(ROOT,"test","fixtures","case_pacific.mat"))["audit"]
+println((count(mask),sum(retained),sum(removed)))
+# %% [markdown]
+# ## 4. Plot the effect of the duration filter
+#
+# Of 199,131 assigned cell-days, 199,070 remain. The orange bars sum to 61 cell-days in short tracks. The vertical scales differ so the small daily losses are visible.
+# %%
+fig = Figure(size=(1190,420))
+ticks = ([1,16,32,47,61],["1 May","16 May","1 Jun","16 Jun","30 Jun"])
+ax = Axis(fig[1,1],title="(a) Assigned before filtering",xticks=ticks,ylabel="Grid cells")
+lines!(ax,1:61,audit[:,1];color="#0072BD",linewidth=3)
+ax2 = Axis(fig[1,2],title="(b) Removed by duration",xticks=ticks,ylabel="Grid cells")
+barplot!(ax2,1:61,removed;color="#D95319",strokecolor=:black,strokewidth=1)
+for a in (ax,ax2)
+    xlims!(a,-2,64)
+    gridlines!(a)
+end
+emit_figure(fig,"06_pacific_audit")
+# %% [markdown]
+# ## 5. Recompute the reference cases
+#
+# Check all track fields for overlap, regular 4-D and tiled 4-D masks. A matching total alone would miss an incorrectly assigned cell. Count a case only after its assertions pass. The three bars should reach 19, 8 and 5 cases.
 # %%
 verified=Dict("Overlap 3D"=>0,"Regular 4D"=>0,"LLC 4D"=>0)
 @testset "Recomputed exact MATLAB fixture comparisons" begin
@@ -41,69 +89,53 @@ verified=Dict("Overlap 3D"=>0,"Regular 4D"=>0,"LLC 4D"=>0)
 end
 names=["Overlap 3D","Regular 4D","LLC 4D"]
 fig=Figure(size=(760,380))
-ax=Axis(fig[1,1],title="Exact matches with MATLAB",xticks=(1:3,names),ylabel="Passed cases")
+ax=Axis(fig[1,1],title="Exact matches with stored tracks",xticks=(1:3,names),ylabel="Passed cases")
 barplot!(ax,1:3,[verified[n] for n in names];color=[:royalblue,:darkorange,:seagreen])
 emit_figure(fig,"06_validation_cases")
 # %% [markdown]
-# ## Recorded full real-data timings
-# Read `validation/reports/real_metrics.txt` rather than rerunning the MATLAB reference inside this notebook. Notebook 02 contains the latest Julia remeasurement.
-# Both timings use the same positive mask and nums=4 overlap algorithm. Julia ARM64 and MATLAB x86_64 environments differ; these are local measurements, not a universal speedup claim.
-# Cumulative allocation is not peak memory. Maximum RSS describes the whole validation process, including loading, compilation, and result comparison.
+# ## 6. Read the recorded 731-day timings
+#
+# Use the bundled validation report for the full surface calculation with a four-cell minimum. Both implementations returned 4,277 tracks. The recorded times reflect different processor architectures and environments. They cannot establish a general speed ratio.
 # %%
-metricsfile=joinpath(ROOT,"validation","reports","real_metrics.txt")
-if isfile(metricsfile)
-    metrics=read_metrics(metricsfile)
-    @test metrics["strict_fields_equal"]=="true"
-    @test metrics["event_partition_equal"]=="true"
-    julia_seconds=parse(Float64,metrics["seconds"])
-    matlab_seconds=parse(Float64,metrics["matlab_seconds"])
-    println("Recorded real-data metrics: ",metrics)
-    fig=Figure(size=(1100,390))
-    ax=Axis(fig[1,1],title="(a) Full record runtime",xticks=(1:2,["Julia ARM64","MATLAB x86_64"]),ylabel="Seconds (log scale)",yscale=log10)
-    scatter!(ax,[1,2],[julia_seconds,matlab_seconds];color=[:royalblue,:darkorange],markersize=20)
-    text!(ax,[1,2],[julia_seconds,matlab_seconds];text=[@sprintf("%.2f s",julia_seconds),@sprintf("%.2f s",matlab_seconds)],offset=(0,15),align=(:center,:bottom))
-    xlims!(ax,0.5,2.5); ylims!(ax,1,5000)
-    ax2=Axis(fig[1,2],title="(b) Daily coverage",xlabel="Day",ylabel="Retained cells")
-    study=load_test_data(get(ENV,"MHW_DATA_DIR",ROOT);binary_rule=:positive)
-    _,audit=track_mhw_3d(study.mask,study.lon,study.lat,4;return_audit=true)
-    @test audit[:,1]==audit[:,2] && all(iszero,audit[:,3:6])
-    gridlines!(ax2)
-    lines!(ax2,audit[:,1];color="#0072BD",linewidth=2.6)
-    println("Cumulative Julia allocations in the recorded run (bytes) ",metrics["allocated_bytes"])
-    emit_figure(fig,"06_recorded_real_performance")
-else
-    println("NOT RUN: original full-data performance metrics are not present. See docs/performance.md.")
+metrics = read_metrics(joinpath(ROOT,"validation","reports","real_metrics.txt"))
+@test metrics["strict_fields_equal"]=="true" && metrics["event_partition_equal"]=="true"
+runtime = parse.(Float64,[metrics["seconds"],metrics["matlab_seconds"]])
+total = parse.(Int,[metrics["tracks_julia"],metrics["tracks_matlab"]])
+@test total==[4277,4277]
+names = ["Julia ARM64","MATLAB x86_64"]
+fig = Figure(size=(1050,385))
+for (j,(label,values,unit)) in enumerate([("Full record runtime",runtime,"Seconds"),("Retained tracks",total,"Events")])
+    ax = Axis(fig[1,j],title=panel(j,label),xticks=(1:2,names),ylabel=unit)
+    barplot!(ax,1:2,values;color=[:royalblue,:darkorange])
+    ylims!(ax,0,maximum(values)*1.22)
+    text!(ax,[1,2],values;text=string.(round.(values;digits=2)),offset=(0,6),align=(:center,:bottom))
 end
+emit_figure(fig,"06_recorded_real_performance")
 # %% [markdown]
-# ## Synthetic four-dimensional measurements in this environment
-# Use the same fixed random seed, dimensions, and sparse sampling as the standalone benchmark. Measure after warmup; current values may differ from the report's recorded run.
-# The workloads differ, so side-by-side plots report measurements rather than rank the algorithms. min_duration=1.
+# ## 7. Time the same two 4-D reconstructions locally
+#
+# Use the archived masks from examples 15 and 16. Warm up each function, then time a second call with the mask already in memory. The first panel varies by machine and language. The second panel must show three and four events. These workloads differ in shape and storage.
 # %%
-rng=MersenneTwister(20261008)
-regular=rand(rng,60,30,5,12).<0.02
-topology=load_seam_edges()
-dims=(topology.grid_size...,3,12)
-sparse=SparseMask(dims,rand(rng,1:prod(dims),5000))
-jobs=[()->track_mhw_4d_lonlat(regular;min_duration=1),
-      ()->track_mhw_4d_llc(sparse,topology;min_duration=1)]
-measurements=map(jobs) do job
-    job(); GC.gc(); m=@timed job()
-    (seconds=m.time,bytes=m.bytes,tracks=length(m.value[1]))
+fields = [matread(joinpath(ROOT,"data","cases",name*".mat")) for name in ("dateline","llc")]
+masks = [SparseMask(Tuple(Int.(vec(f["dims"]))),Int.(vec(f["indices"]))) for f in fields]
+seams = load_seam_edges()
+jobs = [()->track_mhw_4d_lonlat(masks[1]), ()->track_mhw_4d_llc(masks[2],seams)]
+measures = map(jobs) do job
+    job()
+    m = @timed job()
+    (ms=1000*m.time,tracks=length(m.value[1]),bytes=m.bytes)
 end
-println("Regular shape: ",size(regular)," | LLC logical shape: ",dims)
-println("Current warm measurements: ",measurements)
-fig=Figure(size=(1000,380))
-names=["Regular 4D\n60×30×5×12","Sparse LLC90\n90×90×13×3×12"]
-ax=Axis(fig[1,1],title="(a) Runtime",xticks=(1:2,names),ylabel="Milliseconds")
-barplot!(ax,1:2,1000 .* getproperty.(measurements,:seconds);color=[:royalblue,:seagreen],strokecolor=:black,strokewidth=1.4)
-ax2=Axis(fig[1,2],title="(b) Memory allocated",xticks=(1:2,names),ylabel="MiB")
-barplot!(ax2,1:2,getproperty.(measurements,:bytes)./2.0^20;color=[:royalblue,:seagreen],strokecolor=:black,strokewidth=1.4)
+println(measures)
+counts = getproperty.(measures,:tracks)
+@test counts == [3,4]
+fig = Figure(size=(1000,385))
+for (j,(name,values,unit)) in enumerate([("Local runtime",getproperty.(measures,:ms),"Milliseconds"),("Recovered events",counts,"Events")])
+    ax = Axis(fig[1,j],title=panel(j,name),xticks=(1:2,["Regular 4D","LLC90"]),ylabel=unit)
+    barplot!(ax,1:2,values;color=[:royalblue,:seagreen])
+    ylims!(ax,0,maximum(values)*1.1)
+end
 emit_figure(fig,"06_current_4d_performance")
 # %% [markdown]
-# ## Validation scope
-# - Standard package tests, full real three-dimensional field comparisons, exhaustive actual LLC seam tests, and auxiliary numeric checks have been executed.
-# - The paired direct-connectivity implementations are tested in notebook 08.
-# - Notebook 10 replays compact archived 4-D examples. The checks cover these two events, without extrapolating to the whole archive.
-# - Arbitrary cocircular points are not guaranteed to select the same Delaunay diagonal across library versions; tested spn samples passed.
-# - Run the full suite from the root with `julia --project=. -e 'using Pkg; Pkg.test()'`; figures do not replace automated tests.
-# Further details: `docs/validation_report.md`, `docs/performance.md`.
+# ## What to look for
+#
+# The Pacific discrepancy appears only after duration filtering. Counts and membership are reproducible checks. Elapsed time is a local measurement. The full test suite and standalone benchmarks are documented in the validation and performance guides.

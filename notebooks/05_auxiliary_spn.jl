@@ -1,13 +1,19 @@
 # %% [markdown]
-# # 05 · Neighborhood smoothing and event space/time normalization
-# `grid_nearby_index`, `convzz`, and `spn` are checked against actual outputs of the original MATLAB implementation, including values and NaN masks.
-# Real `spn` shapes come from tracked three-dimensional events; values come from the original mhw_ts field. Its physical meaning has not been independently confirmed, so colorbars use input field value rather than SST anomaly.
+# # 05 · What changes when the sampling disk follows an event?
+#
+# First check local smoothing on a small grid. Then normalize three surface tracks from the 731-day record. The input field has no confirmed physical units, so the disk colors show field values.
+#
+# Run the steps in order from the repository root. Each figure uses the arrays computed above it.
+#
+# ## 1. Set up the session
+#
+# Load the package and the plotting defaults. The style settings control fonts, panel spacing and colors.
 # %%
 include(isfile("bootstrap.jl") ? "bootstrap.jl" : "notebooks/bootstrap.jl")
 # %% [markdown]
-# ## `convzz`: neighborhood nanmean at ocean centers
-# The center ocean mask determines whether a value is produced; no additional land mask is applied to neighbors. Longitude neighborhoods follow the original 0–360° logic.
-# The plots use array indices to avoid misleading rectangular heatmap geometry for uneven longitude coordinates spanning 0/360°.
+# ## 2. Read the fixed grid and average nearby values
+#
+# A 2° half-width reaches across 0° longitude. The ocean mask selects the centers to evaluate. Missing neighbors are omitted. At 0°, 0°, five finite values yield a mean of 7. The original longitudes are irregularly spaced, so the maps use indices.
 # %%
 aux=matread(joinpath(ROOT,"test","fixtures","auxiliary.mat"))
 near=grid_nearby_index(vec(aux["lon_aux"]),vec(aux["lat_aux"]),aux["res"])
@@ -15,6 +21,12 @@ smoothed=convzz(aux["data"],near,aux["ocean"])
 @test all(near[k]==vecmat(aux["near"][k]) for k in eachindex(near))
 @test float_match(smoothed,aux["smooth"])
 println("Longitude coordinates: ",vec(aux["lon_aux"]))
+println(smoothed[1,2])
+# %% [markdown]
+# ## 3. Plot the input, ocean mask and local mean
+#
+# Compare the missing cells with the land center in the middle panel. A missing observation can still have a finite local mean if neighboring values are available.
+# %%
 fig=Figure(size=(1070,370))
 for (c,(name,field)) in enumerate([("Input field",aux["data"]),("Ocean mask",aux["ocean"]),("Local mean",smoothed)])
     ax=Axis(fig[1,c],title=panel(c,name),xlabel="Longitude index",ylabel="Latitude index",
@@ -29,17 +41,16 @@ for (c,(name,field)) in enumerate([("Input field",aux["data"]),("Ocean mask",aux
 end
 emit_figure(fig,"05_smoothing")
 # %% [markdown]
-# ## `spn`: both norm_flag values and all five outputs
-# Daily arithmetic coordinate centers; a 6371 km planar distance approximation; one maximum radius for each full event; 100×100 polar sampling.
-# `norm_flag=0` sets values outside the event boundary to zero; `norm_flag=1` retains the field. Normalized times span the first through the last occupied days. Both languages use explicit spatial extrapolation mode `none`.
-# Recompute three real events and check radii, unit coordinates, daily samples, and normalized fields. NaN and zero locations must match exactly.
+# ## 4. Read the three real tracks and normalize them twice
+#
+# Use the original field in the real track files for this independent calculation. Flag 0 fills the exterior of the daily footprint with zero. Flag 1 keeps surrounding values. Use a 100 × 100 polar grid with no extrapolation. Verify radii, daily fields, disk coordinates and normalized stages against the stored references.
 # %%
 references=[matread(joinpath(ROOT,"test","fixtures","spn_real_$flag.mat")) for flag in 0:1]
 results=Any[]
 spn_errors=NamedTuple[]
 @testset "Real event spn MATLAB equivalence" begin
     for (flag,f) in enumerate(references)
-        actual=spn(overlap_from_mat(f["tr"]),vec(f["lon"]),vec(f["lat"]),f["anomaly"],flag-1)
+        actual=spn(overlap_from_mat(f["tr"]),vec(f["lon"]),vec(f["lat"]),f["anomaly"],flag-1;radius_factor=1,res=100,extrap_method=:none)
         push!(results,actual)
         radius,snapshots,normalized,x,y=actual
         @test isapprox(radius,vecmat(f["radius"]);atol=1e-10,rtol=1e-12)
@@ -55,17 +66,17 @@ spn_errors=NamedTuple[]
         @test float_match(normalized,reshape(f["normalized"],size(normalized)))
     end
 end
-println("Error by event and flag: ",spn_errors)
+println(round.(results[1][1];digits=2))
 # %% [markdown]
-# ## Daily spatial sampling of one event
-# Plot unit x/y sampling points colored by value to show the actual circular sampling geometry. These are polar-grid nodes, not an evenly spaced Cartesian grid; matrix rows/columns are not interpreted as uniform x/y coordinates.
-# The gray background indicates missing values that are not plotted. Zero values remain part of the color scale.
+# ## 5. Plot three dates of the first track
+#
+# The radii are 103.02, 138.90 and 287.40 km. Plot finite values at the actual polar coordinates for the first track. The upper row includes the imposed zeros. Gray denotes unavailable samples. The color limits are shared.
 # %%
 event_id=1
 radius,snapshots,normalized,xunit,yunit=results[1]
 event_tracks=overlap_from_mat(references[1]["tr"])
 days=event_tracks[event_id].day
-selected=unique(round.(Int,range(1,length(days);length=3)))
+selected=[1,cld(length(days)+1,2),length(days)]
 finite_values=vcat([vec(snapshots[event_id][isfinite.(snapshots[event_id])]) for (_,snapshots,_,_,_) in results]...)
 limits=extrema(finite_values)
 fig=Figure(size=(1100,775))
@@ -81,10 +92,12 @@ end
 Colorbar(fig[:,4];colormap=:viridis,limits,label="Field value")
 emit_figure(fig,"05_spn_spatial")
 # %% [markdown]
-# ## Five normalized times and MATLAB residuals
-# The top row shows Julia norm_flag=0 values; the bottom shows finite Julia − MATLAB residuals. NaN masks are checked separately and exactly, so missing-value discrepancies cannot be hidden in the residual plot.
+# ## 6. Check all five stages against the saved fields
+#
+# Compare the event-only fields with the stored reference. The upper row shows each stage. The lower row shows finite differences on a scale of 10⁻¹⁴. Floating-point rounding can create small differences. Check missing and zero locations separately.
 # %%
 reference=reshape(references[1]["normalized"],size(normalized))
+@test isnan.(normalized)==isnan.(reference) && (normalized.==0)==(reference.==0)
 fig=Figure(size=(1350,614))
 for j in 1:5
     actual=normalized[:,:,j,event_id,1]; expected=reference[:,:,j,event_id,1]
@@ -103,3 +116,7 @@ end
 Colorbar(fig[1,6];colormap=:viridis,limits,label="Field value")
 Colorbar(fig[2,6];colormap=:balance,limits=(-1e-14,1e-14),ticks=([-1e-14,0,1e-14],["−1","0","1"]),label="Residual (10⁻¹⁴)")
 emit_figure(fig,"05_spn_normalized_and_residual")
+# %% [markdown]
+# ## What to look for
+#
+# The first track spans six days. Its normalized midpoint averages days 3 and 4. A zero introduced by the boundary rule has a different interpretation from an unavailable sample. Example 12 changes the interpolation buffer while keeping the sampled disk fixed.

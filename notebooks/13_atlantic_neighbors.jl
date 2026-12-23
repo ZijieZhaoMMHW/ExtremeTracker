@@ -1,21 +1,47 @@
 # %% [markdown]
-# # 13 · Which neighbors count near a coast?
-# On 1 July 2015, the half-degree ECCOv4r4 surface mask contains active water next to dry cells in the western North Atlantic. Restore the wet mask, reproduce a saved 3° average, then test what happens when the neighbor count stays fixed. The same data run in MATLAB with `example_atlantic`.
+# # 13 · Which ocean cells enter a coastal average?
+#
+# Compare a 3° window and the 49 nearest wet centers in the western North Atlantic on 1 July 2015. Both methods start with the same binary heatwave mask.
+#
+# Run the steps in order from the repository root. Each figure uses the arrays computed above it.
+#
+# ## 1. Set up the session
+#
+# Load the package and the plotting defaults. The style settings control fonts, panel spacing and colors.
 # %%
 include(isfile("bootstrap.jl") ? "bootstrap.jl" : "notebooks/bootstrap.jl")
 include(joinpath(ROOT,"notebooks","case_plots.jl"))
-include(joinpath(ROOT,"examples","example_atlantic.jl"))
-a=example_atlantic()
-x,y=a.ix,a.iy
-println("Input ",size(a.raw)," with a three-cell margin. Wet centers in the interior ",count(a.wet[x,y]))
 # %% [markdown]
-# ## Restore the original window
-# At 0.5° spacing, ±1.5° covers up to 49 grid centers. A dry point is missing, while an inactive wet point contributes zero. Compare only the interior to the result computed on the full grid. Gray marks unavailable or dry centers. Spherical KNN uses the 49 nearest wet points available in this excerpt, including the target.
+# ## 2. Read the coastal snapshot
+#
+# Convert the presence mask to floating point. Exclude land by setting its values to NaN. Keep zero for ocean cells without a heatwave.
 # %%
-box=convzz(a.raw,grid_nearby_index(a.lon,a.lat,1.5),a.wet)
-source=matread(joinpath(ROOT,"data","cases","atlantic.mat"))
-@test isequal(box[x,y],source["window_reference"][x,y])
-@test all(isnan,box[.!a.wet])
+f = matread(joinpath(ROOT, "data", "cases", "atlantic.mat"))
+lon, lat = vec(f["lon"]), vec(f["lat"])
+wet, raw = Bool.(f["wet"]), Float64.(f["raw"])
+raw[.!wet] .= NaN  # Exclude missing neighbors from the denominator.
+println(size(raw))
+# %% [markdown]
+# ## 3. Calculate the two fractions
+#
+# Use a 1.5° half-width and compare with the 49 nearest wet centers. The three-cell margin supplies neighbors to the coordinate window. Count changes only in the interior at an inclusive threshold of 0.5.
+# %%
+window = grid_nearby_index(lon, lat, 1.5)
+box = convzz(raw, window, wet)
+near, neighbors = knn_smooth(raw, lon, lat, wet, 49)
+@assert isequal(near, convzz(raw, neighbors, wet))
+ix, iy = 4:length(lon)-3, 4:length(lat)-3
+@assert isequal(box[ix,iy], f["window_reference"][ix,iy])
+changed = (box .>= 0.5) .!= (near .>= 0.5)
+println("Wet interior cells $(count(wet[ix,iy])), changed decisions $(count(changed[ix,iy]))")
+a = (;raw,lon,lat,wet,box,near,window,neighbors,changed)
+x,y = ix,iy
+println(count(wet[x,y])," wet centers and ",count(changed[x,y])," changes")
+# %% [markdown]
+# ## 4. Map the interior
+#
+# The black line follows the edge of the wet mask. Gray marks land. At a common scale, compare the two gradients along the coast.
+# %%
 fig=Figure(size=(1180,387))
 for (j,(title,field)) in enumerate(zip(["(a) MHW mask","(b) 3° window","(c) 49 nearest neighbors"],[a.raw,box,a.near]))
     ax=Axis(fig[1,j];title,xlabel="Longitude (°E)",ylabel=j==1 ? "Latitude (°N)" : "")
@@ -26,14 +52,15 @@ end
 Colorbar(fig[1,4];colormap=:viridis,limits=(0,1),label="Active fraction")
 emit_figure(fig,"13_atlantic_fractions")
 # %% [markdown]
-# ## Inspect one changed decision
-# Use the same inclusive 0.5 threshold for both smoothers. Pick the first changed center with the largest difference in fraction. Each dot below is an actual wet neighbor. Orange indicates active cells, blue indicates inactive cells and the black cross marks the target. All selections use the supplied crop.
+# ## 5. Inspect the largest change across the threshold
+#
+# Of 1,831 wet centers, 18 change classification. Find the largest difference among them. The cross marks the target, orange marks active neighbors and blue marks inactive neighbors.
 # %%
-changed=findall(a.changed[x,y])
-@test !isempty(changed)
-candidates=[CartesianIndex(x[i[1]],y[i[2]]) for i in changed]
+selected=findall(a.changed[x,y])
+@test !isempty(selected)
+candidates=[CartesianIndex(x[i[1]],y[i[2]]) for i in selected]
 p=candidates[argmax([abs(a.near[i]-a.box[i]) for i in candidates])]
-println("Threshold changes ",length(changed)," / ",count(a.wet[x,y])," wet centers")
+println("Threshold changes ",length(selected)," / ",count(a.wet[x,y])," wet centers")
 fig=Figure(size=(960,450))
 for (j,(title,ids)) in enumerate([("Window",a.window[p]),("Spherical KNN",a.neighbors[p])])
     q=filter(i->a.wet[i],ids)
@@ -50,10 +77,15 @@ for (j,(title,ids)) in enumerate([("Window",a.window[p]),("Spherical KNN",a.neig
 end
 emit_figure(fig,"13_neighbor_decision")
 # %% [markdown]
-# ## Audit against MATLAB
-# Check the order of every selected neighbor and every finite or missing fraction. For a larger application, compute the neighbor table on the desired domain and reuse it on each day with `convzz`.
+# ## 6. Verify the neighbor lists
+#
+# Check the stored ordering, both means and all changed classifications. Reuse a neighbor list for another day only when the grid and the wet mask stay fixed.
 # %%
 ref=refcase("atlantic")
 @test all(a.neighbors[i]==vecmat(ref["neighbors"][i]) for i in eachindex(a.neighbors))
 @test isequal(box,ref["box"]) && isequal(a.near,ref["near"])
 @test isequal(a.changed,ref["changed"])
+# %% [markdown]
+# ## What to look for
+#
+# At the selected center, the window contains 0 active cells out of 18. The spherical search extends farther across the available ocean and finds 25 out of 49. These neighbor lists are specific to the supplied crop.

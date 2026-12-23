@@ -1,0 +1,39 @@
+%% 1. Set up the session
+root = setup_extremetracker();
+style = walkthrough_style();
+
+%% 2. Create the grid and mask land
+lon = 0:30:330; lat = -75:15:75;
+ocean = true(12,11); ocean(3:5,4:7) = false;
+data = zeros(12,11); data([1 2 12],9:11) = 1;
+data(~ocean) = NaN;
+
+%% 3. Calculate the two local means
+near = grid_nearby_index(lon,lat,30);
+window = convzz(data,near,ocean);
+[spherical,neighbors] = knn_smooth(data,lon,lat,ocean,9);
+assert(isequaln(spherical,convzz(data,neighbors,ocean)))
+disp([window(1,end) spherical(1,end)])
+
+%% 4. Map the fractions and mark the nine centers
+fields = {data,window,spherical};
+names = {'Presence','Coordinate window','Nine ocean centers'};
+ax = style.axes(1,3,1230,365,true);
+colormap(style.viridis);
+for j = 1:3
+    axes(ax(j)); z = fields{j}';
+    imagesc(lon,lat,z,'AlphaData',isfinite(z)); axis xy; caxis([0 1]);
+    set(gca,'Color',[.75 .75 .75]); hold on
+    if j==3
+        [i,k] = ind2sub(size(ocean),neighbors{1,end});
+        scatter(lon(i),lat(k),75,'w','LineWidth',1.5);
+    end
+    style.panel(gca,j,names{j},0:90:270,-60:30:60,false,j>1);
+end
+style.scale(ax,'Active fraction');
+style.save(gcf,'09_neighbor_selection');
+
+%% 5. Check ties at the poles
+f = load(fullfile(root,'test','fixtures','direct.mat'));
+[s,nn] = knn_smooth(f.data,f.lon,f.lat,f.ocean,4);
+assert(isequaln(s,f.smoothed) && isequal(nn,f.neighbors))

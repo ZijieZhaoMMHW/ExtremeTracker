@@ -16,6 +16,31 @@ from jupyter_client.kernelspec import KernelSpecManager
 DIRECTORY = Path(__file__).resolve().parent
 
 
+def prepare_outputs(notebook):
+    """Keep printed results, figures and diagnostics. Skip IJulia object echoes."""
+    for cell in notebook.cells:
+        if cell.cell_type != "code":
+            continue
+        kept = []
+        for output in cell.outputs:
+            text = output.get("data", {}).get("text/plain", "")
+            if output.output_type == "execute_result" and set(output.data) == {"text/plain"}:
+                if text.startswith("Test.DefaultTestSet(") or " (generic function with " in text:
+                    continue
+            if (output.output_type == "stream" and kept and kept[-1].output_type == "stream"
+                    and kept[-1].name == output.name):
+                kept[-1].text += output.text
+            else:
+                kept.append(output)
+        cell.outputs = kept
+
+
+def export_html(notebook, path):
+    html, _ = HTMLExporter(template_name="lab").from_notebook_node(notebook)
+    html = html.replace('href="animations/', 'href="../animations/')
+    path.write_text(html)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("notebooks", nargs="*", help="Notebook basenames; default: all available notebooks")
@@ -64,6 +89,7 @@ def main():
                         output["data"] = {k:v for k,v in data.items() if k in ("image/png","text/plain")}
                     if "text/plain" in data:
                         data["text/plain"] = data["text/plain"].replace(str(DIRECTORY.parent), ".")
+            prepare_outputs(notebook)
             nbformat.write(notebook, path)
             # A supplied manager is owned by us, including when a cell fails.
             if manager.has_kernel:
@@ -73,9 +99,7 @@ def main():
         if errors:
             raise RuntimeError(f"{path.name}: notebook errors found")
         images = sum("image/png" in o.get("data", {}) for c in notebook.cells if c.cell_type == "code" for o in c.outputs)
-        html, _ = HTMLExporter(template_name="lab").from_notebook_node(notebook)
-        html = html.replace('href="animations/', 'href="../animations/')
-        (html_dir / f"{path.stem}.html").write_text(html)
+        export_html(notebook, html_dir / f"{path.stem}.html")
         entry = {"notebook": path.name, "code_cells": sum(c.cell_type == "code" for c in notebook.cells),
                  "png_outputs": images, "errors": len(errors), "seconds": round(time.monotonic() - start, 2)}
         summary.append(entry)

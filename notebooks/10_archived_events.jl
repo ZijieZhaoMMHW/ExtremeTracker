@@ -1,13 +1,41 @@
 # %% [markdown]
-# # 10 · Replaying two archived 4-D events
-# These compact examples retain the original horizontal dimensions and every voxel of one archived event per grid. Only local time and depth origins shift. Replaying occupied cells tests connectivity and indexing, without claiming independent detection or full-archive validation.
+# # 10 · Can the tracker reconstruct two archived events?
+#
+# Replay one regular-grid event and one native LLC90 event. Each input contains the occupied cells of a single known event. This checks grouping and indexing within those excerpts.
+#
+# Run the steps in order from the repository root. Each figure uses the arrays computed above it.
+#
+# ## 1. Set up the session
+#
+# Load the package and the plotting defaults. The style settings control fonts, panel spacing and colors.
 # %%
 include(isfile("bootstrap.jl") ? "bootstrap.jl" : "notebooks/bootstrap.jl")
-include(joinpath(ROOT,"examples","example_replay.jl"))
 # %% [markdown]
-# ## Verify all days, indices and counts against MATLAB
-# Before seam union, each example contains multiple components. Compare the full lists after union and print their archive time and depth offsets.
+# ## 2. Read the occupied indices
+#
+# The original horizontal dimensions are preserved. Only the time and depth origins shift. Build a logical mask for each excerpt from its one-based, column-major indices.
 # %%
+regular = matread(joinpath(ROOT,"test","fixtures","event_lonlat.mat"))
+llc = matread(joinpath(ROOT,"test","fixtures","event_llc.mat"))
+function unpack(f)
+    dims = Tuple(Int.(vec(f["dims"])))
+    cells = Int.(vec(f["indices"]))
+    mask = SparseMask(dims,cells)
+    (;dims,cells,mask,first_day=Int(f["first_day"]),first_depth=Int(f["first_depth"]))
+end
+a,b = unpack(regular),unpack(llc)
+println(a.dims," and ",b.dims)
+# %% [markdown]
+# ## 3. Join the fragments and check membership
+#
+# Each bounded search initially finds multiple fragments. Longitude wrapping recovers all 210 cells of event 1154 over six days. The LLC seams recover all 429 cells of event 18 over twelve days.
+# %%
+tr,info = track_mhw_4d_lonlat(a.mask)
+regular_case = (;a...,track=only(tr),info)
+@test event_partition(tr)==[a.cells]
+tr,info = track_mhw_4d_llc(b.mask,load_seam_edges())
+llc_case = (;b...,track=only(tr),info)
+@test event_partition(tr)==[b.cells]
 for (name,event,d) in (("lonlat",regular_case,4),("llc",llc_case,5))
     f=matread(joinpath(ROOT,"test","fixtures","replay_$name.mat"))
     @test strict_indexed_equal([event.track],indexed_from_mat(f["tracks"],d))
@@ -16,8 +44,9 @@ end
 @test regular_case.info.n_components_before_periodic_union>1
 @test llc_case.info.n_tile_components>1
 # %% [markdown]
-# ## Persistence by depth
-# The color gives the number of active horizontal cells at a given depth and time. Grid cells differ in area, so the two panels use independent count scales.
+# ## 4. Restore archive dates and layer numbers
+#
+# Sum each column to recover the daily voxel count. Color denotes occupied horizontal cells at a given layer and time. Grid cells differ in area and the two panels use independent scales.
 # %%
 fig=Figure(size=(1150,380))
 for (k,(name,e)) in enumerate((("Regular grid, event 1154",regular_case),("LLC90, event 18",llc_case)))
@@ -35,3 +64,7 @@ for (k,(name,e)) in enumerate((("Regular grid, event 1154",regular_case),("LLC90
     Colorbar(fig[1,2k],hm,label="Cells")
 end
 emit_figure(fig,"10_archived_depth_time")
+# %% [markdown]
+# ## What to look for
+#
+# The regular record begins on archive day 33 at layer 40. Its daily totals are 36, 40, 40, 40, 40 and 14. The LLC record covers days 1–12 and layers 6–8. Other events were excluded from both masks.

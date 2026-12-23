@@ -1,9 +1,21 @@
 # %% [markdown]
-# # 04 · ECCO LLC90: actual grid and seam mappings
-# Use the packaged user-provided LLC90 grid and 6,910 shared-vertex seam pairs. The tile axis itself adds no adjacency; cross-tile connections use only the supplied pairs. No connections are inferred from tile numbers.
-# Synthetic two-cell MHW inputs test the actual topology; they do not establish agreement on a real large four-dimensional MHW array.
+# # 04 · How do events cross LLC90 tile boundaries?
+#
+# Locate the 13 tiles on the actual ECCO grid, inspect the orientation of a seam and test four ways for cells to meet in depth and time. The geometry is real. The two-cell events are constructed controls.
+#
+# Run the steps in order from the repository root. Each figure uses the arrays computed above it.
+#
+# ## 1. Set up the session
+#
+# Load the package and the plotting defaults. The style settings control fonts, panel spacing and colors.
 # %%
 include(isfile("bootstrap.jl") ? "bootstrap.jl" : "notebooks/bootstrap.jl")
+# %% [markdown]
+# ## 2. Read the native coordinates and seam table
+#
+# Use one-based horizontal indices in i, j, tile order. Each row connects cells that share a physical vertex. Tile numbers alone do not imply adjacency.
+# %%
+include(joinpath(ROOT,"notebooks","case_plots.jl"));
 gridfile=joinpath(ROOT,"test","fixtures","llc90_topology.mat")
 grid=matread(gridfile)
 topology=load_seam_edges()
@@ -13,8 +25,9 @@ edges=topology.seam_edges
 @test size(edges)==(6910,2)
 println("Grid: ",topology.grid_size," | seam pairs: ",size(edges,1))
 # %% [markdown]
-# ## Geographic grid distribution and seam counts between tiles
-# The left panel subsamples actual XC/YC centers, colored by tile ID, without rearranging tiles into a regular longitude/latitude grid. The right panel displays seam-pair counts symmetrically.
+# ## 3. Locate the tiles and count their contacts
+#
+# Plot every twelfth cell center on the left. The right panel counts contacts symmetrically. Each physical pair appears twice in the matrix.
 # %%
 seam_counts=zeros(Int,13,13)
 for (a,b) in eachrow(edges)
@@ -27,7 +40,7 @@ geographic!(ax,-120:60:120,-60:30:60)
 colsize!(fig.layout,1,Relative(0.60))
 ids=collect(1:12:length(XC)); tile=[horizontal[i][3] for i in ids]
 sc=scatter!(ax,vec(XC)[ids],vec(YC)[ids];color=tile,
-    colormap=Makie.Categorical(Makie.categorical_colors(:tab20,13)),colorrange=(0.5,13.5),markersize=3.5)
+    colormap=Makie.Categorical(case_colors[1:13]),colorrange=(0.5,13.5),markersize=3.5)
 Colorbar(fig[2,1],sc;vertical=false,label="Tile ID",ticks=(1:13,string.(1:13)))
 xlims!(ax,-180,180); ylims!(ax,-90,90)
 ax2=Axis(fig[1,2],title="(b) Seam pairs",xlabel="Tile B",ylabel="Tile A",aspect=DataAspect(),xticks=1:2:13,yticks=1:2:13)
@@ -35,8 +48,9 @@ hm=heatmap!(ax2,1:13,1:13,seam_counts;colormap=:viridis)
 Colorbar(fig[1,3],hm,label="Pair count")
 emit_figure(fig,"04_llc_geography_and_topology")
 # %% [markdown]
-# ## Inspect the actual orientation of one tile pair
-# Select the tile pair with the most seams and plot endpoint i/j coordinates in the supplied pair order. Red diamonds mark the first pair. Points with matching sequence numbers define the connection; do not flip an edge based on its apparent direction.
+# ## 4. Inspect the orientation of one seam
+#
+# Choose the tile pair with the most contacts. Match each endpoint by row in the table, preserving the original order. Tiles 4 and 1 form the selected pair. Red diamonds mark the first contact. A rotated edge needs no manual reversal.
 # %%
 pair_index=argmax(seam_counts)
 ta,tb=Tuple(pair_index)
@@ -63,8 +77,9 @@ end
 Colorbar(fig[1,3];colormap=:viridis,limits=(1,length(side_a)),label="Pair order")
 emit_figure(fig,"04_llc_orientation")
 # %% [markdown]
-# ## Cross-seam depth/time diagonals and two-step gaps
-# Inputs retain all five dimensions `[i,j,tile,depth,time]`. A one-step depth/time diagonal connects; a gap of two in either direction does not. Blue and orange distinguish different events. A and B identify the two endpoints. Complete voxel membership is compared.
+# ## 5. Track four depth and time offsets
+#
+# Place two cells on the first selected pair. Blue points share one event. Orange indicates a second event. Two-step gaps in either depth or time break the link.
 # %%
 a,b=edges[first(pair_rows),:]; n2=prod(topology.grid_size)
 cases=[("Same day, layer",1,1,1,1,1),
@@ -91,14 +106,35 @@ for (c,(name,za,zb,da,db,expected)) in enumerate(cases)
 end
 emit_figure(fig,"04_llc_seam_cases")
 # %% [markdown]
-# ## Exhaustive seam validation
-# Reuse the delivered validation script to check all 6,910 pairs over nine immediate depth/time offsets and four gap controls, totaling 89,830 pair cases.
-# Sixteen spatial batches isolate the pairs. Check raw component counts and all voxel memberships against the MATLAB tests and analytic expectations.
+# ## 6. Test all 6,910 seam pairs
+#
+# The supplied batches separate unrelated contacts. Check the nine combinations of one-step offsets and four two-step controls. Verify the component sizes and members for all 89,830 pair cases. This check runs without rewriting the reference data.
 # %%
-include(joinpath(ROOT,"validation","validate_seams.jl"))
+f = matread(joinpath(ROOT,"test","fixtures","boundaries.mat"))
+batches = Int.(vec(f["batches"]))
+offsets = Int.(f["offsets"])
+dims = (topology.grid_size...,3,3)
+@testset "All LLC90 contacts" begin
+    for (k,(dz,dt)) in enumerate(eachrow(offsets))
+        join_pair = max(abs(dz),abs(dt)) <= 1
+        for group in 1:maximum(batches)
+            ids = findall(==(group),batches)
+            left = edges[ids,1] .+ n2*(max(0,-dz)+3*max(0,-dt))
+            right = edges[ids,2] .+ n2*(max(0,dz)+3*max(0,dt))
+            mask = SparseMask(dims,vcat(left,right))
+            tracks,info = track_mhw_4d_llc(mask,topology;min_duration=1)
+            expected = join_pair ? [sort([i,j]) for (i,j) in zip(left,right)] :
+                                   [[i] for i in vcat(left,right)]
+            @test event_partition(tracks)==sort(expected)
+            @test length(tracks)==info.n_raw_components==f["llc_count"][k,group]
+        end
+    end
+end
+println(size(edges,1)*size(offsets,1)," pair cases")
 # %% [markdown]
-# ## Synthetic four-dimensional MATLAB references
-# Also compare event/day/idx5/nvoxels with actual outputs from the original MATLAB implementation as a numeric reference for cross-tile connectivity.
+# ## 7. Check the small reference grids
+#
+# For five additional masks, load the matching two-tile topology. Compare the complete daily indices and counts for every track.
 # %%
 f=matread(joinpath(ROOT,"test","fixtures","llc4d.mat"))
 small_topology=LLCTopology(f["seamEdges"],(3,2,2))
@@ -110,3 +146,7 @@ small_topology=LLCTopology(f["seamEdges"],(3,2,2))
         @test partition_equal(actual,expected)
     end
 end
+# %% [markdown]
+# ## What to look for
+#
+# The four panels give 1, 1, 2 and 2 events. A location on another tile is reachable only through a supplied contact. Example 11 isolates corner contacts and example 16 follows an observed crossing.

@@ -1,22 +1,39 @@
 # %% [markdown]
-# # 03 · Regular four-dimensional longitude, depth, and time connections
-# The logical input is `[lon,lat,depth,time]`. Ordinary 80-connectivity is followed by periodic longitude connections; latitude, depth, and time are not periodic.
-# This notebook presents manually interpretable four-dimensional cases and reruns comparisons with synthetic fixtures executed in MATLAB. Notebook 10 also replays an archived cross-boundary event.
+# # 03 · Can an event cross the longitude seam while changing depth?
+#
+# Construct a longitude × latitude × depth × day mask with three occupied cells. Longitude wraps. Latitude, depth and time are bounded.
+#
+# Run the steps in order from the repository root. Each figure uses the arrays computed above it.
+#
+# ## 1. Set up the session
+#
+# Load the package and the plotting defaults. The style settings control fonts, panel spacing and colors.
 # %%
 include(isfile("bootstrap.jl") ? "bootstrap.jl" : "notebooks/bootstrap.jl")
 # %% [markdown]
-# ## Longitude seams and depth/time diagonals
-# A and B differ by one step across the longitude seam, latitude, depth, and time, so they connect. C is two depth levels away from B and distant from A, so it remains separate.
-# The first panel projects all three cells onto the longitude and depth indices. The other panels show the two horizontal slices that join across the seam. Color identifies the event.
+# ## 2. Place two adjacent cells and a depth control
+#
+# A and B differ by one step in all four coordinates, including the periodic longitude step from column 1 to 8. C is two layers deeper than B on the same day.
 # %%
 mask=falses(8,6,4,4)
 mask[1,3,1,1]=true # A
 mask[8,4,2,2]=true # B
 mask[8,4,4,2]=true # C
+println(findall(mask))
+# %% [markdown]
+# ## 3. Track the three cells
+#
+# An 80-neighbor search allows each coordinate to change by at most one step. Set the minimum duration to one day so the isolated control survives. Both A and B should receive the same label.
+# %%
 tracks,info=track_mhw_4d_lonlat(mask;min_duration=1)
 @test length(tracks)==2
 lab=labels(tracks,size(mask)); coords=findall(mask)
-println(info)
+@test lab[1,3,1,1]==lab[8,4,2,2]!=lab[8,4,4,2]
+# %% [markdown]
+# ## 4. Plot the projection and two horizontal slices
+#
+# The first panel combines all dates and latitudes. The two maps isolate the slices that join across the seam. Color identifies the event.
+# %%
 fig=Figure(size=(1130,395))
 ax=Axis(fig[1,1],title="(a) All days",xlabel="Longitude index",ylabel="Depth index",
     yreversed=true,xticks=1:8,yticks=1:4,limits=(0.5,8.5,0.5,4.5))
@@ -27,13 +44,17 @@ for event_id in 1:length(tracks)
         color=EVENT_COLORS[event_id+1],markersize=18,label="Event $event_id")
 end
 Legend(fig[2,1:3],ax;orientation=:horizontal)
-label_panel(fig[1,2],lab[:,:,1,1];title="(b) Day 1, layer 1",maxlabel=2)
-ax3=label_panel(fig[1,3],lab[:,:,2,2];title="(c) Day 2, layer 2",maxlabel=2)
-outside!(ax3,1,2,1)
+for d in 1:2
+    a = Axis(fig[1,d+1],title=panel(d+1,"Day $d, layer $d"),xticks=1:8,yticks=1:6,
+        xlabel="Longitude index",ylabel="Latitude index")
+    heatmap!(a,lab[:,:,d,d];colormap=Makie.Categorical([:white,:royalblue,:darkorange]),colorrange=(-0.5,2.5))
+    outside!(a,1,d,1)
+end
 emit_figure(fig,"03_regular_4d_connections")
 # %% [markdown]
-# ## Synthetic MATLAB references: full event-field validation
-# Compare day, idx4, nvoxels, and full event partitions rather than counts alone. Inputs and reference outputs come from the original MATLAB function.
+# ## 5. Repeat the check on eight stored masks
+#
+# Compare daily indices and voxel counts against each stored track before plotting the number of events in that test.
 # %%
 f=matread(joinpath(ROOT,"test","fixtures","lonlat4d.mat"))
 counts=Int[]
@@ -51,11 +72,16 @@ ax=Axis(fig[1,1],title="Event count by test case",xlabel="Fixture index",ylabel=
 barplot!(ax,1:length(counts),counts;color=:royalblue,strokecolor=:black,strokewidth=1.3)
 emit_figure(fig,"03_regular_4d_fixture_counts")
 # %% [markdown]
-# ## Mapping local time to global day labels
-# Connectivity still follows local time positions. Global days need not be consecutive, and repeated output days are merged. `time` does not automatically stitch events across files.
+# ## 6. Map local slices to archive days
+#
+# Adjacency follows local slice order. Repeated archive days are merged within each event. Supply the global mask size to interpret the output indices.
 # %%
 mapped,mapped_info=track_mhw_4d_lonlat(f["masks"][1];min_duration=1,
     time=vec(f["time"]),mask_size=Tuple(Int.(vec(f["global_size"]))),add_idx5_alias=true)
 @test strict_indexed_equal(mapped,indexed_from_mat(f["mapped"],4))
 println("Local-to-global time: ",vec(f["time"]))
 println("First mapped event days: ",isempty(mapped) ? Int[] : mapped[1].day)
+# %% [markdown]
+# ## What to look for
+#
+# A and B form one event while C remains separate. Example 15 applies the same boundary rule to real Southern Ocean tracks and checks the result by rotating the grid.

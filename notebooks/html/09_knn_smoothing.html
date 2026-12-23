@@ -7511,17 +7511,19 @@ a.anchor-link {
 <!-- End of mermaid configuration --></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=811f06b89cc8ad16">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3df1fc0ba76e199a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="09-%C2%B7-Selecting-ocean-neighbors-at-high-latitudes">09 · Selecting ocean neighbors at high latitudes<a class="anchor-link" href="#09-%C2%B7-Selecting-ocean-neighbors-at-high-latitudes">¶</a></h1><p>Compare a ±30° rectangular coordinate window with the nine nearest ocean centers. Longitude spacing in kilometers shrinks toward the poles. A fixed number of neighbors and a fixed angular window therefore sample different areas.</p>
+<h1 id="09-%C2%B7-Which-neighbors-count-at-high-latitudes?">09 · Which neighbors count at high latitudes?<a class="anchor-link" href="#09-%C2%B7-Which-neighbors-count-at-high-latitudes?">¶</a></h1><p>As longitude lines converge, a fixed angular window and a fixed number of wet centers can cover different regions. Compare both at 0°, 75°N.</p>
+<p>Run the steps in order from the repository root. Each figure uses the arrays computed above it.</p>
+<h2 id="1.-Set-up-the-session">1. Set up the session<a class="anchor-link" href="#1.-Set-up-the-session">¶</a></h2><p>Load the package and the plotting defaults. The style settings control fonts, panel spacing and colors.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9e286601ffc785ff">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=898d6fecc0601f18">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7530,7 +7532,6 @@ a.anchor-link {
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-julia"><pre><span></span><span class="n">include</span><span class="p">(</span><span class="n">isfile</span><span class="p">(</span><span class="s">"bootstrap.jl"</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">"bootstrap.jl"</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">"notebooks/bootstrap.jl"</span><span class="p">)</span>
-<span class="n">include</span><span class="p">(</span><span class="n">joinpath</span><span class="p">(</span><span class="n">ROOT</span><span class="p">,</span><span class="s">"examples"</span><span class="p">,</span><span class="s">"example_smoothing.jl"</span><span class="p">))</span>
 </pre></div>
 </div>
 </div>
@@ -7544,35 +7545,96 @@ a.anchor-link {
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>Julia 1.12.3 | MHWTracking 0.2.0
-High-latitude fractions at 0°E, 75°N </pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>(1.0, 0.6666666666666666)
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8bb138efc86aeaf4">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=70a32d8c27e771e3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Check-which-cells-influence-a-boundary-center">Check which cells influence a boundary center<a class="anchor-link" href="#Check-which-cells-influence-a-boundary-center">¶</a></h2><p>White outlines identify the selected ocean neighbors at 0°E, 75°N. Gray cells are excluded land. Both means omit missing samples after defining their neighborhoods.</p>
+<h2 id="2.-Create-the-grid-and-mask-land">2. Create the grid and mask land<a class="anchor-link" href="#2.-Create-the-grid-and-mask-land">¶</a></h2><p>The grid spacing is 30° in longitude and 15° in latitude. Exclude missing cells before averaging.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=73550e74d753ab7d">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=77f129300678e76b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
 <div class="jp-InputPrompt jp-InputArea-prompt">In [2]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-julia"><pre><span></span><span class="n">lon</span><span class="o">=</span><span class="mi">0</span><span class="o">:</span><span class="mi">30</span><span class="o">:</span><span class="mi">330</span><span class="p">;</span><span class="w"> </span><span class="n">lat</span><span class="o">=-</span><span class="mi">75</span><span class="o">:</span><span class="mi">15</span><span class="o">:</span><span class="mi">75</span>
+<span class="n">ocean</span><span class="o">=</span><span class="n">trues</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span><span class="mi">11</span><span class="p">);</span><span class="w"> </span><span class="n">ocean</span><span class="p">[</span><span class="mi">3</span><span class="o">:</span><span class="mi">5</span><span class="p">,</span><span class="mi">4</span><span class="o">:</span><span class="mi">7</span><span class="p">]</span><span class="o">.=</span><span class="nb">false</span>
+<span class="n">data</span><span class="o">=</span><span class="n">zeros</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span><span class="mi">11</span><span class="p">);</span><span class="w"> </span><span class="n">data</span><span class="p">[[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">12</span><span class="p">],</span><span class="mi">9</span><span class="o">:</span><span class="mi">11</span><span class="p">]</span><span class="o">.=</span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">data</span><span class="p">[</span><span class="o">.!</span><span class="n">ocean</span><span class="p">]</span><span class="o">.=</span><span class="nb">NaN</span><span class="p">;</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1d750ddd4c09ace9">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="3.-Calculate-the-two-local-means">3. Calculate the two local means<a class="anchor-link" href="#3.-Calculate-the-two-local-means">¶</a></h2><p>Use a half-width of 30° in both directions, then select the nine nearest wet centers on the sphere. Reuse the neighbor lists to check the second mean.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=fa1400d24f770a24">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [3]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-julia"><pre><span></span><span class="n">window</span><span class="o">=</span><span class="n">convzz</span><span class="p">(</span><span class="n">data</span><span class="p">,</span><span class="n">grid_nearby_index</span><span class="p">(</span><span class="n">lon</span><span class="p">,</span><span class="n">lat</span><span class="p">,</span><span class="mi">30</span><span class="p">),</span><span class="n">ocean</span><span class="p">)</span>
+<span class="n">spherical</span><span class="p">,</span><span class="n">neighbors</span><span class="o">=</span><span class="n">knn_smooth</span><span class="p">(</span><span class="n">data</span><span class="p">,</span><span class="n">lon</span><span class="p">,</span><span class="n">lat</span><span class="p">,</span><span class="n">ocean</span><span class="p">,</span><span class="mi">9</span><span class="p">)</span>
+<span class="nd">@assert</span><span class="w"> </span><span class="n">isequal</span><span class="p">(</span><span class="n">spherical</span><span class="p">,</span><span class="n">convzz</span><span class="p">(</span><span class="n">data</span><span class="p">,</span><span class="n">neighbors</span><span class="p">,</span><span class="n">ocean</span><span class="p">))</span>
+<span class="n">println</span><span class="p">(</span><span class="s">"High-latitude fractions at 0°E, 75°N "</span><span class="p">,(</span><span class="n">window</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="k">end</span><span class="p">],</span><span class="n">spherical</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="k">end</span><span class="p">]))</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>High-latitude fractions at 0°E, 75°N (1.0, 0.6666666666666666)
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3d4c3f5192b10d27">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="4.-Map-the-fractions-and-mark-the-nine-centers">4. Map the fractions and mark the nine centers<a class="anchor-link" href="#4.-Map-the-fractions-and-mark-the-nine-centers">¶</a></h2><p>Gray cells are excluded. White circles show the nine selected centers. The western neighbor of the first column lies at 330°E on the right edge.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=656ffeead21c76e4">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [4]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-julia"><pre><span></span><span class="n">fig</span><span class="o">=</span><span class="n">Figure</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">1180</span><span class="p">,</span><span class="mi">315</span><span class="p">))</span>
@@ -7605,22 +7667,22 @@ High-latitude fractions at 0°E, 75°N </pre>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cf45177f3cab78d6">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6709f3f47fdc83ac">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Verify-tie-handling-at-the-poles">Verify tie handling at the poles<a class="anchor-link" href="#Verify-tie-handling-at-the-poles">¶</a></h2><p>The target is included first. Tied distances use one-based grid indices. Missing observations do not change the list.</p>
+<h2 id="5.-Check-ties-at-the-poles">5. Check ties at the poles<a class="anchor-link" href="#5.-Check-ties-at-the-poles">¶</a></h2><p>A second grid contains both poles. The target comes first. Equal distances are ordered by linear index. Validate each list and its mean against the stored values.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=50ddf20d2c9151be">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=363d0702fb48a50f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [3]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [5]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-julia"><pre><span></span><span class="n">f</span><span class="o">=</span><span class="n">matread</span><span class="p">(</span><span class="n">joinpath</span><span class="p">(</span><span class="n">ROOT</span><span class="p">,</span><span class="s">"test"</span><span class="p">,</span><span class="s">"fixtures"</span><span class="p">,</span><span class="s">"direct.mat"</span><span class="p">))</span>
@@ -7643,6 +7705,17 @@ High-latitude fractions at 0°E, 75°N </pre>
 <pre>Every neighbor list and smoothed value agrees.
 </pre>
 </div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=472d1712c28b0223">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="What-to-look-for">What to look for<a class="anchor-link" href="#What-to-look-for">¶</a></h2><p>The window gives 1.00 at the selected northern center. Six of the nine nearest wet centers are active, giving 0.67. Example 13 traces the effect of a similar choice near a coast.</p>
 </div>
 </div>
 </div>

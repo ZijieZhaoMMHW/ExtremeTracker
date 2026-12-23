@@ -2,29 +2,33 @@
 
 [MATLAB walkthroughs](matlab/README.md) · [Julia notebooks and gallery](../notebooks/README.md) · [Five real-data cases](../docs/field_cases.md)
 
-Choose a topic below. Read the MATLAB walkthrough on GitHub or open the executed Julia notebook. The code columns link to the files behind each example.
+Choose a topic below. Read the MATLAB walkthrough on GitHub or open the executed Julia notebook. The same steps, explanations and figures appear in both. The code columns link to the MATLAB sections and Julia cells displayed in each guide.
 
 | Topic | MATLAB | MATLAB code | Julia | Julia code |
 |---|---|---|---|---|
-| 01 · Splits and mergers | [Walkthrough](matlab/01_overlap.md) | [example_overlap.m](example_overlap.m) | [Notebook](../notebooks/01_tracking_concepts.ipynb) | [Notebook source](../notebooks/01_tracking_concepts.jl) |
-| 02 · 731 days of surface heatwaves | [Walkthrough](matlab/02_surface.md) | [example_3d.m](example_3d.m) | [Notebook](../notebooks/02_real_3d.ipynb) | [example_3d.jl](example_3d.jl) |
-| 03 · 4-D longitude crossing | [Walkthrough](matlab/03_lonlat.md) | [example_4d_lonlat.m](example_4d_lonlat.m) | [Notebook](../notebooks/03_regular_4d.ipynb) | [example_4d_lonlat.jl](example_4d_lonlat.jl) |
-| 04 · A single LLC90 seam | [Walkthrough](matlab/04_llc.md) | [example_4d_llc.m](example_4d_llc.m) | [Notebook](../notebooks/04_llc_seams.ipynb) | [example_4d_llc.jl](example_4d_llc.jl) |
-| 05 · Event boundaries in SPN | [Walkthrough](matlab/05_normalization.md) | [example_normalization.m](example_normalization.m) | [Notebook](../notebooks/05_auxiliary_spn.ipynb) | [Notebook source](../notebooks/05_auxiliary_spn.jl) |
-| 06 · Daily ownership and duration | [Walkthrough](matlab/06_audit.md) | [example_audit.m](example_audit.m) | [Notebook](../notebooks/06_validation_performance.ipynb) | [Notebook source](../notebooks/06_validation_performance.jl) |
-| 07 · Tasman Sea SST anomalies | [Walkthrough](matlab/07_tasman.md) | [example_tasman_spn.m](example_tasman_spn.m) | [Notebook](../notebooks/07_tasman_sea_spn.ipynb) | [example_tasman_spn.jl](example_tasman_spn.jl) |
-| 08 · Motion across 0° | [Walkthrough](matlab/08_motion.md) | [example_connected.m](example_connected.m) | [Notebook](../notebooks/08_direct_motion.ipynb) | [example_connected.jl](example_connected.jl) |
-| 09 · Spherical KNN | [Walkthrough](matlab/09_smoothing.md) | [example_smoothing.m](example_smoothing.m) | [Notebook](../notebooks/09_knn_smoothing.ipynb) | [example_smoothing.jl](example_smoothing.jl) |
-| 10 · Two archived 4-D events | [Walkthrough](matlab/10_replay.md) | [example_replay.m](example_replay.m) | [Notebook](../notebooks/10_archived_events.ipynb) | [example_replay.jl](example_replay.jl) |
-| 11 · LLC90 corner contacts | [Walkthrough](matlab/11_contacts.md) | [example_contacts.m](example_contacts.m) | [Notebook](../notebooks/11_corner_contacts.ipynb) | [Notebook source](../notebooks/11_corner_contacts.jl) |
-| 12 · SPN interpolation buffer | [Walkthrough](matlab/12_buffer.md) | [example_buffer.m](example_buffer.m) | [Notebook](../notebooks/12_spn_dateline.ipynb) | [Notebook source](../notebooks/12_spn_dateline.jl) |
-| 13 · Western North Atlantic coast | [Walkthrough](matlab/13_atlantic.md) | [example_atlantic.m](example_atlantic.m) | [Notebook](../notebooks/13_atlantic_neighbors.ipynb) | [example_atlantic.jl](example_atlantic.jl) |
-| 14 · Eastern tropical Pacific | [Walkthrough](matlab/14_pacific.md) | [example_pacific.m](example_pacific.m) | [Notebook](../notebooks/14_pacific_tracks.ipynb) | [example_pacific.jl](example_pacific.jl) |
-| 15 · Southern Ocean date line | [Walkthrough](matlab/15_dateline.md) | [example_volume.m](example_volume.m) | [Notebook](../notebooks/15_dateline_tracks.ipynb) | [example_volume.jl](example_volume.jl) |
-| 16 · Subsurface North Atlantic | [Walkthrough](matlab/16_llc.md) | [example_volume.m](example_volume.m) | [Notebook](../notebooks/16_llc_tracks.ipynb) | [example_volume.jl](example_volume.jl) |
-| 17 · Australian heatwave | [Walkthrough](matlab/17_australia.md) | [example_australia.m](example_australia.m) | [Notebook](../notebooks/17_australia_era5.ipynb) | [example_australia.jl](example_australia.jl) |
+| 01 · Splits and mergers | [Walkthrough](matlab/01_overlap.md) | [Script](matlab/code/walk_01_overlap.m) | [Notebook](../notebooks/01_tracking_concepts.ipynb) | [Source](../notebooks/01_tracking_concepts.jl) |
+| 02 · 731 days of surface heatwaves | [Walkthrough](matlab/02_surface.md) | [Script](matlab/code/walk_02_surface.m) | [Notebook](../notebooks/02_real_3d.ipynb) | [Source](../notebooks/02_real_3d.jl) |
+| 03 · 4-D longitude crossing | [Walkthrough](matlab/03_lonlat.md) | [Script](matlab/code/walk_03_lonlat.m) | [Notebook](../notebooks/03_regular_4d.ipynb) | [Source](../notebooks/03_regular_4d.jl) |
+| 04 · A single LLC90 seam | [Walkthrough](matlab/04_llc.md) | [Script](matlab/code/walk_04_llc.m) | [Notebook](../notebooks/04_llc_seams.ipynb) | [Source](../notebooks/04_llc_seams.jl) |
+| 05 · Event boundaries in SPN | [Walkthrough](matlab/05_normalization.md) | [Script](matlab/code/walk_05_normalization.m) | [Notebook](../notebooks/05_auxiliary_spn.ipynb) | [Source](../notebooks/05_auxiliary_spn.jl) |
+| 06 · Daily ownership and duration | [Walkthrough](matlab/06_audit.md) | [Script](matlab/code/walk_06_audit.m) | [Notebook](../notebooks/06_validation_performance.ipynb) | [Source](../notebooks/06_validation_performance.jl) |
+| 07 · Tasman Sea SST anomalies | [Walkthrough](matlab/07_tasman.md) | [Script](matlab/code/walk_07_tasman.m) | [Notebook](../notebooks/07_tasman_sea_spn.ipynb) | [Source](../notebooks/07_tasman_sea_spn.jl) |
+| 08 · Motion across 0° | [Walkthrough](matlab/08_motion.md) | [Script](matlab/code/walk_08_motion.m) | [Notebook](../notebooks/08_direct_motion.ipynb) | [Source](../notebooks/08_direct_motion.jl) |
+| 09 · Spherical KNN | [Walkthrough](matlab/09_smoothing.md) | [Script](matlab/code/walk_09_smoothing.m) | [Notebook](../notebooks/09_knn_smoothing.ipynb) | [Source](../notebooks/09_knn_smoothing.jl) |
+| 10 · Two archived 4-D events | [Walkthrough](matlab/10_replay.md) | [Script](matlab/code/walk_10_replay.m) | [Notebook](../notebooks/10_archived_events.ipynb) | [Source](../notebooks/10_archived_events.jl) |
+| 11 · LLC90 corner contacts | [Walkthrough](matlab/11_contacts.md) | [Script](matlab/code/walk_11_contacts.m) | [Notebook](../notebooks/11_corner_contacts.ipynb) | [Source](../notebooks/11_corner_contacts.jl) |
+| 12 · SPN interpolation buffer | [Walkthrough](matlab/12_buffer.md) | [Script](matlab/code/walk_12_buffer.m) | [Notebook](../notebooks/12_spn_dateline.ipynb) | [Source](../notebooks/12_spn_dateline.jl) |
+| 13 · Western North Atlantic coast | [Walkthrough](matlab/13_atlantic.md) | [Script](matlab/code/walk_13_atlantic.m) | [Notebook](../notebooks/13_atlantic_neighbors.ipynb) | [Source](../notebooks/13_atlantic_neighbors.jl) |
+| 14 · Eastern tropical Pacific | [Walkthrough](matlab/14_pacific.md) | [Script](matlab/code/walk_14_pacific.m) | [Notebook](../notebooks/14_pacific_tracks.ipynb) | [Source](../notebooks/14_pacific_tracks.jl) |
+| 15 · Southern Ocean date line | [Walkthrough](matlab/15_dateline.md) | [Script](matlab/code/walk_15_dateline.m) | [Notebook](../notebooks/15_dateline_tracks.ipynb) | [Source](../notebooks/15_dateline_tracks.jl) |
+| 16 · Subsurface North Atlantic | [Walkthrough](matlab/16_llc.md) | [Script](matlab/code/walk_16_llc.m) | [Notebook](../notebooks/16_llc_tracks.ipynb) | [Source](../notebooks/16_llc_tracks.jl) |
+| 17 · Australian heatwave | [Walkthrough](matlab/17_australia.md) | [Script](matlab/code/walk_17_australia.m) | [Notebook](../notebooks/17_australia_era5.ipynb) | [Source](../notebooks/17_australia_era5.jl) |
 
-## Run an example
+## Run a walkthrough
+
+Start from the repository root. In MATLAB, run `setup_extremetracker` and then `walk_14_pacific`, or follow the [Pacific guide](matlab/14_pacific.md) one section at a time. For Julia, follow the [notebook setup](../notebooks/README.md#reproduce) and run [the same steps](../notebooks/14_pacific_tracks.ipynb) in order.
+
+## Short examples
 
 In MATLAB, start at the repository root and run `setup_extremetracker` once, then `example_connected`. Each example opens its own figure. Pass `false` as the last argument to skip plotting. For examples 10, 15 and 16, specify the grid or case as shown below.
 
@@ -44,10 +48,10 @@ MATLAB and Julia use one-based indices. Day numbers are relative to the input un
 
 ## Export MATLAB figures
 
-From the repository root on macOS or Linux, run this command to export the Pacific example at 200 dpi.
+From the repository root on macOS or Linux, export both Pacific figures to `examples/output/matlab`.
 
 ```sh
-matlab -nodisplay -batch "setup_extremetracker; set(groot,'DefaultFigureVisible','off'); example_pacific(true); print(gcf,'pacific.png','-dpng','-r200')"
+matlab -nodisplay -batch "setup_extremetracker; render_matlab_examples([],14)"
 ```
 
 To export several topics together, use [render_matlab_examples](matlab/README.md#run-the-examples). The [panel settings](private/example_panel.m) use MATLAB's default font and apply only to the example axes.

@@ -7511,17 +7511,19 @@ a.anchor-link {
 <!-- End of mermaid configuration --></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3e3f3f88d3d355a2">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5e8184c1e53ed952">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="08-%C2%B7-When-does-a-moving-footprint-count-as-one-event?">08 · When does a moving footprint count as one event?<a class="anchor-link" href="#08-%C2%B7-When-does-a-moving-footprint-count-as-one-event?">¶</a></h1><p>Follow a single occupied cell for six days as it crosses 360° east. The row alternates between two latitudes, so consecutive cells touch only through a space-time diagonal.</p>
+<h1 id="08-%C2%B7-Can-a-moving-cell-form-a-six-day-event?">08 · Can a moving cell form a six-day event?<a class="anchor-link" href="#08-%C2%B7-Can-a-moving-cell-form-a-six-day-event?">¶</a></h1><p>One cell moves east each day and alternates between two latitudes. The path crosses from 330°E to 0° on day 3. Successive footprints have no common cell.</p>
+<p>Run the steps in order from the repository root. Each figure uses the arrays computed above it.</p>
+<h2 id="1.-Set-up-the-session">1. Set up the session<a class="anchor-link" href="#1.-Set-up-the-session">¶</a></h2><p>Load the package and the plotting defaults. The style settings control fonts, panel spacing and colors.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9844d50484d00a93">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b2d283a34cc1d67f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7530,7 +7532,6 @@ a.anchor-link {
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-julia"><pre><span></span><span class="n">include</span><span class="p">(</span><span class="n">isfile</span><span class="p">(</span><span class="s">"bootstrap.jl"</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">"bootstrap.jl"</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">"notebooks/bootstrap.jl"</span><span class="p">)</span>
-<span class="n">include</span><span class="p">(</span><span class="n">joinpath</span><span class="p">(</span><span class="n">ROOT</span><span class="p">,</span><span class="s">"examples"</span><span class="p">,</span><span class="s">"example_connected.jl"</span><span class="p">))</span>
 </pre></div>
 </div>
 </div>
@@ -7544,35 +7545,113 @@ a.anchor-link {
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>Julia 1.12.3 | MHWTracking 0.2.0
-26-neighbor event days </pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Int32[1, 2, 3, 4, 5, 6] and indices Vector{UInt64}[[0x000000000000002f], [0x0000000000000078], [0x00000000000000cd], [0x0000000000000116], [0x0000000000000177], [0x00000000000001c0]]
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=bfc121f2a2f2e28a">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a2ed9d18ba1479f1">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Compare-ownership-on-an-unwrapped-axis">Compare ownership on an unwrapped axis<a class="anchor-link" href="#Compare-ownership-on-an-unwrapped-axis">¶</a></h2><p>The 26-neighbor method keeps the entire trajectory. Six-neighbor adjacency produces six one-day components before duration filtering. The overlap tracker finds no persistent event at its five-day threshold.</p>
+<h2 id="2.-Create-a-six-day-mask">2. Create a six-day mask<a class="anchor-link" href="#2.-Create-a-six-day-mask">¶</a></h2><p>Use 12 longitude columns and seven latitude rows. The occupied longitude indices are 11, 12, 1, 2, 3 and 4.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c8c217739b33c989">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b2be45cc56cca432">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
 <div class="jp-InputPrompt jp-InputArea-prompt">In [2]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-julia"><pre><span></span><span class="c"># A moving cell crosses the longitude seam with no same-cell overlap.</span>
+<span class="n">mask</span><span class="o">=</span><span class="n">falses</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span><span class="mi">7</span><span class="p">,</span><span class="mi">6</span><span class="p">)</span>
+<span class="k">for</span><span class="w"> </span><span class="n">day</span><span class="o">=</span><span class="mi">1</span><span class="o">:</span><span class="mi">6</span>
+<span class="w">    </span><span class="n">mask</span><span class="p">[</span><span class="n">mod1</span><span class="p">(</span><span class="n">day</span><span class="o">+</span><span class="mi">10</span><span class="p">,</span><span class="mi">12</span><span class="p">),</span><span class="mi">3</span><span class="o">+</span><span class="n">isodd</span><span class="p">(</span><span class="n">day</span><span class="p">),</span><span class="n">day</span><span class="p">]</span><span class="o">=</span><span class="nb">true</span>
+<span class="k">end</span>
+<span class="n">println</span><span class="p">(</span><span class="n">findall</span><span class="p">(</span><span class="n">mask</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>CartesianIndex{3}[CartesianIndex(11, 4, 1), CartesianIndex(12, 3, 2), CartesianIndex(1, 4, 3), CartesianIndex(2, 3, 4), CartesianIndex(3, 4, 5), CartesianIndex(4, 3, 6)]
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=af5af25b296f3b20">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="3.-Compare-three-definitions">3. Compare three definitions<a class="anchor-link" href="#3.-Compare-three-definitions">¶</a></h2><p>Allow one-day components for the six-neighbor search. The 26-neighbor method keeps one six-day event. Six neighbors give six singletons. Daily overlap gives zero retained tracks after its five-day filter.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3975a4e800761e40">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [3]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-julia"><pre><span></span><span class="n">t26</span><span class="p">,</span><span class="n">_</span><span class="o">=</span><span class="n">track_mhw_3d_connected</span><span class="p">(</span><span class="n">mask</span><span class="p">)</span>
+<span class="n">t6</span><span class="p">,</span><span class="n">_</span><span class="o">=</span><span class="n">track_mhw_3d_connected</span><span class="p">(</span><span class="n">mask</span><span class="p">;</span><span class="n">connectivity</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span><span class="n">min_duration</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">overlap</span><span class="o">=</span><span class="n">track_mhw_3d</span><span class="p">(</span><span class="n">mask</span><span class="p">,</span><span class="mi">0</span><span class="o">:</span><span class="mi">30</span><span class="o">:</span><span class="mi">330</span><span class="p">,</span><span class="o">-</span><span class="mi">3</span><span class="o">:</span><span class="mi">3</span><span class="p">,</span><span class="mi">1</span><span class="p">)</span>
+<span class="nd">@assert</span><span class="w"> </span><span class="n">length</span><span class="p">(</span><span class="n">t26</span><span class="p">)</span><span class="o">==</span><span class="mi">1</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">length</span><span class="p">(</span><span class="n">t6</span><span class="p">)</span><span class="o">==</span><span class="mi">6</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">isempty</span><span class="p">(</span><span class="n">overlap</span><span class="p">)</span>
+<span class="n">println</span><span class="p">(</span><span class="s">"26-neighbor event days "</span><span class="p">,</span><span class="n">only</span><span class="p">(</span><span class="n">t26</span><span class="p">)</span><span class="o">.</span><span class="n">day</span><span class="p">,</span><span class="s">" and indices "</span><span class="p">,</span><span class="n">only</span><span class="p">(</span><span class="n">t26</span><span class="p">)</span><span class="o">.</span><span class="n">idx3</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>26-neighbor event days Int32[1, 2, 3, 4, 5, 6] and indices Vector{UInt64}[[0x000000000000002f], [0x0000000000000078], [0x00000000000000cd], [0x0000000000000116], [0x0000000000000177], [0x00000000000001c0]]
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b32779eb84b78713">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="4.-Plot-the-path-across-0%C2%B0">4. Plot the path across 0°<a class="anchor-link" href="#4.-Plot-the-path-across-0%C2%B0">¶</a></h2><p>Unwrap the longitude labels so the trajectory runs continuously across the dashed seam. Numbers give the local day. Color identifies a component within each panel.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=060bc2ff2ae930eb">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [4]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-julia"><pre><span></span><span class="n">fig</span><span class="o">=</span><span class="n">Figure</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">1000</span><span class="p">,</span><span class="mi">340</span><span class="p">))</span>
@@ -7609,22 +7688,22 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1a33561cf80526b7">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=207d7775fdff8f9c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Check-the-MATLAB-implementation">Check the MATLAB implementation<a class="anchor-link" href="#Check-the-MATLAB-implementation">¶</a></h2><p>Each track must contain the same indexed voxels in the same day order. The first fixture is empty. Later cases include periodic diagonals and bounded latitude.</p>
+<h2 id="5.-Check-the-indexed-tracks">5. Check the indexed tracks<a class="anchor-link" href="#5.-Check-the-indexed-tracks">¶</a></h2><p>Repeat both connectivity settings for eight reference masks. Compare daily memberships, including an empty mask, a periodic diagonal and a bounded latitude edge.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d594875301ac0bc5">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d061318818d9bb4e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [3]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [5]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-julia"><pre><span></span><span class="n">f</span><span class="o">=</span><span class="n">matread</span><span class="p">(</span><span class="n">joinpath</span><span class="p">(</span><span class="n">ROOT</span><span class="p">,</span><span class="s">"test"</span><span class="p">,</span><span class="s">"fixtures"</span><span class="p">,</span><span class="s">"direct.mat"</span><span class="p">))</span>
@@ -7646,22 +7725,21 @@ a.anchor-link {
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Test Summary:          | Pass  </pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Total  Time
-MATLAB direct tracking |   16     16  1.4s
+<pre>Test Summary:          | Pass  Total  Time
+MATLAB direct tracking |   16     16  1.1s
 </pre>
 </div>
 </div>
-<div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[3]:</div>
-<div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
-<pre>Test.DefaultTestSet("MATLAB direct tracking", Any[], 16, false, false, true, 1.798024532152672e9, 1.798024533540069e9, false, "In[3]", Random.Xoshiro(0x9e1fb921f923f1f7, 0xe4f6bac132147263, 0x35732d4173d96b0c, 0x0403289a7ad96c07, 0x7459e7e62e92548d))</pre>
 </div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2946a5b722a4e973">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="What-to-look-for">What to look for<a class="anchor-link" href="#What-to-look-for">¶</a></h2><p>The six occupied cells are identical in both panels. A single diagonal step changes which dates can share an event ID.</p>
 </div>
 </div>
 </div>

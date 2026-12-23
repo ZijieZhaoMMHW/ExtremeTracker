@@ -7511,18 +7511,19 @@ a.anchor-link {
 <!-- End of mermaid configuration --></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2000801b611c9a82">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ac0fc8f31324cbb7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="02-%C2%B7-Real-400%C3%97160%C3%97731-input-and-event-evolution">02 · Real 400×160×731 input and event evolution<a class="anchor-link" href="#02-%C2%B7-Real-400%C3%97160%C3%97731-input-and-event-evolution">¶</a></h1><p>This notebook reruns the full three-dimensional overlap tracker and visualizes occurrence frequency, daily activity, event duration, and one real event's evolution.
-The input directory defaults to the package root, which also contains the user-provided MATLAB data. Set <code>MHW_DATA_DIR</code> or edit <code>DATA_DIR</code> to use another location. No calendar dates were supplied, so time axes use one-based day indices.</p>
+<h1 id="02-%C2%B7-Track-731-days-of-surface-heatwaves">02 · Track 731 days of surface heatwaves<a class="anchor-link" href="#02-%C2%B7-Track-731-days-of-surface-heatwaves">¶</a></h1><p>Count persistent events in a 400 × 160 × 731 field, then follow one event through time. The record has no supplied calendar origin, so the horizontal time axes use day numbers.</p>
+<p>Run the steps in order from the repository root. Each figure uses the arrays computed above it.</p>
+<h2 id="1.-Set-up-the-session">1. Set up the session<a class="anchor-link" href="#1.-Set-up-the-session">¶</a></h2><p>Load the package and the plotting defaults. The style settings control fonts, panel spacing and colors.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9e0befe59dffe290">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=75298ecf7d0361f6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7531,8 +7532,6 @@ The input directory defaults to the package root, which also contains the user-p
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-julia"><pre><span></span><span class="n">include</span><span class="p">(</span><span class="n">isfile</span><span class="p">(</span><span class="s">"bootstrap.jl"</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">"bootstrap.jl"</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">"notebooks/bootstrap.jl"</span><span class="p">)</span>
-<span class="n">DATA_DIR</span><span class="o">=</span><span class="n">get</span><span class="p">(</span><span class="nb">ENV</span><span class="p">,</span><span class="s">"MHW_DATA_DIR"</span><span class="p">,</span><span class="n">ROOT</span><span class="p">)</span>
-<span class="n">isfile</span><span class="p">(</span><span class="n">joinpath</span><span class="p">(</span><span class="n">DATA_DIR</span><span class="p">,</span><span class="s">"mhw_ts.mat"</span><span class="p">))</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">error</span><span class="p">(</span><span class="s">"Set MHW_DATA_DIR to the provided data directory"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -7549,26 +7548,20 @@ The input directory defaults to the package root, which also contains the user-p
 </pre>
 </div>
 </div>
-<div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[1]:</div>
-<div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
-<pre>true</pre>
 </div>
 </div>
 </div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ff676219a241fb8f">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7c7b09caab4d3bbb">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Inspect-the-original-array-and-binarize-explicitly">Inspect the original array and binarize explicitly<a class="anchor-link" href="#Inspect-the-original-array-and-binarize-explicitly">¶</a></h2><p>No dimensions are permuted. Only <code>isfinite(value) &amp;&amp; value &gt; 0</code> indicates an event; negative values, NaN, Inf, and zero are excluded.</p>
+<h2 id="2.-Read-the-field-and-coordinates">2. Read the field and coordinates<a class="anchor-link" href="#2.-Read-the-field-and-coordinates">¶</a></h2><p>The files at the repository root use longitude × latitude × day order. For this field, only finite positive values indicate a heatwave. NaN, zero and negative values are inactive. The resulting mask contains <strong>1,823,266 active cell-days</strong>.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=5b670d0f007170f1">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=3b119d1524d511cf">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7576,52 +7569,31 @@ The input directory defaults to the package root, which also contains the user-p
 <div class="jp-InputPrompt jp-InputArea-prompt">In [2]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-julia"><pre><span></span><span class="n">raw</span><span class="o">=</span><span class="n">load_test_data</span><span class="p">(</span><span class="n">DATA_DIR</span><span class="p">;</span><span class="n">binary_rule</span><span class="o">=</span><span class="ss">:raw</span><span class="p">)</span>
-<span class="n">mask</span><span class="o">=</span><span class="n">isfinite</span><span class="o">.</span><span class="p">(</span><span class="n">raw</span><span class="o">.</span><span class="n">mask</span><span class="p">)</span><span class="o">.&amp;</span><span class="p">(</span><span class="n">raw</span><span class="o">.</span><span class="n">mask</span><span class="o">.&gt;</span><span class="mi">0</span><span class="p">)</span>
-<span class="n">lon</span><span class="p">,</span><span class="n">lat</span><span class="o">=</span><span class="n">raw</span><span class="o">.</span><span class="n">lon</span><span class="p">,</span><span class="n">raw</span><span class="o">.</span><span class="n">lat</span>
-<span class="n">println</span><span class="p">(</span><span class="s">"Input shape: "</span><span class="p">,</span><span class="n">size</span><span class="p">(</span><span class="n">raw</span><span class="o">.</span><span class="n">mask</span><span class="p">),</span><span class="s">" | datatype: "</span><span class="p">,</span><span class="n">eltype</span><span class="p">(</span><span class="n">raw</span><span class="o">.</span><span class="n">mask</span><span class="p">))</span>
-<span class="n">println</span><span class="p">(</span><span class="s">"NaNs: "</span><span class="p">,</span><span class="n">count</span><span class="p">(</span><span class="n">isnan</span><span class="p">,</span><span class="n">raw</span><span class="o">.</span><span class="n">mask</span><span class="p">),</span><span class="s">" | positive finite: "</span><span class="p">,</span><span class="n">count</span><span class="p">(</span><span class="n">mask</span><span class="p">))</span>
-<span class="nd">@test</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">mask</span><span class="p">)</span><span class="o">==</span><span class="p">(</span><span class="mi">400</span><span class="p">,</span><span class="mi">160</span><span class="p">,</span><span class="mi">731</span><span class="p">)</span>
-<span class="nd">@test</span><span class="w"> </span><span class="n">count</span><span class="p">(</span><span class="n">mask</span><span class="p">)</span><span class="o">==</span><span class="mi">1_823_266</span>
-<span class="n">raw</span><span class="o">=</span><span class="nb">nothing</span><span class="w"> </span><span class="c"># release the 374 MB raw numeric field before plotting</span>
+<div class="highlight hl-julia"><pre><span></span><span class="n">folder</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">get</span><span class="p">(</span><span class="nb">ENV</span><span class="p">,</span><span class="s">"MHW_DATA_DIR"</span><span class="p">,</span><span class="n">ROOT</span><span class="p">)</span>
+<span class="n">raw</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">matread</span><span class="p">(</span><span class="n">joinpath</span><span class="p">(</span><span class="n">folder</span><span class="p">,</span><span class="s">"mhw_ts.mat"</span><span class="p">))[</span><span class="s">"mhw_ts"</span><span class="p">]</span>
+<span class="n">grid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">matread</span><span class="p">(</span><span class="n">joinpath</span><span class="p">(</span><span class="n">folder</span><span class="p">,</span><span class="s">"lonlatoi.mat"</span><span class="p">))</span>
+<span class="n">lon</span><span class="p">,</span><span class="w"> </span><span class="n">lat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">vec</span><span class="p">(</span><span class="n">grid</span><span class="p">[</span><span class="s">"lon_used"</span><span class="p">]),</span><span class="w"> </span><span class="n">vec</span><span class="p">(</span><span class="n">grid</span><span class="p">[</span><span class="s">"lat_used"</span><span class="p">])</span>
+<span class="n">mask</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">isfinite</span><span class="o">.</span><span class="p">(</span><span class="n">raw</span><span class="p">)</span><span class="w"> </span><span class="o">.&amp;</span><span class="w"> </span><span class="p">(</span><span class="n">raw</span><span class="w"> </span><span class="o">.&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
+<span class="nd">@test</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">mask</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="p">(</span><span class="mi">400</span><span class="p">,</span><span class="mi">160</span><span class="p">,</span><span class="mi">731</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">count</span><span class="p">(</span><span class="n">mask</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1_823_266</span>
+<span class="n">raw</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">nothing</span>
 <span class="n">GC</span><span class="o">.</span><span class="n">gc</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Input shape: (</pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>400, 160, 731) | datatype: Float64
-NaNs: 44960259 | positive finite: 1823266
-</pre>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0df6212664266bfb">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=691480c92d0f9dd1">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Run-the-full-tracker">Run the full tracker<a class="anchor-link" href="#Run-the-full-tracker">¶</a></h2><p>Warm up on an independent small array before measuring tracker execution time and cumulative allocations. Plotting, file loading, and MATLAB comparisons are excluded from this timer.</p>
+<h2 id="3.-Track-daily-patches">3. Track daily patches<a class="anchor-link" href="#3.-Track-daily-patches">¶</a></h2><p>Keep initial patches of at least four cells and link days when overlap reaches 50% of the smaller patch. This benchmark preserves periodic longitude on a regional crop. For an isolated crop use the inactive margins in example 14. The five-day filter retains <strong>4,277 events</strong>.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=baf45005880d684b">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9644eb961efd9946">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7629,13 +7601,9 @@ NaNs: 44960259 | positive finite: 1823266
 <div class="jp-InputPrompt jp-InputArea-prompt">In [3]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-julia"><pre><span></span><span class="n">track_mhw_3d</span><span class="p">(</span><span class="n">mask</span><span class="p">[</span><span class="mi">1</span><span class="o">:</span><span class="mi">10</span><span class="p">,</span><span class="mi">1</span><span class="o">:</span><span class="mi">10</span><span class="p">,</span><span class="mi">1</span><span class="o">:</span><span class="mi">6</span><span class="p">],</span><span class="n">lon</span><span class="p">[</span><span class="mi">1</span><span class="o">:</span><span class="mi">10</span><span class="p">],</span><span class="n">lat</span><span class="p">[</span><span class="mi">1</span><span class="o">:</span><span class="mi">10</span><span class="p">],</span><span class="mi">4</span><span class="p">)</span>
-<span class="n">GC</span><span class="o">.</span><span class="n">gc</span><span class="p">()</span>
-<span class="n">measurement</span><span class="o">=</span><span class="nd">@timed</span><span class="w"> </span><span class="n">track_mhw_3d</span><span class="p">(</span><span class="n">mask</span><span class="p">,</span><span class="n">lon</span><span class="p">,</span><span class="n">lat</span><span class="p">,</span><span class="mi">4</span><span class="p">)</span>
-<span class="n">tracks</span><span class="o">=</span><span class="n">measurement</span><span class="o">.</span><span class="n">value</span>
-<span class="n">println</span><span class="p">(</span><span class="s">"Tracks: "</span><span class="p">,</span><span class="n">length</span><span class="p">(</span><span class="n">tracks</span><span class="p">),</span><span class="s">" | seconds: "</span><span class="p">,</span><span class="n">measurement</span><span class="o">.</span><span class="n">time</span><span class="p">,</span>
-<span class="w">        </span><span class="s">" | cumulative allocation GiB: "</span><span class="p">,</span><span class="n">measurement</span><span class="o">.</span><span class="n">bytes</span><span class="o">/</span><span class="mf">2.0</span><span class="o">^</span><span class="mi">30</span><span class="p">)</span>
-<span class="nd">@test</span><span class="w"> </span><span class="n">length</span><span class="p">(</span><span class="n">tracks</span><span class="p">)</span><span class="o">==</span><span class="mi">4277</span>
+<div class="highlight hl-julia"><pre><span></span><span class="n">tracks</span><span class="p">,</span><span class="w"> </span><span class="n">audit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">track_mhw_3d</span><span class="p">(</span><span class="n">mask</span><span class="p">,</span><span class="n">lon</span><span class="p">,</span><span class="n">lat</span><span class="p">,</span><span class="mi">4</span><span class="p">;</span><span class="n">return_audit</span><span class="o">=</span><span class="nb">true</span><span class="p">)</span>
+<span class="nd">@test</span><span class="w"> </span><span class="n">length</span><span class="p">(</span><span class="n">tracks</span><span class="p">)</span><span class="o">==</span><span class="mi">4277</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">all</span><span class="p">(</span><span class="n">iszero</span><span class="p">,</span><span class="n">audit</span><span class="p">[</span><span class="o">:</span><span class="p">,</span><span class="mi">3</span><span class="o">:</span><span class="mi">6</span><span class="p">])</span>
+<span class="n">println</span><span class="p">(</span><span class="n">length</span><span class="p">(</span><span class="n">tracks</span><span class="p">),</span><span class="s">" events, peak "</span><span class="p">,</span><span class="n">maximum</span><span class="p">(</span><span class="n">audit</span><span class="p">[</span><span class="o">:</span><span class="p">,</span><span class="mi">7</span><span class="p">]),</span><span class="s">" active before filtering"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -7648,33 +7616,20 @@ NaNs: 44960259 | positive finite: 1823266
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Tracks: 4277</pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre> | seconds: 2.563349375 | cumulative allocation GiB: 3.01343896985054
+<pre>4277 events, peak 130 active before filtering
 </pre>
 </div>
 </div>
-<div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[3]:</div>
-<div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
-<pre><span class="ansi-green-intense-fg ansi-bold">Test Passed</span></pre>
 </div>
 </div>
 </div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ed60f72cd70d2702">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e1561c4fedb24760">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Spatial-occurrence-frequency-and-daily-active-cells">Spatial occurrence frequency and daily active cells<a class="anchor-link" href="#Spatial-occurrence-frequency-and-daily-active-cells">¶</a></h2><p>The left panel shows the fraction of all 731 days identified as MHW, which differs from occupancy by retained tracks. The right panel shows active input cells on each day.
-Each grid cell has equal weight; no area weighting is applied. Longitude and latitude use the actual geographic coordinates.</p>
+<h2 id="4.-Map-occurrence-and-plot-daily-coverage">4. Map occurrence and plot daily coverage<a class="anchor-link" href="#4.-Map-occurrence-and-plot-daily-coverage">¶</a></h2><p>Divide each cell’s active days by 731. The right panel counts active input cells before filtering. A day with many cells may contain just a few large events.</p>
 </div>
 </div>
 </div>
@@ -7714,7 +7669,18 @@ Each grid cell has equal weight; no area weighting is applied. Longitude and lat
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d7da7944c6256c68">
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e4261d9fca5e865c">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="5.-Compare-duration-with-cumulative-coverage">5. Compare duration with cumulative coverage<a class="anchor-link" href="#5.-Compare-duration-with-cumulative-coverage">¶</a></h2><p>Count occupied dates for each track. Sum its daily footprint sizes to obtain cell-days. Logarithmic vertical scales keep rare long events visible.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=dbf90afcd6dbb7d3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7750,18 +7716,17 @@ Each grid cell has equal weight; no area weighting is applied. Longitude and lat
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9362895c90994c69">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d526d3d09e9958ce">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Spatial-evolution-and-daily-size-of-a-real-event">Spatial evolution and daily size of a real event<a class="anchor-link" href="#Spatial-evolution-and-daily-size-of-a-real-event">¶</a></h2><p>Select deterministically the event with the largest cumulative cell-days among those lasting 7–30 days; change <code>event_id</code> to inspect another event. The background shows that day's input MHW cells, and red points identify the selected event.
-The original algorithm connects the first and last longitude cells even for this 80–180°E region. This behavior merits attention in a scientific application and is retained here to match the MATLAB source.</p>
+<h2 id="6.-Choose-a-track-and-follow-its-footprint">6. Choose a track and follow its footprint<a class="anchor-link" href="#6.-Choose-a-track-and-follow-its-footprint">¶</a></h2><p>Among events lasting 7–30 days, select the one with the most cell-days. Pair longitude and latitude indices element by element. Gray shows all active cells, red shows the selected track. The curve below counts only its cells.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=358339dce70798ac">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=bbe32f8740abe8aa">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7799,13 +7764,7 @@ The original algorithm connects the first and last longitude cells even for this
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Event #2204 | days 379–405 | cell-days 7607 | split days </pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>[397, 399, 400, 401, 402, 403, 404]
+<pre>Event #2204 | days 379–405 | cell-days 7607 | split days [397, 399, 400, 401, 402, 403, 404]
 </pre>
 </div>
 </div>
@@ -7818,17 +7777,17 @@ The original algorithm connects the first and last longitude cells even for this
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=617818b4b8bef6a7">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=610e5e77931de1df">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Optional:-strict-comparison-with-the-full-MATLAB-reference">Optional: strict comparison with the full MATLAB reference<a class="anchor-link" href="#Optional:-strict-comparison-with-the-full-MATLAB-reference">¶</a></h2><p>The large MATLAB output remains in this workspace's <code>validation/results</code> and is not distributed with the small Git fixtures. If absent, this step explicitly reports NOT RUN. Equal event counts alone do not establish agreement.</p>
+<h2 id="7.-Check-the-complete-event-records">7. Check the complete event records<a class="anchor-link" href="#7.-Check-the-complete-event-records">¶</a></h2><p>If the large reference in <code>validation/results</code> is available, verify every track field. The reference is optional. The checks above also work with the bundled input alone.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=14916a631a866bda">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a8a47088419d1050">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7860,6 +7819,17 @@ The original algorithm connects the first and last longitude cells even for this
 <pre>Full MATLAB reference: all seven fields and memberships exactly match.
 </pre>
 </div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=589c541ffd63b8d4">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="What-to-look-for">What to look for<a class="anchor-link" href="#What-to-look-for">¶</a></h2><p>Event 2,204 spans days 379–405 and covers 7,607 cell-days. The peak of 130 simultaneous tracks comes from column 7 of the daily audit, before the duration filter. Compare this with the number of active cells on the same day. The two quantities measure different aspects of the field.</p>
 </div>
 </div>
 </div>

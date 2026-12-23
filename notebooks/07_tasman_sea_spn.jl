@@ -1,29 +1,40 @@
 # %% [markdown]
 # # 07 · The 2015–2016 Tasman Sea marine heatwave
-# A Julia reproduction of the author's [original MATLAB example](https://github.com/ZijieZhaoMMHW/MHW_tracking/blob/main/example.md): the complete 230-day event, daily spatial normalization with and without the surrounding SST field, five normalized times, and all three animations.
-# The five original MAT files remain MAT files. `load_matlab_tracks` converts the scalar MATLAB struct/cell arrays into Julia `Track3D` values; lon×lat×time ordering, one-based spatial indices, and absolute day labels are preserved. `norm_flag` is the **fifth** argument to `spn`.
+#
+# Follow one supplied event for 230 days, then compare its SST anomaly inside the daily boundary and across the surrounding ocean. This reproduces the [original example](https://github.com/ZijieZhaoMMHW/MHW_tracking/blob/main/example.md). First run `python3 examples/fetch_tasman.py` in a terminal or set `MHW_TASMAN_DATA_DIR` to a directory containing all five MAT files.
+#
+# Run the steps in order from the repository root. Each figure uses the arrays computed above it.
+#
+# ## 1. Set up the session
+#
+# Load the package and the plotting defaults. The style settings control fonts, panel spacing and colors.
 # %%
 include(isfile("bootstrap.jl") ? "bootstrap.jl" : "notebooks/bootstrap.jl")
 using Dates, Base64
-include(joinpath(ROOT,"examples","tasman_data.jl"))
-include(joinpath(ROOT,"notebooks","tasman_visuals.jl"))
-DATA_DIR=get(ENV,"MHW_TASMAN_DATA_DIR",joinpath(ROOT,"data","tasman_sea"))
-tasman=load_tasman_data(DATA_DIR)
-dates=Date(1982,1,1).+Day.(tasman.track.day.-1)
-@test size(tasman.anomaly)==(400,160,230)
-@test dates[[1,end]]==[Date(2015,10,3),Date(2016,5,19)]
-@test all(diff(tasman.track.day).==1)
-println("Event dates: ",first(dates)," to ",last(dates)," | days: ",length(dates),
-    " | split records: ",length(tasman.track.split_day))
-println("SST anomaly input: ",size(tasman.anomaly)," | units: °C, as documented by the author")
+include(joinpath(ROOT,"notebooks","tasman_visuals.jl"));
 # %% [markdown]
-# ## Event history and input SST anomaly
-# Calendar dates follow the original example's 1982-01-01 origin. `data_anom[:,:,1]` aligns with absolute track day 12329, not day 1 of the full 1982–2020 record. No tracking is repeated: this is the supplied event itself.
-# Daily size is a count of grid cells, not an area estimate. The SST average uses the event's occupied input cells with finite values. Vertical lines mark split records. Split records retain the original algorithm's definition.
+# ## 2. Read the track, coordinates and SST anomalies
+#
+# The longitude × latitude × day array contains 400 × 160 × 230 values. Track days count from 1 January 1982. Slice 1 corresponds to absolute day 12,329. Keep that offset when selecting temperatures.
 # %%
-daily_size=length.(tasman.track.xloc)
-mean_sst=[mean(filter(isfinite,[tasman.anomaly[Int(x),Int(y),j] for (x,y) in zip(tasman.track.xloc[j],tasman.track.yloc[j])])) for j in 1:230]
-persistent_missing=dropdims(all(isnan,tasman.anomaly;dims=3);dims=3)
+folder = get(ENV,"MHW_TASMAN_DATA_DIR",joinpath(ROOT,"data","tasman_sea"))
+tracks = load_matlab_tracks(joinpath(folder,"tracks_tas.mat"))
+track = only(tracks)
+coords = matread(joinpath(folder,"lonlat_used.mat"))
+lon, lat = vec(coords["lon_used"]), vec(coords["lat_used"])
+anomaly = matread(joinpath(folder,"data_anom.mat"))["data_anom"]
+dates = Date(1982,1,1) .+ Day.(track.day .- 1)
+@test size(anomaly)==(400,160,230) && all(diff(track.day).==1)
+@test dates[[1,end]]==[Date(2015,10,3), Date(2016,5,19)]
+println(first(dates)," to ",last(dates),", ",length(track.split_day)," split records")
+# %% [markdown]
+# ## 3. Plot the daily footprint and mean SST anomaly
+#
+# Pair the longitude and latitude indices for each day. Count the occupied cells and average the finite SST anomalies at those positions. The vertical lines mark the 38 recorded splits. Grid cells have different areas, so both statistics here are unweighted.
+# %%
+daily_size=length.(track.xloc)
+mean_sst=[mean(filter(isfinite,[anomaly[Int(x),Int(y),j] for (x,y) in zip(track.xloc[j],track.yloc[j])])) for j in 1:230]
+persistent_missing=dropdims(all(isnan,anomaly;dims=3);dims=3)
 chosen=[1,77,154,230]
 marks=[1,62,124,186,230]
 ticks=(marks,Dates.format.(dates[marks],"d u"))
@@ -31,29 +42,87 @@ fig=Figure(size=(1150,370))
 ax=Axis(fig[1,1],title="(a) Event size",ylabel="Grid cells",xticks=ticks)
 gridlines!(ax)
 lines!(ax,1:230,daily_size;color="#0072BD",linewidth=3)
-vlines!(ax,tasman.track.split_day.-first(tasman.track.day).+1;color=(:gray30,0.18),linewidth=1)
+vlines!(ax,track.split_day.-first(track.day).+1;color=(:gray30,0.18),linewidth=1)
 ax2=Axis(fig[1,2],title="(b) Mean SST anomaly",ylabel="SST anomaly (°C)",xticks=ticks)
 gridlines!(ax2)
 lines!(ax2,1:230,mean_sst;color="#D95319",linewidth=3)
 emit_figure(fig,"07_tasman_history")
 # %% [markdown]
-# ## Run the full spatial and temporal normalization
-# Both flags operate on the complete 400×160×230 SST anomaly array. The radius is the event's maximum distance from its daily arithmetic centers over its entire lifetime; it stays fixed while the center moves. Each day produces a 100×100 polar field.
-# Results below come from actual Julia calculations. A matching input/code SHA256 fingerprint permits reuse of the saved full outputs, avoiding repeated expensive calculations while exploring figures. Set `MHW_TASMAN_RECOMPUTE=1` to recompute both flags; changed inputs or package source invalidate the cache automatically. Reported timings measure those original calculations, including compilation if required.
+# ## 4. Locate the event on four dates
+#
+# Plot the original SST anomalies on days 1, 77, 154 and 230. The black outline follows the supplied footprint. Gray marks missing observations. The separate global wet mask belongs to a different grid.
 # %%
-recompute=get(ENV,"MHW_TASMAN_RECOMPUTE","0")=="1"
-measured=[run_or_load_tasman_spn(tasman,flag;output_dir=joinpath(ROOT,"validation","results"),recompute) for flag in 0:1]
-tasman_results=getproperty.(measured,:output)
-for (flag,m) in enumerate(measured)
-    @test size(m.output[2][1])==(100,100,230)
-    @test size(m.output[3])==(100,100,5,1,1)
-    println("norm_flag=",flag-1," | radius km=",only(m.output[1])," | measured Julia seconds=",m.seconds," | reused verified cache=",m.cached)
+footprint = falses(size(anomaly))
+for j in 1:230
+    pixels = CartesianIndex.(Int.(track.xloc[j]),Int.(track.yloc[j]))
+    view(footprint,:,:,j)[pixels] .= true
 end
-geometry=polar_mesh(tasman_results[1][4],tasman_results[1][5])
+fig=Figure(size=(1200,565))
+for (p,j) in enumerate(chosen)
+    ax=Axis(fig[cld(p,2),mod1(p,2)],title=panel(p,Dates.format(dates[j],"d u yyyy")),aspect=DataAspect())
+    geographic!(ax,90:20:170,-50:10:-30;row=cld(p,2),col=mod1(p,2),nrows=2)
+    heatmap!(ax,lon,lat,anomaly[:,:,j];colormap=:balance,colorrange=(-5,5),nan_color=:lightgray)
+    contour!(ax,lon,lat,Float32.(persistent_missing);levels=[0.5],color=:black,linewidth=1)
+    contour!(ax,lon,lat,Float32.(footprint[:,:,j]);levels=[0.5],color=:black,linewidth=1.5)
+end
+Colorbar(fig[:,3];colormap=:balance,limits=(-5,5),label="SST anomaly (°C)")
+emit_figure(fig,"07_tasman_geographic")
 # %% [markdown]
-# ## Full MATLAB comparison, including NaN and zero locations
-# Fresh references were generated by executing the upstream `spn_reference.m` with explicit `none` extrapolation on these exact files under both flags. Compare all five outputs across all 230 days, including the five time-normalized fields. Numerical tolerances are 1e-10 absolute and 1e-11 relative; radii use 1e-12 relative. NaN and zero masks must match exactly.
-# Large MATLAB references are local validation files. If absent after cloning, this cell explicitly reports NOT RUN; the Julia workflow and figures remain runnable with the original input files.
+# ## 5. Normalize all 230 days with both boundary rules
+#
+# Call `spn` twice with the original coordinates, a radius factor of one and 100 samples along each polar axis. Flag 0 sets values outside the boundary to zero. Flag 1 keeps the surrounding ocean. Both calls disable spatial extrapolation and give a lifetime radius of **3,433.24 km**.
+# %%
+tasman_results = [spn(tracks,lon,lat,anomaly,flag;
+    radius_factor=1, res=100, extrap_method=:none) for flag in 0:1]
+radius, daily, stages, x, y = tasman_results[1]
+@test radius == tasman_results[2][1]
+@test size(only(daily)) == (100,100,230)
+@test size(stages) == (100,100,5,1,1)
+@printf("R = %.2f km\n",only(radius))
+# %% [markdown]
+# ## 6. Compare the moving disks on the same dates
+#
+# Use the returned x and y coordinates. Rows of the array represent radius and columns represent angle. The center moves each day while R stays fixed. Both rows use 0–5 °C for display. The arrays retain values outside this range.
+# %%
+geometry = polar_mesh(x,y)
+fig=Figure(size=(1300,705))
+for flag in 0:1, (c,j) in enumerate(chosen)
+    field = only(tasman_results[flag+1][2])[:,:,j]
+    disk = Axis(fig[flag+1,c],title=panel(4flag+c,Dates.format(dates[j],"d u yyyy")),aspect=DataAspect())
+    disk_axes!(disk)
+    mesh!(disk,geometry...;color=vec(field),colormap=:thermal,colorrange=(0,5),
+        nan_color=:lightgray,shading=NoShading,rasterize=1)
+    outside!(disk,flag+1,c,2)
+    disk.ylabel=flag==0 ? "Event only   y / R" : "Full field   y / R"
+end
+Colorbar(fig[:,5];colormap=:thermal,limits=(0,5),label="SST anomaly (°C)",ticks=0:1:5)
+emit_figure(fig,"07_tasman_spatial_flags")
+# %% [markdown]
+# ## 7. Compare the five lifetime stages
+#
+# The positions are 1, 58.25, 115.5, 172.75 and 230. The middle field averages days 115 and 116. Check the endpoints before comparing the disks. Across the five stages, flag 0 gives 40,708 exact zeros and flag 1 gives none. Sample counts on a polar grid cannot be interpreted as areas.
+# %%
+for (_,snapshots,f,_,_) in tasman_results
+    @test isequal(f[:,:,1,1,1],only(snapshots)[:,:,1])
+    @test isequal(f[:,:,5,1,1],only(snapshots)[:,:,end])
+    println(count(iszero,f)," zeros")
+end
+fig=Figure(size=(1430,625))
+for flag in 0:1, j in 1:5
+    field = tasman_results[flag+1][3][:,:,j,1,1]
+    disk = Axis(fig[flag+1,j],title=panel(5flag+j,"t = $((j-1)/4)"),aspect=DataAspect())
+    disk_axes!(disk)
+    mesh!(disk,geometry...;color=vec(field),colormap=:thermal,colorrange=(0,5),
+        nan_color=:lightgray,shading=NoShading,rasterize=1)
+    outside!(disk,flag+1,j,2)
+    disk.ylabel=flag==0 ? "Event only   y / R" : "Full field   y / R"
+end
+Colorbar(fig[:,6];colormap=:thermal,limits=(0,5),label="SST anomaly (°C)",ticks=0:1:5)
+emit_figure(fig,"07_tasman_normalized_time")
+# %% [markdown]
+# ## 8. Check the saved reference fields
+#
+# This optional check needs the large local reference files described in the validation guide. Compare both daily arrays, all five stages, the disk coordinates and the missing and zero masks. A clean clone skips this check and still produces the figures.
 # %%
 tasman_errors=NamedTuple[]
 for flag in 0:1
@@ -74,53 +143,17 @@ for flag in 0:1
         push!(tasman_errors,(flag=flag,field=name,err...))
     end
 end
-println("Full event MATLAB comparisons: ",tasman_errors)
-# %% [markdown]
-# ## Geographic event evolution on the original grid
-# Four snapshots show the full source domain, SST anomaly in °C, and the tracked event outline. Gray means missing input values; geographic land and missing data are not inferred from the unrelated global ocean mask. CairoMakie replaces MATLAB's `m_map` plotting dependency. Scientific coordinates and values are retained; styling is adapted to Julia.
-# %%
-fig=Figure(size=(1200,565))
-for (p,j) in enumerate(chosen)
-    ax=Axis(fig[cld(p,2),mod1(p,2)],title=panel(p,Dates.format(dates[j],"d u yyyy")),aspect=DataAspect())
-    geographic!(ax,90:20:170,-50:10:-30;row=cld(p,2),col=mod1(p,2),nrows=2)
-    heatmap!(ax,tasman.lon,tasman.lat,tasman.anomaly[:,:,j];colormap=:balance,colorrange=(-5,5),nan_color=:lightgray)
-    contour!(ax,tasman.lon,tasman.lat,Float32.(persistent_missing);levels=[0.5],color=:black,linewidth=1)
-    contour!(ax,tasman.lon,tasman.lat,tasman_mask(tasman,j);levels=[0.5],color=:black,linewidth=1.5)
+if !isempty(tasman_errors)
+    println("Maximum absolute difference ",maximum(e.max_abs for e in tasman_errors))
+    println("Missing and zero masks matched in all checked fields.")
 end
-Colorbar(fig[:,3];colormap=:balance,limits=(-5,5),label="SST anomaly (°C)")
-emit_figure(fig,"07_tasman_geographic")
 # %% [markdown]
-# ## With and without the surrounding field
-# The upper row is `norm_flag=0`: values outside the compact event boundary are zero. The lower row is `norm_flag=1`: surrounding SST anomalies remain, with missing input shown gray. This is not a land-mask switch.
-# A triangular mesh uses the actual polar x/y coordinates; the radial/angular indices are never plotted as a Cartesian heatmap. As in the source example, the color scale is 0–5 °C. Values below 0 or above 5 are retained numerically and clipped only by this display scale.
+# ## 9. Reproduce the separate global smoothing example
+#
+# The final two files contain a 144 × 72 snapshot and ocean mask on a 2.5° grid. Treat nonmissing values as presence, exclude land, average within ±2.5° and apply a threshold of 0.5. Display land in gray.
 # %%
-fig=Figure(size=(1300,705))
-for flag in 0:1, (c,j) in enumerate(chosen)
-    disk,_=polar_panel(fig[flag+1,c],geometry,tasman_results[flag+1][2][1][:,:,j];title=panel(4flag+c,Dates.format(dates[j],"d u yyyy")))
-    outside!(disk,flag+1,c,2)
-    disk.ylabel=flag==0 ? "Event only   y / R" : "Full field   y / R"
-end
-Colorbar(fig[:,5];colormap=:thermal,limits=(0,5),label="SST anomaly (°C)",ticks=0:1:5)
-emit_figure(fig,"07_tasman_spatial_flags")
-# %% [markdown]
-# ## Five normalized times for composite analysis
-# Daily polar fields are resampled to 0, 0.25, 0.5, 0.75, and 1, reproducing the original five-time output. Onset and end use days 1 and 230 exactly. Intermediate positions follow 1 + 229t.
-# %%
-fig=Figure(size=(1430,625))
-for flag in 0:1, j in 1:5
-    disk,_=polar_panel(fig[flag+1,j],geometry,tasman_results[flag+1][3][:,:,j,1,1];title=panel(5flag+j,"t = $((j-1)/4)"))
-    outside!(disk,flag+1,j,2)
-    disk.ylabel=flag==0 ? "Event only   y / R" : "Full field   y / R"
-end
-Colorbar(fig[:,6];colormap=:thermal,limits=(0,5),label="SST anomaly (°C)",ticks=0:1:5)
-emit_figure(fig,"07_tasman_normalized_time")
-# %% [markdown]
-# ## The author's separate global smoothing example
-# `snaps.mat` and `ocean_idx.mat` are 144×72 on a 2.5° global grid; they are not the Tasman Sea mask or anomaly grid. Reproduce `example_used.m`: finite snapshot positions become active; land centers are NaN; `grid_nearby_index(...,2.5)` defines a 5° coordinate window; `convzz` averages valid neighbors; values ≥0.5 become active.
-# The original method is a coordinate-window average, not a nearest-k-neighbor algorithm. Land is masked gray for display; the computed threshold array retains the source's false values on land.
-# %%
-raw_snap=matread(joinpath(DATA_DIR,"snaps.mat"))["snaps"]
-ocean=matread(joinpath(DATA_DIR,"ocean_idx.mat"))["ocean_idx"]
+raw_snap=matread(joinpath(folder,"snaps.mat"))["snaps"]
+ocean=matread(joinpath(folder,"ocean_idx.mat"))["ocean_idx"]
 global_lon=collect(1.25:2.5:360); global_lat=collect(-88.75:2.5:90)
 binary=Float64.(.!isnan.(raw_snap)); binary[.!ocean].=NaN
 near=grid_nearby_index(global_lon,global_lat,2.5)
@@ -146,10 +179,11 @@ end
 Colorbar(fig[1,4];colormap=[:white,:royalblue],limits=(0,1),label="Fraction")
 emit_figure(fig,"07_original_global_smoothing")
 # %% [markdown]
-# ## All 230 days as three animations
-# Reproduce the original three GIFs: event geometry, geometry beside `norm_flag=0`, and geometry beside `norm_flag=1`. Every animation contains all 230 calendar dates at two frames per second, matching the original 0.5-second delay. Red marks the daily footprint. Gray on the geographic background marks values missing on every input day; it does not substitute the unrelated global ocean mask.
-# GIFs are generated by Julia/CairoMakie and linked below. Set `MHW_TASMAN_RENDER_GIFS=1` to force regeneration when the three GIFs already exist. Standalone PNG/PDF snapshots are also saved above.
+# ## 10. Follow the event between snapshots
+#
+# Open the same three 230-frame animations at two frames per second. They show the geographic footprint, the event-only disk and the full field. The files ship with the repository.
 # %%
+tasman = (;track,lon,lat,anomaly)
 animations=joinpath(ROOT,"notebooks","animations"); mkpath(animations)
 for (name,flag) in (("07_tasman_event",nothing),("07_tasman_norm0",0),("07_tasman_norm1",1))
     path=joinpath(animations,name*".gif")
@@ -158,9 +192,11 @@ for (name,flag) in (("07_tasman_event",nothing),("07_tasman_norm0",0),("07_tasma
         result=flag===nothing ? nothing : tasman_results[flag+1]
         record_tasman_gif(tasman,dates,persistent_missing,geometry,result,flag,path)
     end
-    println("Animation saved in notebooks/animations/",basename(path))
+    println(basename(path))
 end
-println("Complete original example reproduced: five original MAT inputs, both flags, five normalized times, global smoothing, and three full-event GIFs.")
-
 # %% [markdown]
+# ## What to look for
+#
+# The mean SST anomaly inside the event peaks on 31 December 2015. The footprint reaches its maximum of 7,947 grid cells a week later, on 7 January 2016. The tracked boundary can change rapidly while the sampling radius stays constant.
+#
 # [Event](animations/07_tasman_event.gif) · [Footprint](animations/07_tasman_norm0.gif) · [Surrounding field](animations/07_tasman_norm1.gif)

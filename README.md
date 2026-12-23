@@ -64,8 +64,7 @@ mask([1 12],4,:) = true;
 [tracks,audit] = mhwtrack(mask,0:30:330,-3:3,1);
 [direct,info] = track_mhw_3d_connected(mask);
 assert(numel(tracks)==1 && numel(direct)==1)
-example_connected
-example_replay('llc')
+walk_08_motion
 ```
 
 ## Prepare your data
@@ -79,7 +78,7 @@ The overlap tracker requires a binary mask. For the supplied `mhw_ts.mat`, finit
 
 ## Reproduce the examples
 
-Each of the [17 examples](examples/README.md) has a [MATLAB walkthrough](examples/matlab/README.md) and a [Julia notebook](notebooks/README.md). All inputs except the full Tasman Sea example are included. The tiny 4-D fixtures replay two archived tracks without downloading the full archives. To fetch the five original Tasman Sea files from the author's repository, run `python3 examples/fetch_tasman.py`. The script verifies SHA-256 before installing each file. For local copies set `MHW_TASMAN_DATA_DIR`.
+Each of the [17 examples](examples/README.md) has a [MATLAB walkthrough](examples/matlab/README.md) and a [Julia notebook](notebooks/README.md). The guides share the same steps and explanations. Compare the Pacific example in [MATLAB](examples/matlab/14_pacific.md) and [Julia](notebooks/14_pacific_tracks.ipynb) from the first data read to the final figure. All inputs except the full Tasman Sea example are included. The tiny 4-D fixtures replay two archived tracks without downloading the full archives. To fetch the five original Tasman Sea files from the author's repository, run `python3 examples/fetch_tasman.py`. The script verifies SHA-256 before installing each file. For local copies set `MHW_TASMAN_DATA_DIR`.
 
 [Validation](docs/validation_report.md) includes exact event memberships and metadata, every daily audit entry, all 6,910 supplied LLC90 seam pairs, periodic-longitude controls and numerical field comparisons. [Performance measurements](docs/performance.md) describe the input and timing scope.
 

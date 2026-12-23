@@ -1,39 +1,40 @@
 # %% [markdown]
-# # 02 · Real 400×160×731 input and event evolution
-# This notebook reruns the full three-dimensional overlap tracker and visualizes occurrence frequency, daily activity, event duration, and one real event's evolution.
-# The input directory defaults to the package root, which also contains the user-provided MATLAB data. Set `MHW_DATA_DIR` or edit `DATA_DIR` to use another location. No calendar dates were supplied, so time axes use one-based day indices.
+# # 02 · Track 731 days of surface heatwaves
+#
+# Count persistent events in a 400 × 160 × 731 field, then follow one event through time. The record has no supplied calendar origin, so the horizontal time axes use day numbers.
+#
+# Run the steps in order from the repository root. Each figure uses the arrays computed above it.
+#
+# ## 1. Set up the session
+#
+# Load the package and the plotting defaults. The style settings control fonts, panel spacing and colors.
 # %%
 include(isfile("bootstrap.jl") ? "bootstrap.jl" : "notebooks/bootstrap.jl")
-DATA_DIR=get(ENV,"MHW_DATA_DIR",ROOT)
-isfile(joinpath(DATA_DIR,"mhw_ts.mat")) || error("Set MHW_DATA_DIR to the provided data directory")
 # %% [markdown]
-# ## Inspect the original array and binarize explicitly
-# No dimensions are permuted. Only `isfinite(value) && value > 0` indicates an event; negative values, NaN, Inf, and zero are excluded.
+# ## 2. Read the field and coordinates
+#
+# The files at the repository root use longitude × latitude × day order. For this field, only finite positive values indicate a heatwave. NaN, zero and negative values are inactive. The resulting mask contains **1,823,266 active cell-days**.
 # %%
-raw=load_test_data(DATA_DIR;binary_rule=:raw)
-mask=isfinite.(raw.mask).&(raw.mask.>0)
-lon,lat=raw.lon,raw.lat
-println("Input shape: ",size(raw.mask)," | datatype: ",eltype(raw.mask))
-println("NaNs: ",count(isnan,raw.mask)," | positive finite: ",count(mask))
-@test size(mask)==(400,160,731)
-@test count(mask)==1_823_266
-raw=nothing # release the 374 MB raw numeric field before plotting
+folder = get(ENV,"MHW_DATA_DIR",ROOT)
+raw = matread(joinpath(folder,"mhw_ts.mat"))["mhw_ts"]
+grid = matread(joinpath(folder,"lonlatoi.mat"))
+lon, lat = vec(grid["lon_used"]), vec(grid["lat_used"])
+mask = isfinite.(raw) .& (raw .> 0)
+@test size(mask) == (400,160,731) && count(mask) == 1_823_266
+raw = nothing
 GC.gc()
 # %% [markdown]
-# ## Run the full tracker
-# Warm up on an independent small array before measuring tracker execution time and cumulative allocations. Plotting, file loading, and MATLAB comparisons are excluded from this timer.
+# ## 3. Track daily patches
+#
+# Keep initial patches of at least four cells and link days when overlap reaches 50% of the smaller patch. This benchmark preserves periodic longitude on a regional crop. For an isolated crop use the inactive margins in example 14. The five-day filter retains **4,277 events**.
 # %%
-track_mhw_3d(mask[1:10,1:10,1:6],lon[1:10],lat[1:10],4)
-GC.gc()
-measurement=@timed track_mhw_3d(mask,lon,lat,4)
-tracks=measurement.value
-println("Tracks: ",length(tracks)," | seconds: ",measurement.time,
-        " | cumulative allocation GiB: ",measurement.bytes/2.0^30)
-@test length(tracks)==4277
+tracks, audit = track_mhw_3d(mask,lon,lat,4;return_audit=true)
+@test length(tracks)==4277 && all(iszero,audit[:,3:6])
+println(length(tracks)," events, peak ",maximum(audit[:,7])," active before filtering")
 # %% [markdown]
-# ## Spatial occurrence frequency and daily active cells
-# The left panel shows the fraction of all 731 days identified as MHW, which differs from occupancy by retained tracks. The right panel shows active input cells on each day.
-# Each grid cell has equal weight; no area weighting is applied. Longitude and latitude use the actual geographic coordinates.
+# ## 4. Map occurrence and plot daily coverage
+#
+# Divide each cell’s active days by 731. The right panel counts active input cells before filtering. A day with many cells may contain just a few large events.
 # %%
 frequency=dropdims(sum(mask;dims=3);dims=3)./size(mask,3)
 daily=[count(@view mask[:,:,day]) for day in axes(mask,3)]
@@ -46,6 +47,10 @@ ax2=Axis(fig[1,3],title="(b) Daily coverage",xlabel="Day index",ylabel="Grid cel
 gridlines!(ax2)
 lines!(ax2,1:length(daily),daily,color=:royalblue,linewidth=2.8)
 emit_figure(fig,"02_real_occurrence")
+# %% [markdown]
+# ## 5. Compare duration with cumulative coverage
+#
+# Count occupied dates for each track. Sum its daily footprint sizes to obtain cell-days. Logarithmic vertical scales keep rare long events visible.
 # %%
 duration=length.(getproperty.(tracks,:day))
 coverage=[sum(length,t.xloc) for t in tracks]
@@ -58,9 +63,9 @@ gridlines!(ax2)
 scatter!(ax2,duration,coverage;markersize=5,color=(:darkorange,0.4))
 emit_figure(fig,"02_real_event_statistics")
 # %% [markdown]
-# ## Spatial evolution and daily size of a real event
-# Select deterministically the event with the largest cumulative cell-days among those lasting 7–30 days; change `event_id` to inspect another event. The background shows that day's input MHW cells, and red points identify the selected event.
-# The original algorithm connects the first and last longitude cells even for this 80–180°E region. This behavior merits attention in a scientific application and is retained here to match the MATLAB source.
+# ## 6. Choose a track and follow its footprint
+#
+# Among events lasting 7–30 days, select the one with the most cell-days. Pair longitude and latitude indices element by element. Gray shows all active cells, red shows the selected track. The curve below counts only its cells.
 # %%
 candidates=findall(t->7<=length(t.day)<=30,tracks)
 event_id=candidates[argmax(coverage[candidates])]
@@ -81,8 +86,9 @@ lines!(ax,event.day,length.(event.xloc);color=:crimson,linewidth=2.8)
 scatter!(ax,event.day,length.(event.xloc);color=:crimson,markersize=6)
 emit_figure(fig,"02_real_event_evolution")
 # %% [markdown]
-# ## Optional: strict comparison with the full MATLAB reference
-# The large MATLAB output remains in this workspace's `validation/results` and is not distributed with the small Git fixtures. If absent, this step explicitly reports NOT RUN. Equal event counts alone do not establish agreement.
+# ## 7. Check the complete event records
+#
+# If the large reference in `validation/results` is available, verify every track field. The reference is optional. The checks above also work with the bundled input alone.
 # %%
 reference=joinpath(ROOT,"validation","results","matlab_real_positive.mat")
 if isfile(reference)
@@ -93,3 +99,7 @@ if isfile(reference)
 else
     println("NOT RUN: full MATLAB reference unavailable; see docs/validation_report.md for the recorded run.")
 end
+# %% [markdown]
+# ## What to look for
+#
+# Event 2,204 spans days 379–405 and covers 7,607 cell-days. The peak of 130 simultaneous tracks comes from column 7 of the daily audit, before the duration filter. Compare this with the number of active cells on the same day. The two quantities measure different aspects of the field.

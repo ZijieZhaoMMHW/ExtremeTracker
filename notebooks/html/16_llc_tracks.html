@@ -7511,17 +7511,19 @@ a.anchor-link {
 <!-- End of mermaid configuration --></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=62ec63ad46f97f96">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0009026b6300ea29">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="16-%C2%B7-Which-LLC-tiles-belong-to-the-same-subsurface-event?">16 · Which LLC tiles belong to the same subsurface event?<a class="anchor-link" href="#16-%C2%B7-Which-LLC-tiles-belong-to-the-same-subsurface-event?">¶</a></h1><p>The March 1995 North Atlantic excerpt contains four complete tracks from the ECCOv4r4 99th-percentile archive. Occupied levels are centered below 550 m. Preserve i, j and all 13 tiles. Use only the supplied spherical vertex pairs to connect adjacent tiles. In MATLAB run <code>example_volume('llc')</code>.</p>
+<h1 id="16-%C2%B7-Which-native-LLC-tiles-share-a-subsurface-event?">16 · Which native LLC tiles share a subsurface event?<a class="anchor-link" href="#16-%C2%B7-Which-native-LLC-tiles-share-a-subsurface-event?">¶</a></h1><p>Recover four selected North Atlantic events from a combined ECCOv4r4 mask in March 1995. Preserve the 90 × 90 × 13 horizontal grid, eight layers and 25 days.</p>
+<p>Run the steps in order from the repository root. Each figure uses the arrays computed above it.</p>
+<h2 id="1.-Set-up-the-session">1. Set up the session<a class="anchor-link" href="#1.-Set-up-the-session">¶</a></h2><p>Load the package and the plotting defaults. The style settings control fonts, panel spacing and colors.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d9edae7b9fa9ec3b">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=312b371530fdf492">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7531,12 +7533,6 @@ a.anchor-link {
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-julia"><pre><span></span><span class="n">include</span><span class="p">(</span><span class="n">isfile</span><span class="p">(</span><span class="s">"bootstrap.jl"</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">"bootstrap.jl"</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">"notebooks/bootstrap.jl"</span><span class="p">)</span>
 <span class="n">include</span><span class="p">(</span><span class="n">joinpath</span><span class="p">(</span><span class="n">ROOT</span><span class="p">,</span><span class="s">"notebooks"</span><span class="p">,</span><span class="s">"case_plots.jl"</span><span class="p">))</span>
-<span class="n">include</span><span class="p">(</span><span class="n">joinpath</span><span class="p">(</span><span class="n">ROOT</span><span class="p">,</span><span class="s">"examples"</span><span class="p">,</span><span class="s">"example_volume.jl"</span><span class="p">))</span>
-<span class="n">v</span><span class="o">=</span><span class="n">example_volume</span><span class="p">(</span><span class="s">"llc"</span><span class="p">)</span>
-<span class="n">println</span><span class="p">(</span><span class="n">v</span><span class="o">.</span><span class="n">dims</span><span class="p">,</span><span class="s">" from "</span><span class="p">,</span><span class="n">first</span><span class="p">(</span><span class="n">case_dates</span><span class="p">(</span><span class="n">v</span><span class="p">)),</span><span class="s">" to "</span><span class="p">,</span><span class="n">last</span><span class="p">(</span><span class="n">case_dates</span><span class="p">(</span><span class="n">v</span><span class="p">)))</span>
-<span class="n">println</span><span class="p">(</span><span class="s">"Layer centers in m "</span><span class="p">,</span><span class="n">round</span><span class="o">.</span><span class="p">(</span><span class="n">v</span><span class="o">.</span><span class="n">depth</span><span class="p">;</span><span class="n">digits</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span>
-<span class="nd">@test</span><span class="w"> </span><span class="n">length</span><span class="p">(</span><span class="n">v</span><span class="o">.</span><span class="n">idx</span><span class="p">)</span><span class="o">==</span><span class="mi">3057</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">v</span><span class="o">.</span><span class="n">info</span><span class="o">.</span><span class="n">n_tile_components</span><span class="o">==</span><span class="mi">5</span>
-<span class="nd">@test</span><span class="w"> </span><span class="n">v</span><span class="o">.</span><span class="n">info</span><span class="o">.</span><span class="n">n_tracks</span><span class="o">==</span><span class="mi">4</span>
 </pre></div>
 </div>
 </div>
@@ -7550,50 +7546,23 @@ a.anchor-link {
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>Julia 1.12.3 | MHWTracking 0.2.0
-llc, 3057 occupied voxels, 5 components before joining, 4 after</pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>
-(</pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>90, 90, 13, 8, 25) from 1995-03-02 to 1995-03-26
-Layer centers in m </pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>[552.7, 634.7, 722.4, 814.5, 909.7, 1007.2, 1105.9, 1205.5]
 </pre>
 </div>
 </div>
-<div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[1]:</div>
-<div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
-<pre><span class="ansi-green-intense-fg ansi-bold">Test Passed</span></pre>
 </div>
 </div>
 </div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7ab98f1ad8f2b1ac">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4422a2e03b081763">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Use-the-actual-LLC-center-coordinates">Use the actual LLC center coordinates<a class="anchor-link" href="#Use-the-actual-LLC-center-coordinates">¶</a></h2><p>A point represents a native grid center. We skip regridding, interpolation and area weighting. Two events can occupy a similar horizontal location while occupying different layers.</p>
+<h2 id="2.-Read-the-occupied-cells">2. Read the occupied cells<a class="anchor-link" href="#2.-Read-the-occupied-cells">¶</a></h2><p>Use only the dimensions and occupied indices to form the input mask. Reserve the archived group labels for the final check. The longitude and latitude vectors contain the coordinates of occupied cells in index order.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=8182cc3fd84d964f">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=0cc9f7bb51060a14">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7601,7 +7570,148 @@ Layer centers in m </pre>
 <div class="jp-InputPrompt jp-InputArea-prompt">In [2]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-julia"><pre><span></span><span class="n">emit_figure</span><span class="p">(</span><span class="n">volume_overview</span><span class="p">(</span><span class="n">v</span><span class="p">),</span><span class="s">"16_llc_volumes"</span><span class="p">)</span>
+<div class="highlight hl-julia"><pre><span></span><span class="n">grid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"llc"</span>
+<span class="n">f</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">matread</span><span class="p">(</span><span class="n">joinpath</span><span class="p">(</span><span class="n">ROOT</span><span class="p">,</span><span class="s">"data"</span><span class="p">,</span><span class="s">"cases"</span><span class="p">,</span><span class="n">grid</span><span class="o">*</span><span class="s">".mat"</span><span class="p">))</span>
+<span class="n">dims</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">Tuple</span><span class="p">(</span><span class="kt">Int</span><span class="o">.</span><span class="p">(</span><span class="n">vec</span><span class="p">(</span><span class="n">f</span><span class="p">[</span><span class="s">"dims"</span><span class="p">])))</span>
+<span class="n">idx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">Int</span><span class="o">.</span><span class="p">(</span><span class="n">vec</span><span class="p">(</span><span class="n">f</span><span class="p">[</span><span class="s">"indices"</span><span class="p">]))</span>
+<span class="nd">@test</span><span class="w"> </span><span class="n">issorted</span><span class="p">(</span><span class="n">idx</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">allunique</span><span class="p">(</span><span class="n">idx</span><span class="p">)</span>
+<span class="n">mask</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SparseMask</span><span class="p">(</span><span class="n">dims</span><span class="p">,</span><span class="n">idx</span><span class="p">)</span>
+<span class="n">lon</span><span class="p">,</span><span class="n">lat</span><span class="p">,</span><span class="n">depth</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">vec</span><span class="p">(</span><span class="n">f</span><span class="p">[</span><span class="s">"lon"</span><span class="p">]),</span><span class="n">vec</span><span class="p">(</span><span class="n">f</span><span class="p">[</span><span class="s">"lat"</span><span class="p">]),</span><span class="n">vec</span><span class="p">(</span><span class="n">f</span><span class="p">[</span><span class="s">"depth"</span><span class="p">])</span>
+<span class="n">println</span><span class="p">(</span><span class="n">dims</span><span class="p">,</span><span class="s">" with "</span><span class="p">,</span><span class="n">length</span><span class="p">(</span><span class="n">idx</span><span class="p">),</span><span class="s">" occupied cells"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>(90, 90, 13, 8, 25) with 3057 occupied cells
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=84df7b640a2791fc">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="3.-Track-the-combined-mask">3. Track the combined mask<a class="anchor-link" href="#3.-Track-the-combined-mask">¶</a></h2><p>Join tile-local components using the supplied LLC90 contacts. Five fragments become four events containing 3,057 occupied positions.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=34339a761770a558">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [3]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-julia"><pre><span></span><span class="n">tracks</span><span class="p">,</span><span class="n">info</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">track_mhw_4d_llc</span><span class="p">(</span><span class="n">mask</span><span class="p">,</span><span class="n">load_seam_edges</span><span class="p">())</span>
+<span class="n">before</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">info</span><span class="o">.</span><span class="n">n_tile_components</span>
+<span class="nd">@test</span><span class="w"> </span><span class="p">(</span><span class="n">before</span><span class="p">,</span><span class="n">length</span><span class="p">(</span><span class="n">tracks</span><span class="p">),</span><span class="n">length</span><span class="p">(</span><span class="n">idx</span><span class="p">))</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="p">(</span><span class="mi">5</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="mi">3057</span><span class="p">)</span>
+<span class="n">println</span><span class="p">(</span><span class="n">before</span><span class="p">,</span><span class="s">" fragments, "</span><span class="p">,</span><span class="n">length</span><span class="p">(</span><span class="n">tracks</span><span class="p">),</span><span class="s">" tracks"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>5 fragments, 4 tracks
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8b3507a97c42db23">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="4.-Recover-the-label,-layer-and-date-of-every-occupied-cell">4. Recover the label, layer and date of every occupied cell<a class="anchor-link" href="#4.-Recover-the-label,-layer-and-date-of-every-occupied-cell">¶</a></h2><p>Match the tracker’s daily index lists to the original indices. A complete reconstruction assigns every occupied position exactly once.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=6aca93b426e6b080">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [4]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-julia"><pre><span></span><span class="n">predicted</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">zeros</span><span class="p">(</span><span class="kt">Int</span><span class="p">,</span><span class="n">length</span><span class="p">(</span><span class="n">idx</span><span class="p">))</span>
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">k</span><span class="p">,</span><span class="n">tr</span><span class="p">)</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">enumerate</span><span class="p">(</span><span class="n">tracks</span><span class="p">),</span><span class="w"> </span><span class="n">group</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">tr</span><span class="o">.</span><span class="n">indices</span>
+<span class="w">    </span><span class="n">loc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">searchsortedfirst</span><span class="o">.</span><span class="p">(</span><span class="kt">Ref</span><span class="p">(</span><span class="n">idx</span><span class="p">),</span><span class="kt">Int</span><span class="o">.</span><span class="p">(</span><span class="n">group</span><span class="p">))</span>
+<span class="w">    </span><span class="nd">@test</span><span class="w"> </span><span class="n">idx</span><span class="p">[</span><span class="n">loc</span><span class="p">]</span><span class="o">==</span><span class="n">group</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">all</span><span class="p">(</span><span class="n">iszero</span><span class="p">,</span><span class="n">predicted</span><span class="p">[</span><span class="n">loc</span><span class="p">])</span>
+<span class="w">    </span><span class="n">predicted</span><span class="p">[</span><span class="n">loc</span><span class="p">]</span><span class="w"> </span><span class="o">.=</span><span class="w"> </span><span class="n">k</span>
+<span class="k">end</span>
+<span class="nd">@test</span><span class="w"> </span><span class="n">all</span><span class="p">(</span><span class="o">&gt;</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span><span class="n">predicted</span><span class="p">)</span>
+<span class="n">cells</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">CartesianIndices</span><span class="p">(</span><span class="n">dims</span><span class="p">)[</span><span class="n">idx</span><span class="p">]</span>
+<span class="n">z</span><span class="p">,</span><span class="n">day</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">getindex</span><span class="o">.</span><span class="p">(</span><span class="n">cells</span><span class="p">,</span><span class="n">length</span><span class="p">(</span><span class="n">dims</span><span class="p">)</span><span class="o">-</span><span class="mi">1</span><span class="p">),</span><span class="n">getindex</span><span class="o">.</span><span class="p">(</span><span class="n">cells</span><span class="p">,</span><span class="n">length</span><span class="p">(</span><span class="n">dims</span><span class="p">))</span>
+<span class="n">v</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(;</span><span class="n">grid</span><span class="p">,</span><span class="n">dims</span><span class="p">,</span><span class="n">idx</span><span class="p">,</span><span class="n">mask</span><span class="p">,</span><span class="n">tracks</span><span class="p">,</span><span class="n">info</span><span class="p">,</span><span class="n">before</span><span class="p">,</span><span class="n">predicted</span><span class="p">,</span><span class="n">cells</span><span class="p">,</span><span class="n">z</span><span class="p">,</span><span class="n">day</span><span class="p">,</span><span class="n">lon</span><span class="p">,</span><span class="n">lat</span><span class="p">,</span><span class="n">depth</span><span class="p">,</span><span class="n">start</span><span class="o">=</span><span class="n">f</span><span class="p">[</span><span class="s">"start"</span><span class="p">]);</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a453f8dfb8c08894">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="5.-Map-the-tracks-and-their-vertical-extent">5. Map the tracks and their vertical extent<a class="anchor-link" href="#5.-Map-the-tracks-and-their-vertical-extent">¶</a></h2><p>Each symbol denotes one event in both panels. Plot the native cell centers directly. Depth increases downward. A map point can represent several dates and layers.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9f429d604de9d4f4">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [5]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-julia"><pre><span></span><span class="n">dates</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Date</span><span class="p">(</span><span class="n">f</span><span class="p">[</span><span class="s">"start"</span><span class="p">])</span><span class="w"> </span><span class="o">.+</span><span class="w"> </span><span class="n">Day</span><span class="o">.</span><span class="p">(</span><span class="mi">0</span><span class="o">:</span><span class="n">dims</span><span class="p">[</span><span class="k">end</span><span class="p">]</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">v</span><span class="o">.</span><span class="n">lon</span>
+<span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">length</span><span class="p">(</span><span class="n">v</span><span class="o">.</span><span class="n">tracks</span><span class="p">)</span>
+<span class="c"># Horizontal keys omit both the depth and time strides.</span>
+<span class="n">h</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mod1</span><span class="o">.</span><span class="p">(</span><span class="n">v</span><span class="o">.</span><span class="n">idx</span><span class="p">,</span><span class="n">prod</span><span class="p">(</span><span class="n">v</span><span class="o">.</span><span class="n">dims</span><span class="p">[</span><span class="mi">1</span><span class="o">:</span><span class="k">end</span><span class="o">-</span><span class="mi">2</span><span class="p">]))</span>
+<span class="n">fig</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Figure</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">1110</span><span class="p">,</span><span class="mi">465</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">=</span><span class="n">Axis</span><span class="p">(</span><span class="n">fig</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">];</span><span class="n">xlabel</span><span class="o">=</span><span class="s">"Longitude (°E)"</span><span class="p">,</span><span class="w"> </span><span class="n">ylabel</span><span class="o">=</span><span class="s">"Latitude (°N)"</span><span class="p">,</span><span class="w"> </span><span class="n">title</span><span class="o">=</span><span class="s">"(a) Event footprints"</span><span class="p">,</span><span class="w"> </span><span class="n">backgroundcolor</span><span class="o">=</span><span class="n">sea</span><span class="p">)</span>
+<span class="n">geographic!</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span><span class="o">-</span><span class="mi">38</span><span class="o">:</span><span class="mi">3</span><span class="o">:-</span><span class="mi">26</span><span class="p">,</span><span class="mi">26</span><span class="o">:</span><span class="mi">3</span><span class="o">:</span><span class="mi">41</span><span class="p">)</span>
+<span class="n">sel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">unique</span><span class="p">(</span><span class="n">i</span><span class="o">-&gt;</span><span class="p">(</span><span class="n">h</span><span class="p">[</span><span class="n">i</span><span class="p">],</span><span class="n">v</span><span class="o">.</span><span class="n">predicted</span><span class="p">[</span><span class="n">i</span><span class="p">]),</span><span class="n">eachindex</span><span class="p">(</span><span class="n">h</span><span class="p">))</span>
+<span class="n">depthax</span><span class="o">=</span><span class="n">Axis</span><span class="p">(</span><span class="n">fig</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">];</span><span class="n">xlabel</span><span class="o">=</span><span class="s">"Date in 1995"</span><span class="p">,</span><span class="n">ylabel</span><span class="o">=</span><span class="s">"Layer center depth (m)"</span><span class="p">,</span><span class="n">yreversed</span><span class="o">=</span><span class="nb">true</span><span class="p">,</span>
+<span class="w">    </span><span class="n">xticks</span><span class="o">=</span><span class="n">dayticks</span><span class="p">(</span><span class="n">dates</span><span class="p">),</span><span class="n">title</span><span class="o">=</span><span class="s">"(b) Vertical extent"</span><span class="p">,</span><span class="n">backgroundcolor</span><span class="o">=</span><span class="n">sea</span><span class="p">)</span>
+<span class="n">gridlines!</span><span class="p">(</span><span class="n">depthax</span><span class="p">)</span>
+<span class="k">for</span><span class="w"> </span><span class="n">k</span><span class="o">=</span><span class="mi">1</span><span class="o">:</span><span class="n">n</span>
+<span class="w">    </span><span class="n">group</span><span class="o">=</span><span class="n">filter</span><span class="p">(</span><span class="n">i</span><span class="o">-&gt;</span><span class="n">v</span><span class="o">.</span><span class="n">predicted</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">==</span><span class="n">k</span><span class="p">,</span><span class="n">sel</span><span class="p">)</span>
+<span class="w">    </span><span class="n">scatter!</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span><span class="n">x</span><span class="p">[</span><span class="n">group</span><span class="p">],</span><span class="n">v</span><span class="o">.</span><span class="n">lat</span><span class="p">[</span><span class="n">group</span><span class="p">];</span><span class="n">marker</span><span class="o">=</span><span class="p">[</span><span class="ss">:circle</span><span class="p">,</span><span class="ss">:rect</span><span class="p">,</span><span class="ss">:utriangle</span><span class="p">,</span><span class="ss">:diamond</span><span class="p">][</span><span class="n">k</span><span class="p">],</span><span class="n">markersize</span><span class="o">=</span><span class="mi">11</span><span class="p">,</span><span class="n">color</span><span class="o">=</span><span class="n">case_colors</span><span class="p">[</span><span class="n">k</span><span class="p">],</span>
+<span class="w">        </span><span class="n">label</span><span class="o">=</span><span class="s">"Event </span><span class="si">$k</span><span class="s"> (</span><span class="si">$</span><span class="p">(</span><span class="n">length</span><span class="p">(</span><span class="n">v</span><span class="o">.</span><span class="n">tracks</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="o">.</span><span class="n">day</span><span class="p">))</span><span class="s"> d)"</span><span class="p">)</span>
+<span class="w">    </span><span class="n">frames</span><span class="o">=</span><span class="n">unique</span><span class="p">(</span><span class="n">i</span><span class="o">-&gt;</span><span class="p">(</span><span class="n">v</span><span class="o">.</span><span class="n">day</span><span class="p">[</span><span class="n">i</span><span class="p">],</span><span class="n">v</span><span class="o">.</span><span class="n">z</span><span class="p">[</span><span class="n">i</span><span class="p">]),</span><span class="n">findall</span><span class="p">(</span><span class="o">==</span><span class="p">(</span><span class="n">k</span><span class="p">),</span><span class="n">v</span><span class="o">.</span><span class="n">predicted</span><span class="p">))</span>
+<span class="w">    </span><span class="n">scatter!</span><span class="p">(</span><span class="n">depthax</span><span class="p">,</span><span class="n">v</span><span class="o">.</span><span class="n">day</span><span class="p">[</span><span class="n">frames</span><span class="p">],</span><span class="n">v</span><span class="o">.</span><span class="n">depth</span><span class="p">[</span><span class="n">v</span><span class="o">.</span><span class="n">z</span><span class="p">[</span><span class="n">frames</span><span class="p">]];</span><span class="n">color</span><span class="o">=</span><span class="n">case_colors</span><span class="p">[</span><span class="n">k</span><span class="p">],</span>
+<span class="w">        </span><span class="n">marker</span><span class="o">=</span><span class="p">[</span><span class="ss">:circle</span><span class="p">,</span><span class="ss">:rect</span><span class="p">,</span><span class="ss">:utriangle</span><span class="p">,</span><span class="ss">:diamond</span><span class="p">][</span><span class="n">k</span><span class="p">],</span><span class="n">markersize</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>
+<span class="k">end</span>
+<span class="n">Legend</span><span class="p">(</span><span class="n">fig</span><span class="p">[</span><span class="mi">2</span><span class="p">,</span><span class="mi">1</span><span class="o">:</span><span class="mi">2</span><span class="p">],</span><span class="n">ax</span><span class="p">;</span><span class="n">orientation</span><span class="o">=</span><span class="ss">:horizontal</span><span class="p">,</span><span class="n">framevisible</span><span class="o">=</span><span class="nb">true</span><span class="p">)</span>
+<span class="n">emit_figure</span><span class="p">(</span><span class="n">fig</span><span class="p">,</span><span class="s">"16_llc_volumes"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -7620,25 +7730,62 @@ Layer centers in m </pre>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d707edeacdd320ee">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=bcaa4ca138e264e9">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Separate-tile-identity-from-event-identity">Separate tile identity from event identity<a class="anchor-link" href="#Separate-tile-identity-from-event-identity">¶</a></h2><p>The map sequence colors native tiles within a single recovered track. Each pair of bars counts occupied cells through the water column on the two tiles for one date.</p>
+<h2 id="6.-Count-the-largest-event-on-each-side">6. Count the largest event on each side<a class="anchor-link" href="#6.-Count-the-largest-event-on-each-side">¶</a></h2><p>Group the largest event by tile. Show the first and last days and the busiest interior day with both sides occupied. The two colors now identify sides of the boundary. Each bar counts occupied cells across all layers.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3d74a2d453209b64">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=de7013cd09558ae1">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [3]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [6]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-julia"><pre><span></span><span class="n">emit_figure</span><span class="p">(</span><span class="n">volume_history</span><span class="p">(</span><span class="n">v</span><span class="p">),</span><span class="s">"16_llc_history"</span><span class="p">)</span>
+<div class="highlight hl-julia"><pre><span></span><span class="n">dates</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Date</span><span class="p">(</span><span class="n">f</span><span class="p">[</span><span class="s">"start"</span><span class="p">])</span><span class="w"> </span><span class="o">.+</span><span class="w"> </span><span class="n">Day</span><span class="o">.</span><span class="p">(</span><span class="mi">0</span><span class="o">:</span><span class="n">dims</span><span class="p">[</span><span class="k">end</span><span class="p">]</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">k</span><span class="o">=</span><span class="n">argmax</span><span class="p">([</span><span class="n">sum</span><span class="p">(</span><span class="n">t</span><span class="o">.</span><span class="n">nvoxels</span><span class="p">)</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">v</span><span class="o">.</span><span class="n">tracks</span><span class="p">])</span>
+<span class="n">keep</span><span class="o">=</span><span class="n">findall</span><span class="p">(</span><span class="o">==</span><span class="p">(</span><span class="n">k</span><span class="p">),</span><span class="n">v</span><span class="o">.</span><span class="n">predicted</span><span class="p">)</span>
+<span class="n">t</span><span class="o">=</span><span class="n">v</span><span class="o">.</span><span class="n">tracks</span><span class="p">[</span><span class="n">k</span><span class="p">]</span>
+<span class="n">side</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">c</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">v</span><span class="o">.</span><span class="n">cells</span><span class="p">]</span>
+<span class="n">sides</span><span class="o">=</span><span class="n">sort</span><span class="p">(</span><span class="n">unique</span><span class="p">(</span><span class="n">side</span><span class="p">[</span><span class="n">keep</span><span class="p">]))</span>
+<span class="nd">@assert</span><span class="w"> </span><span class="n">length</span><span class="p">(</span><span class="n">sides</span><span class="p">)</span><span class="o">==</span><span class="mi">2</span>
+<span class="n">names</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s">"Tile </span><span class="si">$i</span><span class="s">"</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">sides</span><span class="p">]</span>
+<span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">v</span><span class="o">.</span><span class="n">lon</span>
+<span class="n">fig</span><span class="o">=</span><span class="n">Figure</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">1100</span><span class="p">,</span><span class="mi">625</span><span class="p">))</span>
+<span class="n">days</span><span class="o">=</span><span class="kt">Int</span><span class="o">.</span><span class="p">(</span><span class="n">t</span><span class="o">.</span><span class="n">day</span><span class="p">)</span>
+<span class="n">counts</span><span class="o">=</span><span class="p">[</span><span class="n">count</span><span class="p">(</span><span class="n">i</span><span class="o">-&gt;</span><span class="n">v</span><span class="o">.</span><span class="n">day</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">==</span><span class="n">d</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">side</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">==</span><span class="n">s</span><span class="p">,</span><span class="n">keep</span><span class="p">)</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">days</span><span class="p">,</span><span class="n">s</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">sides</span><span class="p">]</span>
+<span class="nd">@assert</span><span class="w"> </span><span class="n">vec</span><span class="p">(</span><span class="n">sum</span><span class="p">(</span><span class="n">counts</span><span class="p">;</span><span class="n">dims</span><span class="o">=</span><span class="mi">2</span><span class="p">))</span><span class="o">==</span><span class="n">t</span><span class="o">.</span><span class="n">nvoxels</span>
+<span class="n">both</span><span class="o">=</span><span class="n">findall</span><span class="p">(</span><span class="n">vec</span><span class="p">(</span><span class="n">all</span><span class="p">(</span><span class="n">counts</span><span class="o">.&gt;</span><span class="mi">0</span><span class="p">;</span><span class="n">dims</span><span class="o">=</span><span class="mi">2</span><span class="p">)))</span>
+<span class="nd">@assert</span><span class="w"> </span><span class="o">!</span><span class="n">isempty</span><span class="p">(</span><span class="n">both</span><span class="p">)</span>
+<span class="n">mid</span><span class="o">=</span><span class="n">both</span><span class="p">[</span><span class="n">argmax</span><span class="p">(</span><span class="n">vec</span><span class="p">(</span><span class="n">sum</span><span class="p">(</span><span class="n">counts</span><span class="p">[</span><span class="n">both</span><span class="p">,</span><span class="o">:</span><span class="p">];</span><span class="n">dims</span><span class="o">=</span><span class="mi">2</span><span class="p">)))]</span>
+<span class="n">moments</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="n">clamp</span><span class="p">(</span><span class="n">mid</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="n">length</span><span class="p">(</span><span class="n">days</span><span class="p">)</span><span class="o">-</span><span class="mi">1</span><span class="p">),</span><span class="n">length</span><span class="p">(</span><span class="n">days</span><span class="p">)]</span>
+<span class="n">palette</span><span class="o">=</span><span class="p">[</span><span class="s">"#0072BD"</span><span class="p">,</span><span class="s">"#D95319"</span><span class="p">]</span>
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">j</span><span class="p">,</span><span class="n">slot</span><span class="p">)</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">enumerate</span><span class="p">(</span><span class="n">moments</span><span class="p">)</span>
+<span class="w">    </span><span class="n">d</span><span class="o">=</span><span class="n">days</span><span class="p">[</span><span class="n">slot</span><span class="p">]</span>
+<span class="w">    </span><span class="n">ax</span><span class="o">=</span><span class="n">Axis</span><span class="p">(</span><span class="n">fig</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="n">j</span><span class="p">];</span><span class="n">title</span><span class="o">=</span><span class="n">panel</span><span class="p">(</span><span class="n">j</span><span class="p">,</span><span class="n">Dates</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">dates</span><span class="p">[</span><span class="n">d</span><span class="p">],</span><span class="s">"d u yyyy"</span><span class="p">)),</span>
+<span class="w">        </span><span class="n">xlabel</span><span class="o">=</span><span class="s">"Longitude (°E)"</span><span class="p">,</span><span class="w"> </span><span class="n">ylabel</span><span class="o">=</span><span class="n">j</span><span class="o">==</span><span class="mi">1</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">"Latitude (°N)"</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">""</span><span class="p">,</span><span class="w"> </span><span class="n">backgroundcolor</span><span class="o">=</span><span class="n">sea</span><span class="p">)</span>
+<span class="w">    </span><span class="n">geographic!</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span><span class="o">-</span><span class="mi">38</span><span class="o">:</span><span class="mi">4</span><span class="o">:-</span><span class="mi">26</span><span class="p">,</span><span class="mi">26</span><span class="o">:</span><span class="mi">2</span><span class="o">:</span><span class="mi">34</span><span class="p">;</span><span class="n">col</span><span class="o">=</span><span class="n">j</span><span class="p">)</span>
+
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">u</span><span class="p">,</span><span class="n">s</span><span class="p">)</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">enumerate</span><span class="p">(</span><span class="n">sides</span><span class="p">)</span>
+<span class="w">        </span><span class="n">points</span><span class="o">=</span><span class="n">unique</span><span class="p">(</span><span class="n">i</span><span class="o">-&gt;</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">],</span><span class="n">v</span><span class="o">.</span><span class="n">lat</span><span class="p">[</span><span class="n">i</span><span class="p">]),</span><span class="n">filter</span><span class="p">(</span><span class="n">i</span><span class="o">-&gt;</span><span class="n">v</span><span class="o">.</span><span class="n">day</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">==</span><span class="n">d</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">side</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">==</span><span class="n">s</span><span class="p">,</span><span class="n">keep</span><span class="p">))</span>
+<span class="w">        </span><span class="n">scatter!</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span><span class="n">x</span><span class="p">[</span><span class="n">points</span><span class="p">],</span><span class="n">v</span><span class="o">.</span><span class="n">lat</span><span class="p">[</span><span class="n">points</span><span class="p">];</span><span class="n">color</span><span class="o">=</span><span class="n">palette</span><span class="p">[</span><span class="n">u</span><span class="p">],</span><span class="n">markersize</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>
+<span class="w">    </span><span class="k">end</span>
+<span class="w">    </span><span class="n">xlims!</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span><span class="n">minimum</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="n">keep</span><span class="p">])</span><span class="o">-</span><span class="mf">0.8</span><span class="p">,</span><span class="n">maximum</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="n">keep</span><span class="p">])</span><span class="o">+</span><span class="mf">0.8</span><span class="p">)</span>
+<span class="w">    </span><span class="n">ylims!</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span><span class="n">minimum</span><span class="p">(</span><span class="n">v</span><span class="o">.</span><span class="n">lat</span><span class="p">[</span><span class="n">keep</span><span class="p">])</span><span class="o">-</span><span class="mf">0.45</span><span class="p">,</span><span class="n">maximum</span><span class="p">(</span><span class="n">v</span><span class="o">.</span><span class="n">lat</span><span class="p">[</span><span class="n">keep</span><span class="p">])</span><span class="o">+</span><span class="mf">0.45</span><span class="p">)</span>
+<span class="k">end</span>
+<span class="n">ax</span><span class="o">=</span><span class="n">Axis</span><span class="p">(</span><span class="n">fig</span><span class="p">[</span><span class="mi">2</span><span class="p">,</span><span class="mi">1</span><span class="o">:</span><span class="mi">3</span><span class="p">],</span><span class="n">title</span><span class="o">=</span><span class="s">"(d) Daily voxel count"</span><span class="p">,</span><span class="n">ylabel</span><span class="o">=</span><span class="s">"Voxels"</span><span class="p">,</span><span class="n">ygridvisible</span><span class="o">=</span><span class="nb">true</span><span class="p">,</span><span class="n">xticks</span><span class="o">=</span><span class="n">dayticks</span><span class="p">(</span><span class="n">dates</span><span class="p">[</span><span class="n">days</span><span class="p">]))</span>
+<span class="k">for</span><span class="w"> </span><span class="n">u</span><span class="o">=</span><span class="mi">1</span><span class="o">:</span><span class="mi">2</span>
+<span class="w">    </span><span class="n">barplot!</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span><span class="mi">1</span><span class="o">:</span><span class="n">length</span><span class="p">(</span><span class="n">days</span><span class="p">),</span><span class="n">counts</span><span class="p">[</span><span class="o">:</span><span class="p">,</span><span class="n">u</span><span class="p">];</span><span class="n">fillto</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="n">color</span><span class="o">=</span><span class="n">palette</span><span class="p">[</span><span class="n">u</span><span class="p">],</span><span class="n">label</span><span class="o">=</span><span class="n">names</span><span class="p">[</span><span class="n">u</span><span class="p">],</span><span class="n">strokecolor</span><span class="o">=</span><span class="ss">:black</span><span class="p">,</span><span class="n">strokewidth</span><span class="o">=</span><span class="mf">1.1</span><span class="p">,</span>
+<span class="w">        </span><span class="n">dodge</span><span class="o">=</span><span class="n">fill</span><span class="p">(</span><span class="n">u</span><span class="p">,</span><span class="n">length</span><span class="p">(</span><span class="n">days</span><span class="p">)),</span><span class="n">n_dodge</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="k">end</span>
+<span class="n">Legend</span><span class="p">(</span><span class="n">fig</span><span class="p">[</span><span class="mi">3</span><span class="p">,</span><span class="mi">1</span><span class="o">:</span><span class="mi">3</span><span class="p">],</span><span class="n">ax</span><span class="p">;</span><span class="n">orientation</span><span class="o">=</span><span class="ss">:horizontal</span><span class="p">,</span><span class="n">framevisible</span><span class="o">=</span><span class="nb">true</span><span class="p">)</span>
+<span class="n">emit_figure</span><span class="p">(</span><span class="n">fig</span><span class="p">,</span><span class="s">"16_llc_history"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -7657,22 +7804,22 @@ Layer centers in m </pre>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=08d4530a7a6c5cec">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=98cd391f777f6efb">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Withhold-the-seam-table">Withhold the seam table<a class="anchor-link" href="#Withhold-the-seam-table">¶</a></h2><p>An empty table leaves all tile components separate. Set the duration filter to one day to retain every fragment. Restore the table and verify that only the intended components join. Neighboring tile numbers have no special meaning.</p>
+<h2 id="7.-Withhold-the-seam-table">7. Withhold the seam table<a class="anchor-link" href="#7.-Withhold-the-seam-table">¶</a></h2><p>An empty contact table isolates the tiles. Set the minimum duration to one so short pieces survive. Find the one event shared by tiles 3 and 11.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=44ac98221b2b4c0e">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=275ce92ca22bf71e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [4]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [7]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-julia"><pre><span></span><span class="n">isolated</span><span class="p">,</span><span class="n">raw</span><span class="o">=</span><span class="n">track_mhw_4d_llc</span><span class="p">(</span><span class="n">v</span><span class="o">.</span><span class="n">mask</span><span class="p">,</span><span class="n">zeros</span><span class="p">(</span><span class="kt">Int</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="p">);</span><span class="n">min_duration</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
@@ -7684,6 +7831,7 @@ Layer centers in m </pre>
 <span class="k">end</span>
 <span class="nd">@test</span><span class="w"> </span><span class="n">sort</span><span class="p">(</span><span class="n">vcat</span><span class="p">(</span><span class="n">event_partition</span><span class="p">(</span><span class="n">isolated</span><span class="p">)</span><span class="o">...</span><span class="p">))</span><span class="o">==</span><span class="n">v</span><span class="o">.</span><span class="n">idx</span>
 <span class="nd">@test</span><span class="w"> </span><span class="n">length</span><span class="p">(</span><span class="n">v</span><span class="o">.</span><span class="n">tracks</span><span class="p">)</span><span class="o">==</span><span class="n">length</span><span class="p">(</span><span class="n">isolated</span><span class="p">)</span><span class="o">-</span><span class="mi">1</span>
+<span class="n">println</span><span class="p">([</span><span class="n">count</span><span class="p">((</span><span class="n">predicted</span><span class="o">.==</span><span class="n">k</span><span class="p">)</span><span class="o">.&amp;</span><span class="p">(</span><span class="n">tileids</span><span class="o">.==</span><span class="n">h</span><span class="p">))</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="mi">11</span><span class="p">)])</span>
 </pre></div>
 </div>
 </div>
@@ -7697,50 +7845,33 @@ Layer centers in m </pre>
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>Tile sets after joining
-</pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Event 1</pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>   [3, 11]
+Event 1   [3, 11]
 Event 2   [3]
 Event 3   [3]
 Event 4   [3]
+[2777, 30]
 </pre>
 </div>
 </div>
-<div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[4]:</div>
-<div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
-<pre><span class="ansi-green-intense-fg ansi-bold">Test Passed</span></pre>
 </div>
 </div>
 </div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1ec72239ba7a0fe4">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ceb19df04c3244e0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Locate-an-actual-contact">Locate an actual contact<a class="anchor-link" href="#Locate-an-actual-contact">¶</a></h2><p>Enumerate touching voxels on different tiles. The depth and day offsets must each be at most one. Printing one pair makes the seam logic inspectable down to both original i, j positions.</p>
+<h2 id="8.-Find-an-occupied-seam-pair">8. Find an occupied seam pair<a class="anchor-link" href="#8.-Find-an-occupied-seam-pair">¶</a></h2><p>Match the horizontal indices to the seam table and allow at most one step in layer and date. Check that both endpoints have the same event ID.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=45c9609855df9891">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=618cf5fb28c4a36b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [5]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [8]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-julia"><pre><span></span><span class="k">function</span><span class="w"> </span><span class="n">first_contact</span><span class="p">(</span><span class="n">v</span><span class="p">,</span><span class="n">topo</span><span class="p">)</span>
@@ -7776,13 +7907,7 @@ Event 4   [3]
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Native (i, j, tile) (</pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>1, 17, 3)   814.5 m   1995-03-06
+<pre>Native (i, j, tile) (1, 17, 3)   814.5 m   1995-03-06
 Native (i, j, tile) (73, 90, 11)   814.5 m   1995-03-07
 </pre>
 </div>
@@ -7790,22 +7915,22 @@ Native (i, j, tile) (73, 90, 11)   814.5 m   1995-03-07
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=46c477a10324d8f5">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9ad33d5019f64bda">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Confirm-memberships-before-interpreting-the-plot">Confirm memberships before interpreting the plot<a class="anchor-link" href="#Confirm-memberships-before-interpreting-the-plot">¶</a></h2><p>The input contains selected tracks only. The four groups provide a check on false joins among these excerpts. They provide no estimate of detection performance elsewhere.</p>
+<h2 id="9.-Compare-with-the-archive">9. Compare with the archive<a class="anchor-link" href="#9.-Compare-with-the-archive">¶</a></h2><p>Only now use the archived membership labels. Match whole sets of indices so renumbering events leaves the check unchanged. Also check the stored reference tracks.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=5329b9a70cda8175">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=2f89fc5e1f22fdca">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [6]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [9]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-julia"><pre><span></span><span class="n">member</span><span class="o">=</span><span class="n">vec</span><span class="p">(</span><span class="n">matread</span><span class="p">(</span><span class="n">joinpath</span><span class="p">(</span><span class="n">ROOT</span><span class="p">,</span><span class="s">"data"</span><span class="p">,</span><span class="s">"cases"</span><span class="p">,</span><span class="s">"llc.mat"</span><span class="p">))[</span><span class="s">"member"</span><span class="p">])</span>
@@ -7821,10 +7946,21 @@ Native (i, j, tile) (73, 90, 11)   814.5 m   1995-03-07
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[6]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[9]:</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
 <pre><span class="ansi-green-intense-fg ansi-bold">Test Passed</span></pre>
 </div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=78649c77b108a689">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="What-to-look-for">What to look for<a class="anchor-link" href="#What-to-look-for">¶</a></h2><p>At 814.5 m, the track links cell (1, 17, 3) on 6 March 1995 to cell (73, 90, 11) on 7 March. Each triplet gives i, j and tile number. Only 30 of the 2,807 positions in the crossing event lie on tile 11. The other 2,777 lie on tile 3. These checks cover the selected archive excerpts. They do not estimate detection performance for the full record.</p>
 </div>
 </div>
 </div>

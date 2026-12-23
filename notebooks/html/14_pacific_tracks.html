@@ -7511,17 +7511,19 @@ a.anchor-link {
 <!-- End of mermaid configuration --></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=17c615dc8738a3c8">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c01a7aadf79d9dae">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="14-%C2%B7-How-many-tracks-occupy-the-same-Pacific-mask?">14 · How many tracks occupy the same Pacific mask?<a class="anchor-link" href="#14-%C2%B7-How-many-tracks-occupy-the-same-Pacific-mask?">¶</a></h1><p>Compare 61 days of surface data from 1 May through 30 June 1997. The half-degree ECCO field was smoothed with a 3° window before the historical labels were stored. We recover binary presence from those labels and run the two trackers afresh. In MATLAB run <code>example_pacific</code>.</p>
+<h1 id="14-%C2%B7-How-do-19-tracks-fit-inside-six-connected-events?">14 · How do 19 tracks fit inside six connected events?<a class="anchor-link" href="#14-%C2%B7-How-do-19-tracks-fit-inside-six-connected-events?">¶</a></h1><p>Compare daily overlap with direct connectivity in the eastern tropical Pacific from 1 May to 30 June 1997. Start with the same 61 daily masks and follow each occupied cell through the two calculations.</p>
+<p>Run the steps in order from the repository root. Each figure uses the arrays computed above it.</p>
+<h2 id="1.-Set-up-the-session">1. Set up the session<a class="anchor-link" href="#1.-Set-up-the-session">¶</a></h2><p>Load the package and the plotting defaults. The style settings control fonts, panel spacing and colors.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=295fe8fba87a7b01">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=747025536979c8f5">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7531,12 +7533,6 @@ a.anchor-link {
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-julia"><pre><span></span><span class="n">include</span><span class="p">(</span><span class="n">isfile</span><span class="p">(</span><span class="s">"bootstrap.jl"</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">"bootstrap.jl"</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">"notebooks/bootstrap.jl"</span><span class="p">)</span>
 <span class="n">include</span><span class="p">(</span><span class="n">joinpath</span><span class="p">(</span><span class="n">ROOT</span><span class="p">,</span><span class="s">"notebooks"</span><span class="p">,</span><span class="s">"case_plots.jl"</span><span class="p">))</span>
-<span class="n">include</span><span class="p">(</span><span class="n">joinpath</span><span class="p">(</span><span class="n">ROOT</span><span class="p">,</span><span class="s">"examples"</span><span class="p">,</span><span class="s">"example_pacific.jl"</span><span class="p">))</span>
-<span class="n">p</span><span class="o">=</span><span class="n">example_pacific</span><span class="p">()</span>
-<span class="n">dates</span><span class="o">=</span><span class="n">case_dates</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
-<span class="nd">@test</span><span class="w"> </span><span class="n">length</span><span class="p">(</span><span class="n">dates</span><span class="p">)</span><span class="o">==</span><span class="mi">61</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">last</span><span class="p">(</span><span class="n">dates</span><span class="p">)</span><span class="o">==</span><span class="n">Date</span><span class="p">(</span><span class="mi">1997</span><span class="p">,</span><span class="mi">6</span><span class="p">,</span><span class="mi">30</span><span class="p">)</span>
-<span class="nd">@test</span><span class="w"> </span><span class="n">all</span><span class="p">(</span><span class="n">iszero</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">mask</span><span class="p">[[</span><span class="mi">1</span><span class="p">,</span><span class="k">end</span><span class="p">],</span><span class="o">:</span><span class="p">,</span><span class="o">:</span><span class="p">])</span>
-<span class="n">println</span><span class="p">(</span><span class="s">"Active cell-days "</span><span class="p">,</span><span class="n">count</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">mask</span><span class="p">),</span><span class="s">". First and last longitude columns are inactive."</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -7550,42 +7546,146 @@ a.anchor-link {
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>Julia 1.12.3 | MHWTracking 0.2.0
-Daily overlap 19, direct 6, axial 6, unfiltered 10</pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>
-Active cell-days </pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>199131. First and last longitude columns are inactive.
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=53de563a03916887">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=eae8128108c14476">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Follow-three-dates-under-two-definitions">Follow three dates under two definitions<a class="anchor-link" href="#Follow-three-dates-under-two-definitions">¶</a></h2><p>The two inactive columns keep the crop edges separate. Daily overlap links patches when the shared area reaches half the size of the smaller patch. Direct tracking allows paths through all 26 neighbors in space and time. Both retain tracks lasting at least five days. IDs and colors are local to each row. White cells have no retained track. The plot omits the two inactive columns.</p>
+<h2 id="2.-Read-the-mask-and-isolate-the-regional-boundaries">2. Read the mask and isolate the regional boundaries<a class="anchor-link" href="#2.-Read-the-mask-and-isolate-the-regional-boundaries">¶</a></h2><p>The half-degree crop spans 135°W to 75°W. Both trackers wrap longitude. Add an inactive column at each end to prevent false connections across the crop. Subtract one from padded longitude indices when returning to the original grid.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=023e33c9fc8e9fcc">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d244f1d75615fc1a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
 <div class="jp-InputPrompt jp-InputArea-prompt">In [2]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-julia"><pre><span></span><span class="n">f</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">matread</span><span class="p">(</span><span class="n">joinpath</span><span class="p">(</span><span class="n">ROOT</span><span class="p">,</span><span class="w"> </span><span class="s">"data"</span><span class="p">,</span><span class="w"> </span><span class="s">"cases"</span><span class="p">,</span><span class="w"> </span><span class="s">"pacific.mat"</span><span class="p">))</span>
+<span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">lat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">vec</span><span class="p">(</span><span class="n">f</span><span class="p">[</span><span class="s">"lon"</span><span class="p">]),</span><span class="w"> </span><span class="n">vec</span><span class="p">(</span><span class="n">f</span><span class="p">[</span><span class="s">"lat"</span><span class="p">])</span>
+<span class="c"># Inactive columns separate the edges of a regional crop on a periodic axis.</span>
+<span class="n">lon</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">first</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">-</span><span class="mf">0.5</span><span class="p">;</span><span class="w"> </span><span class="n">x</span><span class="p">;</span><span class="w"> </span><span class="n">last</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">+</span><span class="mf">0.5</span><span class="p">]</span>
+<span class="n">mask</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">falses</span><span class="p">(</span><span class="n">length</span><span class="p">(</span><span class="n">lon</span><span class="p">),</span><span class="w"> </span><span class="n">length</span><span class="p">(</span><span class="n">lat</span><span class="p">),</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">f</span><span class="p">[</span><span class="s">"mask"</span><span class="p">],</span><span class="w"> </span><span class="mi">3</span><span class="p">))</span>
+<span class="n">mask</span><span class="p">[</span><span class="mi">2</span><span class="o">:</span><span class="k">end</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="o">:</span><span class="p">,</span><span class="o">:</span><span class="p">]</span><span class="w"> </span><span class="o">.=</span><span class="w"> </span><span class="n">f</span><span class="p">[</span><span class="s">"mask"</span><span class="p">]</span>
+<span class="n">dates</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Date</span><span class="p">(</span><span class="n">f</span><span class="p">[</span><span class="s">"start"</span><span class="p">])</span><span class="w"> </span><span class="o">.+</span><span class="w"> </span><span class="n">Day</span><span class="o">.</span><span class="p">(</span><span class="mi">0</span><span class="o">:</span><span class="mi">60</span><span class="p">)</span>
+<span class="n">println</span><span class="p">(</span><span class="n">count</span><span class="p">(</span><span class="n">mask</span><span class="p">),</span><span class="s">" cell-days"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>199131 cell-days
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4418f30d5a81e090">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="3.-Run-the-three-tracking-rules">3. Run the three tracking rules<a class="anchor-link" href="#3.-Run-the-three-tracking-rules">¶</a></h2><p>Keep initial patches of at least one cell and require five occupied days. Daily overlap preserves 19 histories. Six and 26 neighbors each give six events. Run one extra search with a one-day minimum to count all ten components.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c1e10fe7d5412417">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [3]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-julia"><pre><span></span><span class="n">overlap</span><span class="p">,</span><span class="w"> </span><span class="n">audit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">track_mhw_3d</span><span class="p">(</span><span class="n">mask</span><span class="p">,</span><span class="w"> </span><span class="n">lon</span><span class="p">,</span><span class="w"> </span><span class="n">lat</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">return_audit</span><span class="o">=</span><span class="nb">true</span><span class="p">)</span>
+<span class="n">axial</span><span class="p">,</span><span class="w"> </span><span class="n">_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">track_mhw_3d_connected</span><span class="p">(</span><span class="n">mask</span><span class="p">;</span><span class="w"> </span><span class="n">connectivity</span><span class="o">=</span><span class="mi">6</span><span class="p">)</span>
+<span class="n">direct</span><span class="p">,</span><span class="w"> </span><span class="n">info</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">track_mhw_3d_connected</span><span class="p">(</span><span class="n">mask</span><span class="p">;</span><span class="w"> </span><span class="n">connectivity</span><span class="o">=</span><span class="mi">26</span><span class="p">)</span>
+<span class="n">allpaths</span><span class="p">,</span><span class="w"> </span><span class="n">_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">track_mhw_3d_connected</span><span class="p">(</span><span class="n">mask</span><span class="p">;</span><span class="w"> </span><span class="n">min_duration</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">println</span><span class="p">(</span><span class="n">length</span><span class="o">.</span><span class="p">((</span><span class="n">overlap</span><span class="p">,</span><span class="n">axial</span><span class="p">,</span><span class="n">direct</span><span class="p">,</span><span class="n">allpaths</span><span class="p">)))</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>(19, 6, 6, 10)
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=06956020de51fc90">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="4.-Assign-a-track-ID-to-each-cell-and-day">4. Assign a track ID to each cell and day<a class="anchor-link" href="#4.-Assign-a-track-ID-to-each-cell-and-day">¶</a></h2><p>For overlap, pair each track’s longitude and latitude indices on each day. For connectivity, use the linear indices directly. Verify the retained footprints before comparing event IDs.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=d2afa9d75fa68d52">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [4]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-julia"><pre><span></span><span class="n">byday</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">labels</span><span class="p">(</span><span class="n">overlap</span><span class="p">,</span><span class="n">size</span><span class="p">(</span><span class="n">mask</span><span class="p">))</span>
+<span class="n">bypath</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">labels</span><span class="p">(</span><span class="n">direct</span><span class="p">,</span><span class="n">size</span><span class="p">(</span><span class="n">mask</span><span class="p">))</span>
+<span class="nd">@test</span><span class="w"> </span><span class="p">(</span><span class="n">labels</span><span class="p">(</span><span class="n">allpaths</span><span class="p">,</span><span class="n">size</span><span class="p">(</span><span class="n">mask</span><span class="p">))</span><span class="o">.&gt;</span><span class="mi">0</span><span class="p">)</span><span class="o">==</span><span class="n">mask</span>
+<span class="nd">@test</span><span class="w"> </span><span class="p">(</span><span class="n">byday</span><span class="o">.&gt;</span><span class="mi">0</span><span class="p">)</span><span class="o">==</span><span class="p">(</span><span class="n">bypath</span><span class="o">.&gt;</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">parent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">only</span><span class="p">(</span><span class="n">unique</span><span class="p">(</span><span class="n">bypath</span><span class="p">[</span><span class="n">byday</span><span class="w"> </span><span class="o">.==</span><span class="w"> </span><span class="n">k</span><span class="p">]))</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">eachindex</span><span class="p">(</span><span class="n">overlap</span><span class="p">)]</span>
+<span class="nd">@test</span><span class="w"> </span><span class="n">all</span><span class="p">(</span><span class="o">&gt;</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span><span class="n">parent</span><span class="p">)</span>
+<span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(;</span><span class="n">lon</span><span class="p">,</span><span class="n">lat</span><span class="p">,</span><span class="n">overlap</span><span class="p">,</span><span class="n">axial</span><span class="p">,</span><span class="n">direct</span><span class="p">,</span><span class="n">mask</span><span class="p">,</span><span class="n">byday</span><span class="p">,</span><span class="n">bypath</span><span class="p">,</span><span class="n">parent</span><span class="p">,</span><span class="n">audit</span><span class="p">);</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c7cc4c45b17a2a72">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="5.-Compare-identities-on-three-dates">5. Compare identities on three dates<a class="anchor-link" href="#5.-Compare-identities-on-three-dates">¶</a></h2><p>Read across each row, then compare the two maps for 9 June. Several neighboring patches in the top row belong to one teal event below. Colors identify tracks within each row.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=360b4f0da0ffc33e">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [5]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-julia"><pre><span></span><span class="n">fig</span><span class="o">=</span><span class="n">Figure</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">1120</span><span class="p">,</span><span class="mi">590</span><span class="p">))</span>
@@ -7594,7 +7694,9 @@ Active cell-days </pre>
 <span class="w">        </span><span class="n">ax</span><span class="o">=</span><span class="n">Axis</span><span class="p">(</span><span class="n">fig</span><span class="p">[</span><span class="n">row</span><span class="p">,</span><span class="n">col</span><span class="p">];</span><span class="n">title</span><span class="o">=</span><span class="n">panel</span><span class="p">(</span><span class="mi">3</span><span class="o">*</span><span class="p">(</span><span class="n">row</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="o">+</span><span class="n">col</span><span class="p">,</span><span class="s">"</span><span class="si">$name</span><span class="s">, </span><span class="si">$</span><span class="p">(</span><span class="n">shortday</span><span class="p">(</span><span class="n">dates</span><span class="p">[</span><span class="n">d</span><span class="p">]))</span><span class="s">"</span><span class="p">),</span>
 <span class="w">            </span><span class="n">xlabel</span><span class="o">=</span><span class="s">"Longitude (°E)"</span><span class="p">,</span><span class="n">ylabel</span><span class="o">=</span><span class="n">col</span><span class="o">==</span><span class="mi">1</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">"Latitude (°N)"</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">""</span><span class="p">)</span>
 <span class="w">        </span><span class="n">geographic!</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span><span class="o">-</span><span class="mi">130</span><span class="o">:</span><span class="mi">15</span><span class="o">:-</span><span class="mi">85</span><span class="p">,</span><span class="o">-</span><span class="mi">15</span><span class="o">:</span><span class="mi">5</span><span class="o">:</span><span class="mi">15</span><span class="p">;</span><span class="n">row</span><span class="p">,</span><span class="n">col</span><span class="p">,</span><span class="n">nrows</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
-<span class="w">        </span><span class="n">identities!</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">lon</span><span class="p">[</span><span class="mi">2</span><span class="o">:</span><span class="k">end</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.-</span><span class="mi">360</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">lat</span><span class="p">,</span><span class="n">M</span><span class="p">[</span><span class="mi">2</span><span class="o">:</span><span class="k">end</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="o">:</span><span class="p">,</span><span class="n">d</span><span class="p">],</span><span class="kt">Int</span><span class="p">(</span><span class="n">maximum</span><span class="p">(</span><span class="n">M</span><span class="p">)))</span>
+<span class="w">        </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">Int</span><span class="p">(</span><span class="n">maximum</span><span class="p">(</span><span class="n">M</span><span class="p">))</span>
+<span class="w">        </span><span class="n">heatmap!</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span><span class="n">lon</span><span class="p">[</span><span class="mi">2</span><span class="o">:</span><span class="k">end</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.-</span><span class="mi">360</span><span class="p">,</span><span class="n">lat</span><span class="p">,</span><span class="n">M</span><span class="p">[</span><span class="mi">2</span><span class="o">:</span><span class="k">end</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="o">:</span><span class="p">,</span><span class="n">d</span><span class="p">];</span>
+<span class="w">            </span><span class="n">colormap</span><span class="o">=</span><span class="n">Makie</span><span class="o">.</span><span class="n">Categorical</span><span class="p">([</span><span class="n">sea</span><span class="p">;</span><span class="n">case_colors</span><span class="p">[</span><span class="mi">1</span><span class="o">:</span><span class="n">n</span><span class="p">]]),</span><span class="n">colorrange</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mf">0.5</span><span class="p">,</span><span class="n">n</span><span class="o">+</span><span class="mf">0.5</span><span class="p">))</span>
 <span class="w">    </span><span class="k">end</span>
 <span class="k">end</span>
 <span class="n">emit_figure</span><span class="p">(</span><span class="n">fig</span><span class="p">,</span><span class="s">"14_pacific_identities"</span><span class="p">)</span>
@@ -7616,22 +7718,22 @@ Active cell-days </pre>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=87dfbda09909c9de">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=934bc564ed3bd1c7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Trace-the-overlap-tracks-inside-each-direct-component">Trace the overlap tracks inside each direct component<a class="anchor-link" href="#Trace-the-overlap-tracks-inside-each-direct-component">¶</a></h2><p>Each retained overlap trajectory in this crop fits inside one direct component. Measure that relationship by looking up every voxel of each track. The horizontal bars use the first and last days observed in the crop. A triangle marks a recorded split.</p>
+<h2 id="6.-Link-each-overlap-history-to-its-connected-event">6. Link each overlap history to its connected event<a class="anchor-link" href="#6.-Link-each-overlap-history-to-its-connected-event">¶</a></h2><p>Look up the connected label at every occupied position of each overlap track. Each history must have one owner. The line color gives this owner and triangles mark recorded split days.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=19b8dacd4df466aa">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3ddb3279f627ef55">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [3]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [6]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-julia"><pre><span></span><span class="nd">@test</span><span class="w"> </span><span class="n">all</span><span class="p">(</span><span class="n">k</span><span class="o">-&gt;</span><span class="n">only</span><span class="p">(</span><span class="n">unique</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">bypath</span><span class="p">[</span><span class="n">p</span><span class="o">.</span><span class="n">byday</span><span class="o">.==</span><span class="n">k</span><span class="p">]))</span><span class="o">==</span><span class="n">p</span><span class="o">.</span><span class="n">parent</span><span class="p">[</span><span class="n">k</span><span class="p">],</span><span class="w"> </span><span class="n">eachindex</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">overlap</span><span class="p">))</span>
@@ -7659,13 +7761,7 @@ Active cell-days </pre>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Overlap identities per direct component </pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>[13, 1, 2, 1, 1, 1]
+<pre>Overlap identities per direct component [13, 1, 2, 1, 1, 1]
 </pre>
 </div>
 </div>
@@ -7678,22 +7774,22 @@ Active cell-days </pre>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f855b1e7e2fc887a">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=56dae33f5d33292c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Separate-ownership-from-filtering">Separate ownership from filtering<a class="anchor-link" href="#Separate-ownership-from-filtering">¶</a></h2><p>Audit columns 1 and 2 count expected and assigned cells before the duration filter. Columns 3–6 count within-track duplicates, cross-track duplicates, missing cells and outside cells. A shorter retained footprint after the five-day filter is expected.</p>
+<h2 id="7.-Check-the-daily-assignment-and-saved-results">7. Check the daily assignment and saved results<a class="anchor-link" href="#7.-Check-the-daily-assignment-and-saved-results">¶</a></h2><p>The first two audit columns must agree. Columns 3–6 check for duplicates, missing and outside cells. Validate the histories and indexed tracks against the stored reference.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f767496293444590">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=fad2c80deaf02b98">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [4]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [7]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-julia"><pre><span></span><span class="nd">@test</span><span class="w"> </span><span class="n">p</span><span class="o">.</span><span class="n">audit</span><span class="p">[</span><span class="o">:</span><span class="p">,</span><span class="mi">1</span><span class="p">]</span><span class="o">==</span><span class="n">p</span><span class="o">.</span><span class="n">audit</span><span class="p">[</span><span class="o">:</span><span class="p">,</span><span class="mi">2</span><span class="p">]</span><span class="o">==</span><span class="n">vec</span><span class="p">(</span><span class="n">sum</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">mask</span><span class="p">;</span><span class="n">dims</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">)))</span>
@@ -7703,52 +7799,7 @@ Active cell-days </pre>
 <span class="k">end</span>
 <span class="nd">@test</span><span class="w"> </span><span class="n">partition_equal</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">axial</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">direct</span><span class="p">)</span>
 <span class="n">println</span><span class="p">(</span><span class="s">"The 6- and 26-neighbor partitions coincide in this window. Compare notebook 08 for a diagonal-only path."</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Daily overlap removed </pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>61 cell-days after duration filtering
-26 neighbors removed 61 cell-days after duration filtering
-The 6- and 26-neighbor partitions coincide in this window. Compare notebook 08 for a diagonal-only path.
-</pre>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3cb974758f536ce2">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Reproduce-the-MATLAB-result">Reproduce the MATLAB result<a class="anchor-link" href="#Reproduce-the-MATLAB-result">¶</a></h2><p>Cropping changes available paths and censors lifetimes. These are local counts for this input. They cannot be used as full Pacific event counts.</p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a907bc0088f1f870">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [5]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-julia"><pre><span></span><span class="n">ref</span><span class="o">=</span><span class="n">refcase</span><span class="p">(</span><span class="s">"pacific"</span><span class="p">)</span>
+<span class="n">ref</span><span class="o">=</span><span class="n">refcase</span><span class="p">(</span><span class="s">"pacific"</span><span class="p">)</span>
 <span class="nd">@test</span><span class="w"> </span><span class="n">strict_overlap_equal</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">overlap</span><span class="p">,</span><span class="n">overlap_from_mat</span><span class="p">(</span><span class="n">ref</span><span class="p">[</span><span class="s">"overlap"</span><span class="p">]))</span>
 <span class="nd">@test</span><span class="w"> </span><span class="n">strict_indexed_equal</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">direct</span><span class="p">,</span><span class="n">indexed_from_mat</span><span class="p">(</span><span class="n">ref</span><span class="p">[</span><span class="s">"direct"</span><span class="p">],</span><span class="mi">3</span><span class="p">))</span>
 <span class="nd">@test</span><span class="w"> </span><span class="n">strict_indexed_equal</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">axial</span><span class="p">,</span><span class="n">indexed_from_mat</span><span class="p">(</span><span class="n">ref</span><span class="p">[</span><span class="s">"axial"</span><span class="p">],</span><span class="mi">3</span><span class="p">))</span>
@@ -7762,11 +7813,31 @@ The 6- and 26-neighbor partitions coincide in this window. Compare notebook 08 f
 <div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>Daily overlap removed 61 cell-days after duration filtering
+26 neighbors removed 61 cell-days after duration filtering
+The 6- and 26-neighbor partitions coincide in this window. Compare notebook 08 for a diagonal-only path.
+</pre>
+</div>
+</div>
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[5]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[7]:</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
 <pre><span class="ansi-green-intense-fg ansi-bold">Test Passed</span></pre>
 </div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ee94983f067ad532">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="What-to-look-for">What to look for<a class="anchor-link" href="#What-to-look-for">¶</a></h2><p>Both definitions retain 199,070 of 199,131 cell-days. The six connected groups contain 13, 1, 2, 1, 1 and 1 overlap tracks. The crop limits both paths and lifetimes. These counts describe only the selected window.</p>
 </div>
 </div>
 </div>
