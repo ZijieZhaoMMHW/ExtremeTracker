@@ -25,6 +25,3 @@ function LLCTopology(edges::AbstractMatrix,grid_size=(90,90,13))
     end
     LLCTopology(dims,es,nbr)
 end
-
-"""Read actual MAT v5/v7.3 seamEdges; return a reusable validated topology."""
-load_seam_edges(path; grid_size=(90,90,13)) = LLCTopology(matread(path)["seamEdges"],grid_size)

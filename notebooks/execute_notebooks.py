@@ -57,6 +57,13 @@ def main():
             client.execute()
         finally:
             # Preserve diagnostic outputs even on failure; failure still stops the run.
+            for cell in notebook.cells:
+                for output in cell.get("outputs", []):
+                    data = output.get("data", {})
+                    if "image/png" in data:
+                        output["data"] = {k:v for k,v in data.items() if k in ("image/png","text/plain")}
+                    if "text/plain" in data:
+                        data["text/plain"] = data["text/plain"].replace(str(DIRECTORY.parent), ".")
             nbformat.write(notebook, path)
             # A supplied manager is owned by us, including when a cell fails.
             if manager.has_kernel:
@@ -67,10 +74,12 @@ def main():
             raise RuntimeError(f"{path.name}: notebook errors found")
         images = sum("image/png" in o.get("data", {}) for c in notebook.cells if c.cell_type == "code" for o in c.outputs)
         html, _ = HTMLExporter(template_name="lab").from_notebook_node(notebook)
+        html = html.replace('href="animations/', 'href="../animations/')
         (html_dir / f"{path.stem}.html").write_text(html)
         entry = {"notebook": path.name, "code_cells": sum(c.cell_type == "code" for c in notebook.cells),
                  "png_outputs": images, "errors": len(errors), "seconds": round(time.monotonic() - start, 2)}
         summary.append(entry)
+        report.write_text(json.dumps(sorted(summary, key=lambda x:x["notebook"]),indent=2)+"\n")
         print(json.dumps(entry), flush=True)
     report.write_text(json.dumps(sorted(summary, key=lambda entry: entry["notebook"]), indent=2) + "\n")
     runpy.run_path(str(DIRECTORY / "build_gallery.py"))

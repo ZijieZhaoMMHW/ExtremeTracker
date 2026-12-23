@@ -7,10 +7,15 @@ topics = [
     ("01_tracking_concepts", "3-D tracking and boundaries", "MATLAB-verified periodic boundaries, splits, and merges; two different 3-D event definitions."),
     ("02_real_3d", "Real three-dimensional data", "400×160×731: occurrence frequency, event statistics, and real event evolution."),
     ("03_regular_4d", "Regular four-dimensional connectivity", "Periodic longitude and depth/time diagonals; exact event membership comparisons."),
-    ("04_llc_seams", "Actual LLC90 topology", "Locations, orientation, and exhaustive connectivity checks for 2,312 seams."),
+    ("04_llc_seams", "Actual LLC90 topology", "Locations, orientation, and exhaustive connectivity checks for 6,910 seams."),
     ("05_auxiliary_spn", "Smoothing and normalization", "Spatial/temporal sampling of real events and numeric residuals against MATLAB."),
     ("06_validation_performance", "Validation and performance", "Recomputed MATLAB fixtures, recorded 3-D timings, and current 4-D measurements."),
     ("07_tasman_sea_spn", "The full Tasman Sea normalization example", "230 days of SST anomaly, both norm_flag modes, five normalized times, and three complete GIF animations."),
+    ("08_direct_motion", "Moving surface cells", "Compare six and 26 neighbors with the overlap tracker."),
+    ("09_knn_smoothing", "Ocean neighbors", "Contrast angular windows with spherical KNN at high latitudes."),
+    ("10_archived_events", "Archived 4-D events", "Replay a regular-grid event and an LLC90 event across seams."),
+    ("11_corner_contacts", "Shared corners", "Distinguish shared edges from vertex-only contacts."),
+    ("12_spn_dateline", "Polar sampling at 0°", "Track longitude unwrapping and interpolation buffers."),
 ]
 cards = []
 for stem, title, description in topics:
@@ -30,8 +35,8 @@ page = '''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewp
 header{background:#102e45;color:white;padding:48px max(24px,calc((100vw - 1250px)/2)) 36px}header p{max-width:850px;color:#cddfe9}
 h1{font-size:34px;letter-spacing:-.5px;margin:4px 0}main{max-width:1300px;margin:auto;padding:28px 24px}section{background:white;margin-bottom:28px;padding:24px;border:1px solid #dde5eb;border-radius:14px}
 .topic{display:flex;align-items:center;gap:14px}.topic span{background:#e4f3f2;color:#066f71;font-size:22px;font-weight:700;padding:8px 14px;border-radius:8px}h2{margin:0;font-size:24px}nav{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}a{color:#056977}nav a{background:#edf6f6;padding:8px 16px;text-decoration:none;border-radius:7px}.figures{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:18px}figure{margin:0;border:1px solid #e4e9ed;border-radius:8px;overflow:hidden}img{width:100%;display:block;background:white}figcaption{font-size:12px;padding:9px 12px;background:#f8fafb;color:#52616d}footer{padding:10px 0 30px;color:#52616d;font-size:14px}.tag{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#8bd3ce}
-</style><header><div class="tag">Julia · MATLAB validation · ocean events</div><h1>MHWTracking · Notebooks & Figures</h1><p>Six runnable Julia notebooks with figures from actual execution and MATLAB validation assertions. Each notebook identifies real 3-D data, synthetic 4-D cases, actual LLC topology, and recorded performance measurements.</p></header><main>'''
-page = page.replace("Six runnable Julia notebooks", "Seven runnable Julia notebooks")
+</style><header><div class="tag">Julia · MATLAB validation · ocean events</div><h1>MHWTracking · Notebooks & Figures</h1><p>Twelve runnable Julia notebooks with figures from actual execution and MATLAB validation assertions. Each notebook identifies real 3-D data, synthetic 4-D cases, actual LLC topology, and recorded performance measurements.</p></header><main>'''
+page = page.replace("Twelve runnable Julia notebooks", "Seven runnable Julia notebooks")
 page += "".join(cards)
 page += '<footer>See README.md for the notebook environment and reproduction commands. Each HTML notebook embeds code outputs and figures. Scientific definitions and validation scope are documented in the project docs.</footer></main></html>'
 (directory / "gallery.html").write_text(page)

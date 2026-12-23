@@ -10,7 +10,7 @@ function report = test_track_llc_seam_edges(varargin)
 %   report = test_track_llc_seam_edges;  % all seam pairs
 
 p = inputParser;
-addParameter(p, 'SeamFile', 'llc90_seamEdges_from_bounds.mat', @(x) ischar(x) || isstring(x));
+addParameter(p, 'SeamFile', fullfile(fileparts(fileparts(fileparts(mfilename('fullpath')))),'data','llc_grid','seams.mat'), @(x) ischar(x) || isstring(x));
 addParameter(p, 'BatchSize', 16, @(x) isnumeric(x) && isscalar(x) && x >= 1);
 addParameter(p, 'MaxEdges', inf, @(x) isnumeric(x) && isscalar(x) && x >= 1);
 addParameter(p, 'Verbose', true, @(x) islogical(x) || isnumeric(x));

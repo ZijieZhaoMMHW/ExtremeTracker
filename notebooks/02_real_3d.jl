@@ -1,7 +1,7 @@
 # %% [markdown]
 # # 02 · Real 400×160×731 input and event evolution
 # This notebook reruns the full three-dimensional overlap tracker and visualizes occurrence frequency, daily activity, event duration, and one real event's evolution.
-# The input directory defaults to the package root, `/Volumes/new_drive/lagrangian/julia`, which also contains the user-provided MATLAB data. Set `MHW_DATA_DIR` or edit `DATA_DIR` to use another location. No calendar dates were supplied, so time axes use one-based day indices.
+# The input directory defaults to the package root, which also contains the user-provided MATLAB data. Set `MHW_DATA_DIR` or edit `DATA_DIR` to use another location. No calendar dates were supplied, so time axes use one-based day indices.
 # %%
 include(isfile("bootstrap.jl") ? "bootstrap.jl" : "notebooks/bootstrap.jl")
 DATA_DIR=get(ENV,"MHW_DATA_DIR",ROOT)

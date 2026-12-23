@@ -1,0 +1,24 @@
+ExtremeTracker 0.2.0
+Copyright remains with the respective authors. Distributed under GPL-3.0.
+See LICENSE in this directory.
+
+The reference MATLAB release credits Di Sun (original tracking algorithm)
+and Zijie Zhao (modifications and rewrite). The following sources are from
+https://github.com/ZijieZhaoMMHW/MHW_tracking/tree/cc36f494930b023dcdeed8f0476cd9e599877cc4/codes
+
+  mhwtrack.m             unchanged, last source update b4eca2164d4297faee9dde5ec304ab9342aa0675
+  convzz.m               unchanged
+  grid_nearby_index.m    unchanged
+  spn.m                  renamed to spn_reference.m with its entry point renamed
+
+The package adds a MATLAB spn front end, a Julia implementation and an optional
+MATLAB batch bridge. The 4-D MATLAB routines derive from the existing
+ExtremeTracker implementations at 29c498dfbe26b86329fbf2ea034880692c968579,
+with validation and singleton-axis handling updated. Direct 3-D connectivity
+extends the periodic daily helper into time. Spherical KNN is a separate
+addition. These changes are part of the 23 December 2026 revision.
+
+The supplied LLC90 seams and the separate spherical vertex table are from
+LLC_vertex_20261202. The compact NetCDF event excerpts retain occupied cell
+indices and archive metadata only. The Tasman inputs retain their original
+source and are retrieved separately. See data/ and docs/validation_report.md.

@@ -1,0 +1,3 @@
+lonlat track 1154 recovered 210 voxels over 6 days.
+llc track 18 recovered 429 voxels over 12 days.
+singleton passed

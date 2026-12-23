@@ -5,6 +5,7 @@ root=normpath(joinpath(@__DIR__,".."))
 directory=get(ENV,"MHW_TASMAN_DATA_DIR",joinpath(root,"data","tasman_sea"))
 data=load_tasman_data(directory)
 report=String[]
+metrics=["flag,field,finite_samples,exact_value_differences,max_absolute,max_relative_nonzero,mae,rmse,nan_mismatch,zero_mismatch"]
 @testset "Full 230-day Tasman Sea MATLAB equivalence" begin
     @test length(data.track.day)==230
     @test data.track.day==collect(12329:12558)
@@ -16,12 +17,18 @@ report=String[]
         expected=(vecmat(f["radius"]),[only(vec(f["snapshots"]))],reshape(f["normalized"],100,100,5,1,1),f["xunit"],f["yunit"])
         @test isapprox(actual[1],expected[1];atol=1e-10,rtol=1e-12)
         max_error=0.0; nan_mismatch=0; zero_mismatch=0
-        for (a,b) in ((only(actual[2]),only(expected[2])),(actual[3],expected[3]),(actual[4],expected[4]),(actual[5],expected[5]))
+        for (name,a,b) in (("radius_km",actual[1],expected[1]),("daily",only(actual[2]),only(expected[2])),
+                            ("stages",actual[3],expected[3]),("unit_x",actual[4],expected[4]),("unit_y",actual[5],expected[5]))
             @test size(a)==size(b)
             nan_mismatch+=count(isnan.(a).!=isnan.(b))
             zero_mismatch+=count((a.==0).!=(b.==0))
             both=isfinite.(a).&isfinite.(b)
-            max_error=max(max_error,any(both) ? maximum(abs.(a[both].-b[both])) : 0.0)
+            name=="radius_km" || (max_error=max(max_error,any(both) ? maximum(abs.(a[both].-b[both])) : 0.0))
+            diff=abs.(a[both].-b[both])
+            base=abs.(b[both]); nz=base.>0
+            push!(metrics,join((flag,name,length(diff),count(!iszero,diff),maximum(diff;init=0.),
+                maximum(diff[nz]./base[nz];init=0.),sum(diff)/length(diff),sqrt(sum(abs2,diff)/length(diff)),
+                count(isnan.(a).!=isnan.(b)),count((a.==0).!=(b.==0))),","))
             @test float_match(a,b)
         end
         @test nan_mismatch==0
@@ -41,3 +48,4 @@ report=String[]
     @test Float64.(fraction.>=0.5)==f["smoothed"]
 end
 write(joinpath(@__DIR__,"results","tasman_metrics.txt"),join(report,"\n")*"\n")
+write(joinpath(@__DIR__,"results","tasman_fields.csv"),join(metrics,"\n")*"\n")

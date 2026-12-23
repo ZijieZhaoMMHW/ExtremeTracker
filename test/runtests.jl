@@ -5,5 +5,8 @@ include("reference_helpers.jl")
     include("test_tracking_4d.jl")
     include("test_auxiliary.jl")
     include("test_seam_edges.jl")
+    include("test_direct.jl")
+    include("../validation/validate_seams.jl")
     include("test_io.jl")
+    include("test_events.jl")
 end

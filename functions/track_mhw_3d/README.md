@@ -1,0 +1,25 @@
+# track_mhw_3d
+
+Track surface events by daily patch overlap.
+
+[Julia source](julia/track_mhw_3d.jl) · [MATLAB source](matlab/mhwtrack.m) · [Julia example](../../examples/example_3d.jl) · [MATLAB example](../../examples/example_3d.m) · [Notebook](../../notebooks/02_real_3d.ipynb) · [Tests](../../test/test_tracking_3d.jl)
+
+## Julia
+
+```julia
+tracks, audit = track_mhw_3d(mask, lon, lat, 4; return_audit=true)
+```
+
+## MATLAB
+
+```matlab
+[tracks,audit] = mhwtrack(mask,lon,lat,4);
+```
+
+## Interpretation
+
+Use a binary longitude × latitude × day array. Both versions reject unmasked missing values. The last argument sets the minimum daily size in cells. The default link threshold is half the smaller patch, with a five-day lifetime filter. Splits retain their parent. At merges, old intersections have priority, followed by centroid distances and fragment reassignment. Longitude wraps and latitude stops at the grid edge.
+
+Each track has day, xloc, yloc, ori_day, ori_order, split_num and split_day. Audit columns are expected cells, assigned cells, duplicates within a track, duplicates across tracks, missing cells, unexpected cells and active tracks. Ownership checks run before lifetime filtering. Julia also accepts min_duration and overlap_ratio overrides. Use their defaults for comparison.
+
+[Comparison protocol and results](../../docs/validation_report.md)

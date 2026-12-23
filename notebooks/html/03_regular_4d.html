@@ -7511,18 +7511,18 @@ a.anchor-link {
 <!-- End of mermaid configuration --></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1b92d90dc7b1be54">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=31c26ec749ce3ea1">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h1 id="03-%C2%B7-Regular-four-dimensional-longitude,-depth,-and-time-connections">03 · Regular four-dimensional longitude, depth, and time connections<a class="anchor-link" href="#03-%C2%B7-Regular-four-dimensional-longitude,-depth,-and-time-connections">¶</a></h1><p>The logical input is <code>[lon,lat,depth,time]</code>. Ordinary 80-connectivity is followed by periodic longitude connections; latitude, depth, and time are not periodic.
-This notebook presents manually interpretable four-dimensional cases and reruns comparisons with synthetic fixtures executed in MATLAB. Real production four-dimensional input has not been supplied.</p>
+This notebook presents manually interpretable four-dimensional cases and reruns comparisons with synthetic fixtures executed in MATLAB. Notebook 10 also replays an archived cross-boundary event.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b68366fea5ac228d">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=b68366fea5ac228d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7532,38 +7532,6 @@ This notebook presents manually interpretable four-dimensional cases and reruns 
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-julia"><pre><span></span><span class="n">include</span><span class="p">(</span><span class="n">isfile</span><span class="p">(</span><span class="s">"bootstrap.jl"</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">"bootstrap.jl"</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">"notebooks/bootstrap.jl"</span><span class="p">)</span>
 </pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>  Activating </pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Julia 1</pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>project at `/Volumes/new_drive/lagrangian/julia/notebooks`
-</pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>.12.3 | MHWTracking 0.1.0
-</pre>
 </div>
 </div>
 </div>
@@ -7692,7 +7660,7 @@ In the three-dimensional view, z is a depth index, not depth in meters. Colors r
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>Total  Time
-Regular 4D MATLAB fixtures |   16     16  0.7s
+Regular 4D MATLAB fixtures |   16     16  0.9s
 </pre>
 </div>
 </div>
@@ -7747,7 +7715,13 @@ Regular 4D MATLAB fixtures |   16     16  0.7s
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>[8.0, 2.0, 2.0, 10.0, 5.0, 11.0, 6.0]
-First mapped event days: Int32[8]
+First mapped event days: Int32</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>[8]
 </pre>
 </div>
 </div>

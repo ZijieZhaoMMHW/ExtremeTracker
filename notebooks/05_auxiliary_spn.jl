@@ -25,7 +25,7 @@ emit_figure(fig,"05_smoothing")
 # %% [markdown]
 # ## `spn`: both norm_flag values and all five outputs
 # Daily arithmetic coordinate centers; a 6371 km planar distance approximation; one maximum radius for each full event; 100×100 polar sampling.
-# `norm_flag=0` sets values outside the event boundary to zero; `norm_flag=1` retains the field. Time nodes `(1:n)/n` are resampled at 0,0.25,0.5,0.75,1, including extrapolation to 0.
+# `norm_flag=0` sets values outside the event boundary to zero; `norm_flag=1` retains the field. Normalized times span the first through the last occupied days. Both languages use explicit spatial extrapolation mode `none`.
 # Recompute three real events and check radii, unit coordinates, daily samples, and normalized fields. NaN and zero locations must match exactly.
 # %%
 references=[matread(joinpath(ROOT,"test","fixtures","spn_real_$flag.mat")) for flag in 0:1]

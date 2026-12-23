@@ -1,0 +1,4 @@
+regular_4d shape=(60, 30, 5, 12) median_seconds=0.002488292 median_allocated_bytes=1.715312e6 tracks=1014
+LLC90_4d_sparse shape=(90, 90, 13, 3, 12) median_seconds=0.012524125 median_allocated_bytes=7.397888e6 tracks=4805
+real_3d_overlap shape=(400, 160, 731) median_seconds=5.541254208 median_allocated_bytes=3.235653296e9 tracks=4277
+real_3d_direct26 shape=(400, 160, 731) median_seconds=0.645546042 median_allocated_bytes=1.76299568e8 tracks=4573

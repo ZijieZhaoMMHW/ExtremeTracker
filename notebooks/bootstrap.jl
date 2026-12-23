@@ -1,5 +1,5 @@
 using Pkg
-Pkg.activate(@__DIR__)
+Pkg.activate(@__DIR__;io=devnull)
 using MHWTracking, CairoMakie, MAT, Statistics, Test, Printf
 const ROOT = normpath(joinpath(@__DIR__, ".."))
 const FIGURES = joinpath(@__DIR__, "figures")

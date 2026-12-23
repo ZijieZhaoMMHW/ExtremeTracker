@@ -14,7 +14,7 @@ verified=Dict("Overlap 3D"=>0,"Regular 4D"=>0,"LLC 4D"=>0)
 @testset "Recomputed exact MATLAB fixture comparisons" begin
     f=matread(joinpath(ROOT,"test","fixtures","overlap.mat"))
     for i in eachindex(f["inputs"])
-        isempty(f["errors"][i]) || continue
+        @test isempty(f["errors"][i])
         actual=track_mhw_3d(f["inputs"][i],vec(f["lon"]),vec(f["lat"]))
         expected=overlap_from_mat(f["outputs"][i])
         @test strict_overlap_equal(actual,expected)
@@ -46,11 +46,11 @@ barplot!(ax,1:3,[verified[n] for n in names];color=[:royalblue,:darkorange,:seag
 emit_figure(fig,"06_validation_cases")
 # %% [markdown]
 # ## Recorded full real-data timings
-# Read `validation/results/real_metrics.txt` rather than rerunning the approximately 18-minute MATLAB reference inside this notebook. Notebook 02 contains the latest Julia remeasurement.
+# Read `validation/reports/real_metrics.txt` rather than rerunning the MATLAB reference inside this notebook. Notebook 02 contains the latest Julia remeasurement.
 # Both timings use the same positive mask and nums=4 overlap algorithm. Julia ARM64 and MATLAB x86_64 environments differ; these are local measurements, not a universal speedup claim.
 # Cumulative allocation is not peak memory. Maximum RSS describes the whole validation process, including loading, compilation, and result comparison.
 # %%
-metricsfile=joinpath(ROOT,"validation","results","real_metrics.txt")
+metricsfile=joinpath(ROOT,"validation","reports","real_metrics.txt")
 if isfile(metricsfile)
     metrics=read_metrics(metricsfile)
     @test metrics["strict_fields_equal"]=="true"
@@ -63,18 +63,12 @@ if isfile(metricsfile)
     scatter!(ax,[1,2],[julia_seconds,matlab_seconds];color=[:royalblue,:darkorange],markersize=20)
     text!(ax,[1,2],[julia_seconds,matlab_seconds];text=[@sprintf("%.2f s",julia_seconds),@sprintf("%.2f s",matlab_seconds)],offset=(0,15),align=(:center,:bottom))
     xlims!(ax,0.5,2.5); ylims!(ax,1,3000)
-    ax2=Axis(fig[1,2],title="Different memory measures",xticks=(1:2,["Cumulative allocations","Whole-process max RSS"]),ylabel="GiB")
-    allocations=parse(Float64,metrics["allocated_bytes"])/2.0^30
-    resourcefile=joinpath(ROOT,"validation","results","julia_real_resources.txt")
-    resource=isfile(resourcefile) ? read(resourcefile,String) : ""
-    m=match(r"(\d+)\s+maximum resident set size",resource)
-    if m!==nothing
-        rss=parse(Float64,m.captures[1])/2.0^30
-        barplot!(ax2,[1,2],[allocations,rss];color=[:royalblue,:gray60])
-    else
-        barplot!(ax2,[1],[allocations];color=:royalblue)
-        println("Max RSS not available from original process log.")
-    end
+    ax2=Axis(fig[1,2],title="Daily conservation audit",xlabel="Day",ylabel="Retained cells")
+    study=load_test_data(get(ENV,"MHW_DATA_DIR",ROOT);binary_rule=:positive)
+    _,audit=track_mhw_3d(study.mask,study.lon,study.lat,4;return_audit=true)
+    @test audit[:,1]==audit[:,2] && all(iszero,audit[:,3:6])
+    lines!(ax2,audit[:,1];color=:teal)
+    println("Cumulative Julia allocations in the recorded run (bytes) ",metrics["allocated_bytes"])
     emit_figure(fig,"06_recorded_real_performance")
 else
     println("NOT RUN: original full-data performance metrics are not present. See docs/performance.md.")
@@ -86,7 +80,7 @@ end
 # %%
 rng=MersenneTwister(20261008)
 regular=rand(rng,60,30,5,12).<0.02
-topology=load_seam_edges(joinpath(ROOT,"test","fixtures","llc90_topology.mat"))
+topology=load_seam_edges()
 dims=(topology.grid_size...,3,12)
 sparse=SparseMask(dims,rand(rng,1:prod(dims),5000))
 jobs=[()->track_mhw_4d_lonlat(regular;min_duration=1),
@@ -107,8 +101,8 @@ emit_figure(fig,"06_current_4d_performance")
 # %% [markdown]
 # ## Validation scope
 # - Standard package tests, full real three-dimensional field comparisons, exhaustive actual LLC seam tests, and auxiliary numeric checks have been executed.
-# - The standalone three-dimensional MATLAB file was not found; direct connectivity is labeled as an extension.
-# - No real production four-dimensional input is available; MATLAB four-dimensional comparisons use synthetic cases.
+# - The paired direct-connectivity implementations are tested in notebook 08.
+# - Notebook 10 replays compact archived 4-D examples. The checks cover these two events, without extrapolating to the whole archive.
 # - Arbitrary cocircular points are not guaranteed to select the same Delaunay diagonal across library versions; tested spn samples passed.
 # - Run the full suite from the root with `julia --project=. -e 'using Pkg; Pkg.test()'`; figures do not replace automated tests.
 # Further details: `docs/validation_report.md`, `docs/performance.md`.

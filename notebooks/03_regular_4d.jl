@@ -1,7 +1,7 @@
 # %% [markdown]
 # # 03 · Regular four-dimensional longitude, depth, and time connections
 # The logical input is `[lon,lat,depth,time]`. Ordinary 80-connectivity is followed by periodic longitude connections; latitude, depth, and time are not periodic.
-# This notebook presents manually interpretable four-dimensional cases and reruns comparisons with synthetic fixtures executed in MATLAB. Real production four-dimensional input has not been supplied.
+# This notebook presents manually interpretable four-dimensional cases and reruns comparisons with synthetic fixtures executed in MATLAB. Notebook 10 also replays an archived cross-boundary event.
 # %%
 include(isfile("bootstrap.jl") ? "bootstrap.jl" : "notebooks/bootstrap.jl")
 # %% [markdown]

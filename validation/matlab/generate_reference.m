@@ -1,6 +1,7 @@
 function generate_reference(root)
 % Read the original local source; save compact independent MATLAB fixtures.
-addpath(fullfile(root,'validation','matlab'));
+addpath(root); setup_extremetracker();
+if ~isfolder(fullfile(root,'validation','results')), mkdir(fullfile(root,'validation','results')); end
 out=fullfile(root,'test','fixtures');
 lon=(0:30:330)'; lat=(-3:3)';
 inputs={}; names={};
@@ -12,12 +13,11 @@ z=false(12,7,8); z(3:7,3,1:3)=true; z([3 4 6 7],3,4:5)=true; z(3:7,3,6:8)=true; 
 z=false(12,7,8); z(2:4,1:2,:)=true; z(8:10,6:7,:)=true; inputs{end+1}=z; names{end+1}='two_events';
 z=true(12,7,8); inputs{end+1}=z; names{end+1}='all_active';
 rng(2718); for k=1:12; inputs{end+1}=rand(12,7,12)<0.23; names{end+1}=sprintf('random_%02d',k); end
-outputs=cell(size(inputs)); errors=cell(size(inputs));
+outputs=cell(size(inputs)); audits=cell(size(inputs)); errors=cell(size(inputs));
 for k=1:numel(inputs)
- try; evalc('outputs{k}=mhwtrack(inputs{k},lon,lat,1);'); errors{k}='';
- catch e; errors{k}=e.message; end
+ evalc('[outputs{k},audits{k}]=mhwtrack(inputs{k},lon,lat,1);'); errors{k}='';
 end
-save(fullfile(out,'overlap.mat'),'inputs','outputs','errors','names','lon','lat','-v7');
+save(fullfile(out,'overlap.mat'),'inputs','outputs','audits','errors','names','lon','lat','-v7');
 
 lon_aux=[0;1;4;90;180;359]; lat_aux=[-2;0;3]; res=2;
 near=grid_nearby_index(lon_aux,lat_aux,res);
@@ -54,7 +54,7 @@ end
 for j=1:6; anomaly(:,:,j)=sin(xx)+cos(yy)+j^2+xx.*yy/100; end
 anomaly(5,5,:)=NaN;
 for norm_flag=0:1
- [radius,snapshots,normalized,xunit,yunit]=spn(tr,lon,lat,anomaly,norm_flag);
+ [radius,snapshots,normalized,xunit,yunit]=spn_reference(tr,lon,lat,anomaly,norm_flag,1,100,'none');
  save(fullfile(out,sprintf('spn_%d.mat',norm_flag)),'tr','lon','lat','anomaly','norm_flag','radius','snapshots','normalized','xunit','yunit','-v7');
 end
 fprintf('Synthetic MATLAB reference fixtures generated.\n');

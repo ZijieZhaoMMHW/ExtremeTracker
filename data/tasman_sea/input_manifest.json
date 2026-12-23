@@ -1,0 +1,22 @@
+{
+  "data_anom.mat": {
+    "bytes": 56754622,
+    "sha256": "6c32cb1068d8b5a6eaa61dc0b225925697c6755820ac50b36fc7df3ebbd8aa12"
+  },
+  "lonlat_used.mat": {
+    "bytes": 6664,
+    "sha256": "12023d49315b1b0682db308c5acc783941ecc286b4098a903ca1016e75113ff4"
+  },
+  "ocean_idx.mat": {
+    "bytes": 5374,
+    "sha256": "1efb8e7c004176714e0e05f56faecddf73921b894f55c830cf183626e8e75e28"
+  },
+  "snaps.mat": {
+    "bytes": 8290,
+    "sha256": "a5971b7f293e21831ba60fa724df020b71d096b8be64f66d16f9a630c57db0ce"
+  },
+  "tracks_tas.mat": {
+    "bytes": 2352702,
+    "sha256": "820caca91c72a7d6d5fcfeacf7e40d504dcc89901d2624e1206b14ffd2e073da"
+  }
+}

@@ -1,0 +1,2 @@
+flag=0 radius_km=3433.2448136423586 max_abs_error=4.951594689828198e-14 nan_mismatch=0 zero_mismatch=0 julia_seconds=38.128502 matlab_seconds=70.415616125
+flag=1 radius_km=3433.2448136423586 max_abs_error=1.0613732115416497e-13 nan_mismatch=0 zero_mismatch=0 julia_seconds=43.635775 matlab_seconds=59.986345958

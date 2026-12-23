@@ -1,0 +1,4 @@
+Connectivity 6 yielded 5118 events from 5166 components
+Connectivity 26 yielded 4573 events from 4618 components
+Test Summary:                 | Pass  Total  Time
+Real 3-D connected components |    6      6  5.9s

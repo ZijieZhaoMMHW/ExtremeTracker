@@ -1,0 +1,4 @@
+Compared 89830 LLC90 pairs, 125 longitude offsets and two controls.
+Test Summary: | Pass  Total   Time
+MHWTracking   | 2194   2194  28.3s
+     Testing MHWTracking tests passed

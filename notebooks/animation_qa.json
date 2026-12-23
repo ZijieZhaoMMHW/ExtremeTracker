@@ -3,7 +3,7 @@
     "file": "07_tasman_event.gif",
     "frames": 230,
     "duration_ms": 500,
-    "total_seconds": 115,
+    "total_seconds": 115.0,
     "size": [
       880,
       430
@@ -14,7 +14,7 @@
     "file": "07_tasman_norm0.gif",
     "frames": 230,
     "duration_ms": 500,
-    "total_seconds": 115,
+    "total_seconds": 115.0,
     "size": [
       1100,
       470
@@ -25,7 +25,7 @@
     "file": "07_tasman_norm1.gif",
     "frames": 230,
     "duration_ms": 500,
-    "total_seconds": 115,
+    "total_seconds": 115.0,
     "size": [
       1100,
       470

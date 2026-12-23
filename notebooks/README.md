@@ -1,67 +1,33 @@
-# Julia Jupyter notebooks and visualizations
+# Interactive examples
 
-The seven `.ipynb` files contain recorded IJulia execution outputs, numeric validation assertions, and embedded figures. Paired `.jl` files provide reviewable cell sources; the original example and validation scripts remain independently runnable. Every figure is also exported as PNG and PDF for reports and manuscript drafts.
+Browse the [local HTML gallery](gallery.html) after cloning, or select any notebook below on GitHub. Each notebook contains its own inputs or links to the required data. The [execution report](execution_report.json) covers 53 code cells and 26 figure outputs. Each figure is also available in [PNG and PDF](figures). The [animation check](animation_qa.json) records 230 frames at 500 ms per frame for each Tasman GIF.
 
-Execution on 2026-10-08: **seven notebooks, all 40 code cells executed successfully, zero errors; 21 embedded PNG outputs, 21 PNG/PDF figure pairs, seven standalone HTML exports, and three 230-frame GIFs**. The real three-dimensional notebook again matched all 4,277 MATLAB events exactly; tracking took approximately 3.10 seconds in that run. Versions are recorded in `environment_versions.json`. Notebook execution time includes loading, compilation, and plotting and is not the tracker-only time.
-
-| Notebook | Contents | External input |
+| Notebook | Question | Required inputs |
 |---|---|---|
-| [01_tracking_concepts.ipynb](01_tracking_concepts.ipynb) | Periodic boundaries, split/merge behavior, differences between the two 3-D methods | Packaged MATLAB fixtures |
-| [02_real_3d.ipynb](02_real_3d.ipynb) | Full real input, occurrence frequency, event statistics/evolution, full MATLAB comparison | `mhw_ts.mat` / `lonlatoi.mat`; full MATLAB output is optional |
-| [03_regular_4d.ipynb](03_regular_4d.ipynb) | 80-connectivity, longitude/depth/time boundaries, global-time mapping | Packaged MATLAB fixtures |
-| [04_llc_seams.ipynb](04_llc_seams.ipynb) | LLC geography, tile-pair counts, orientation, all 11,560 seam cases | Packaged actual grid/seams and MATLAB fixtures |
-| [05_auxiliary_spn.ipynb](05_auxiliary_spn.ipynb) | Neighborhood smoothing, real events under both norm_flag values, five normalized times, MATLAB residuals | Packaged MATLAB fixtures |
-| [06_validation_performance.ipynb](06_validation_performance.ipynb) | Recomputed strict comparisons, recorded full-input timing, current synthetic 4-D measurements | Large recorded metrics are optional; small tests need no external input |
-| [07_tasman_sea_spn.ipynb](07_tasman_sea_spn.ipynb) | Full 230-day Tasman Sea event, both spatial modes, normalized times, full MATLAB checks, five figures and three GIFs | Five original MAT files under `data/tasman_sea`; full MATLAB references are optional |
+| [01 · Tracking concepts](01_tracking_concepts.ipynb) | How does a split or merge affect a track? | Included fixtures |
+| [02 · A 731-day field](02_real_3d.ipynb) | How many surface events persist for at least five days? | Included surface data |
+| [03 · Regular 4-D](03_regular_4d.ipynb) | Which depth and time offsets can cross a longitude seam? | Included fixtures |
+| [04 · LLC90 seams](04_llc_seams.ipynb) | How are the 6,910 horizontal contacts oriented and tested? | Included topology |
+| [05 · Smoothing and SPN](05_auxiliary_spn.ipynb) | Where do the MATLAB and Julia fields differ numerically? | Included fixtures |
+| [06 · Validation and timing](06_validation_performance.ipynb) | Are cell assignments conserved each day? | Included surface data and reports |
+| [07 · Tasman Sea](07_tasman_sea_spn.ipynb) | How does the 230-day event evolve in geographic and normalized coordinates? | [Five original files](../data/tasman_sea/README.md) |
+| [08 · Motion across 0°](08_direct_motion.ipynb) | What changes when a moving footprint has no day-to-day overlap? | Included fixtures |
+| [09 · Spherical KNN](09_knn_smoothing.ipynb) | Which wet neighbors influence a coastal or high-latitude center? | Included fixtures |
+| [10 · Archived 4-D events](10_archived_events.ipynb) | Do two real events stay connected across storage boundaries? | Included compact extracts |
+| [11 · Corner contacts](11_corner_contacts.ipynb) | Which tracks need vertex-only connections? | Included topology |
+| [12 · A disk across 0°](12_spn_dateline.ipynb) | How does a source buffer affect values near the disk rim? | Included fixtures |
 
-## Complete original Tasman Sea case
+## Reproduce
 
-[07_tasman_sea_spn.ipynb](07_tasman_sea_spn.ipynb) adds the full 2015-10-03 to 2016-05-19 event: 230 days of supplied SST anomaly, both spatial modes, five normalized times, geographic evolution, three complete GIFs, and the separate global smoothing example. It uses all five supplied MAT files in `data/tasman_sea`; set `MHW_TASMAN_DATA_DIR` for another location. Full outputs use an input/code SHA256 cache; `MHW_TASMAN_RECOMPUTE=1` forces recomputation. See [the reproduction guide](../docs/tasman_sea_example.md). The original six notebooks retain their recorded execution outputs. Notebook 07 executed all nine code cells without errors; both complete normalization modes matched the original MATLAB outputs, and the separate smoothing checks passed. `animation_qa.json` records 230 frames at 500 ms/frame for every GIF.
-
-## Browse the results
-
-- [HTML gallery and notebook navigation](gallery.html): links to seven notebooks, their individual figures, and the full Tasman Sea animations.
-- Each file in `html/` embeds its figures and can be shared independently with readers who do not have Julia/Jupyter.
-- `figures/` contains standalone PNG and PDF exports. `execution_report.json` records code-cell counts, PNG outputs, and errors from actual execution.
-
-## Run interactively
-
-From the package root `/Volumes/new_drive/lagrangian/julia` (Julia ≥1.10; locally tested with 1.12.3):
+Use Julia 1.12 for the pinned notebook environment. From the repository root run the following commands. Skip the download when using `MHW_TASMAN_DATA_DIR` or working only with the other examples.
 
 ```sh
-cd /Volumes/new_drive/lagrangian/julia
-# Use the installed workspace depot while retaining the user's existing depot
-export JULIA_DEPOT_PATH="$PWD/.julia_depot:$HOME/.julia"
-julia notebooks/setup.jl
-python3 -m pip install -r notebooks/requirements.txt  # Only if Jupyter is not installed
-jupyter lab notebooks
+julia --project=. notebooks/setup.jl
+python3 -m pip install -r notebooks/requirements.txt
+python3 examples/fetch_tasman.py
+python3 notebooks/execute_notebooks.py
 ```
 
-Select an installed **Julia kernel** in Jupyter, open a notebook, and choose Run All. The first cell activates the separate `notebooks/Project.toml` environment. If no Julia kernel is installed, run in a terminal:
+To run a single notebook, append its basename to the final command. To work interactively, start JupyterLab and select a Julia kernel. The paired `.jl` source files use cell markers. After editing them, `python3 notebooks/build_notebooks.py` rebuilds all notebooks and clears saved output. Execute them again to populate the outputs and HTML pages. The exported HTML links to the animations directory, so keep that directory with the gallery.
 
-```sh
-julia --project=notebooks -e 'using IJulia; IJulia.installkernel("MHWTracking Julia", "--project=@.")'
-```
-
-Notebook 02 defaults to `mhw_ts.mat` and `lonlatoi.mat` in the package root, alongside the original MATLAB files retained during relocation. Change `DATA_DIR` in its configuration cell or set `MHW_DATA_DIR` before starting Jupyter to use another data directory. Saved outputs can be viewed without the external data; notebooks 01 and 03–06 can be rerun using packaged fixtures; notebook 07 requires the five Tasman Sea input files. Cells requiring absent full MATLAB outputs or original timing files explicitly print NOT RUN.
-
-The plotting library incurs compilation overhead on first load. Notebook 02 reloads the approximately 374 MB raw array and retracks the full input; loading and plotting are excluded from tracker timing. Array/event statistics are not area-weighted, and day indices are not converted to unknown calendar dates.
-
-## Rebuild, execute, and export
-
-```sh
-python3 notebooks/build_notebooks.py
-python3 notebooks/execute_notebooks.py --julia /absolute/path/to/julia
-# Debug a single notebook, for example:
-python3 notebooks/execute_notebooks.py 05_auxiliary_spn.ipynb --julia /absolute/path/to/julia
-```
-
-Rebuilding clears previous outputs; execute afterward to update results. The batch runner uses a workspace-local temporary kernelspec without changing global Jupyter configuration. It starts actual IJulia kernels and stops on errors; outputs are not simulated. `execution_report.json` retains the latest selected notebook records and preserves records for unselected notebooks. Execution updates the gallery automatically; rebuild only the gallery with `python3 notebooks/build_gallery.py`.
-
-**CairoMakie** and **IJulia** belong to the separate notebook environment and are not core package dependencies. See the [official IJulia installation guide](https://ijulia.org/stable/manual/installation/) and [CairoMakie documentation](https://docs.makie.org/stable/explanations/backends/cairomakie).
-
-## Scientific and validation scope
-
-The real mask uses the confirmed rule `isfinite(x) && x > 0`. Real 3-D tracking preserves MATLAB's first/last longitude connection even though the input region is not global; figures and explanations retain this fact. Direct 3-D connectivity is a documented extension. Four-dimensional MHW figures use synthetic cases; actual LLC grid/seam pairs come from the user's data. Notebook 05's `spn` numeric field is the original mhw_ts and is not assigned an unconfirmed SST-anomaly interpretation. Notebook 07 uses the author's actual Tasman Sea SST anomaly in °C, with the original calendar-date convention. Recorded timings and current measurements are identified separately; cumulative allocation and maximum RSS measure different quantities.
-
-More details: [validation report](../docs/validation_report.md), [performance report](../docs/performance.md).
+The full-data MATLAB checks in 02 and 07 run when their large reference files are present. Follow the [validation guide](../docs/validation_report.md) to regenerate them. Other readers can run the Julia analyses and use the [recorded results](../validation/reports). The compact MATLAB fixtures travel with the repository.

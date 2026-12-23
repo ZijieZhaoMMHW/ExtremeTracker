@@ -1,6 +1,6 @@
 name = "MHWTracking"
 uuid = "f0a0ebf4-bd4a-4d67-a63c-cf9508070fc5"
-version = "0.1.0"
+version = "0.2.0"
 authors = ["Zijie Zhao", "Contributors"]
 
 [deps]

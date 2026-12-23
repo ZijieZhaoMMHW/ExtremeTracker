@@ -1,0 +1,25 @@
+# knn_smooth
+
+Average the k nearest ocean centers on a sphere.
+
+[Julia source](julia/knn_smooth.jl) · [MATLAB source](matlab/knn_smooth.m) · [Julia example](../../examples/example_smoothing.jl) · [MATLAB example](../../examples/example_smoothing.m) · [Notebook](../../notebooks/09_knn_smoothing.ipynb) · [Tests](../../test/test_direct.jl)
+
+## Julia
+
+```julia
+smooth, near = knn_smooth(field, lon, lat, ocean, 9)
+```
+
+## MATLAB
+
+```matlab
+[smooth,near] = knn_smooth(field,lon,lat,ocean,9);
+```
+
+## Interpretation
+
+Use a longitude × latitude field with coordinate vectors in degrees and a binary ocean mask. The target is first. Spherical distances are ranked by haversines rounded to 1e-12, with ties resolved by one-based linear index. Up to k wet points are selected before NaNs are omitted. Dry targets stay NaN.
+
+The search compares every wet target to all wet centers. Reuse the returned table with convzz for later time steps on a fixed grid. A fixed k does not impose a fixed physical radius.
+
+[Comparison protocol and results](../../docs/validation_report.md)

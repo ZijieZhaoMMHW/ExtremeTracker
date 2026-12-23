@@ -1,10 +1,11 @@
 @testset "MATLAB overlap reference" begin
     f=matread(joinpath(@__DIR__,"fixtures","overlap.mat"))
     for i in eachindex(f["inputs"])
-        isempty(f["errors"][i]) || continue # recorded source failures are not success claims
+        @test isempty(f["errors"][i])
         @testset "$(f["names"][i])" begin
             mask=f["inputs"][i]
-            actual=track_mhw_3d(mask,vec(f["lon"]),vec(f["lat"]))
+            actual,audit=track_mhw_3d(mask,vec(f["lon"]),vec(f["lat"]);return_audit=true)
+            @test audit==f["audits"][i]
             expected=overlap_from_mat(f["outputs"][i])
             test_overlap_exact(actual,expected)
             @test partition_equal(actual,expected,size(mask))
@@ -25,7 +26,8 @@ end
     @test bwconncomp_periodic_lon(a).NumObjects==1
     @test bwconncomp_periodic_lon(a;connectivity=6).NumObjects==2
     a=zeros(5,4,5); a[2,1,:].=NaN
-    @test length(track_mhw_3d(a,1:5,1:4))==1
+    @test_throws ArgumentError track_mhw_3d(a,1:5,1:4)
+    @test_throws ArgumentError track_mhw_3d(falses(5,4,1),1:5,1:4,1.5)
     @test bwconncomp_periodic_lon(ones(1,1)).NumObjects==1
     # Periodic helper concatenates pre-union components, not globally sorted pixels.
     a=falses(5,3); a[1,2]=a[5,1]=true

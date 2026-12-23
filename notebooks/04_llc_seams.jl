@@ -1,16 +1,16 @@
 # %% [markdown]
 # # 04 · ECCO LLC90: actual grid and seam mappings
-# Use the packaged user-provided LLC90 grid and its 2,312 seamEdges. The tile axis itself adds no adjacency; cross-tile connections use only the supplied pairs. No connections are inferred from tile numbers.
+# Use the packaged user-provided LLC90 grid and 6,910 shared-vertex seam pairs. The tile axis itself adds no adjacency; cross-tile connections use only the supplied pairs. No connections are inferred from tile numbers.
 # Synthetic two-cell MHW inputs test the actual topology; they do not establish agreement on a real large four-dimensional MHW array.
 # %%
 include(isfile("bootstrap.jl") ? "bootstrap.jl" : "notebooks/bootstrap.jl")
 gridfile=joinpath(ROOT,"test","fixtures","llc90_topology.mat")
 grid=matread(gridfile)
-topology=load_seam_edges(gridfile)
+topology=load_seam_edges()
 horizontal=CartesianIndices(topology.grid_size)
 XC,YC=Float64.(grid["XC"]),Float64.(grid["YC"])
 edges=topology.seam_edges
-@test size(edges)==(2312,2)
+@test size(edges)==(6910,2)
 println("Grid: ",topology.grid_size," | seam pairs: ",size(edges,1))
 # %% [markdown]
 # ## Geographic grid distribution and seam counts between tiles
@@ -88,8 +88,8 @@ end
 emit_figure(fig,"04_llc_seam_cases")
 # %% [markdown]
 # ## Exhaustive seam validation
-# Reuse the delivered validation script to check all 2,312 seams under five configurations, totaling 11,560 independent pairs.
-# Four-step local time slots isolate cases. Each batch checks the raw component count and complete event partition, for 1,450 assertions.
+# Reuse the delivered validation script to check all 6,910 pairs over nine immediate depth/time offsets and four gap controls, totaling 89,830 pair cases.
+# Sixteen spatial batches isolate the pairs. Check raw component counts and all voxel memberships against the MATLAB tests and analytic expectations.
 # %%
 include(joinpath(ROOT,"validation","validate_seams.jl"))
 # %% [markdown]

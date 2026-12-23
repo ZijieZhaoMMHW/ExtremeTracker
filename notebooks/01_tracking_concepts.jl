@@ -36,7 +36,7 @@ emit_figure(fig,"01_overlap_evolution")
 # %% [markdown]
 # ## Why the two three-dimensional methods differ
 # The two cells below occur on adjacent days at neighboring spatial locations but have no spatial overlap. Overlap tracking produces two events; direct 26-connectivity produces one.
-# The standalone three-dimensional MATLAB source was not supplied. Therefore, `track_mhw_3d_connected` is an explicitly documented 6/26-connectivity extension, not a claimed port of that missing file.
+# Both languages expose `track_mhw_3d_connected` with 6 or 26 neighbors. Notebook 08 compares their indexed outputs for moving footprints.
 # %%
 mask=falses(4,3,2); mask[2,2,1]=mask[3,2,2]=true
 overlap=track_mhw_3d(mask,1:4,1:3;min_duration=1)
@@ -53,7 +53,7 @@ end
 emit_figure(fig,"01_method_difference")
 # %% [markdown]
 # ## Preprocessing invalid values
-# The underlying functions retain MATLAB's nonzero-is-active semantics, including NaN. Explicitly binarize real data with the confirmed rule before tracking; do not pass the unprocessed continuous-valued field directly.
+# The overlap tracker rejects NaN. The connected-component methods treat all nonzero values as active. Explicitly binarize real data with the confirmed rule before tracking; do not pass the unprocessed continuous-valued field directly.
 # %%
 raw=reshape([NaN,-0.2,0.0,0.7,Inf,2.0],3,2)
 positive=isfinite.(raw).&(raw.>0)

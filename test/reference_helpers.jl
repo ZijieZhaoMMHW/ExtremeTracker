@@ -7,12 +7,12 @@ function structvec(x)
     vec(x)
 end
 function overlap_from_mat(x)
-    [Track3D(Int.(vecmat(s["day"])),[Float64.(vecmat(p)) for p in vecmat(s["xloc"])],
+    Track3D[Track3D(Int.(vecmat(s["day"])),[Float64.(vecmat(p)) for p in vecmat(s["xloc"])],
       [Float64.(vecmat(p)) for p in vecmat(s["yloc"])],Int(get(s,"ori_day",0)),Int(get(s,"ori_order",0)),
       Int.(vecmat(get(s,"split_num",Int[]))),Int.(vecmat(get(s,"split_day",Int[])))) for s in structvec(x)]
 end
 function indexed_from_mat(x,N)
-    [IndexedTrack{N}(Int32.(vecmat(s["day"])),[UInt64.(vecmat(p)) for p in vecmat(s["idx$N"])],
+    IndexedTrack{N}[IndexedTrack{N}(Int32.(vecmat(s["day"])),[UInt64.(vecmat(p)) for p in vecmat(s["idx$N"])],
         UInt32.(vecmat(s["nvoxels"])),haskey(s,"idx5") && N!=5) for s in structvec(x)]
 end
 function test_overlap_exact(a,b)

@@ -1,34 +1,40 @@
 using MHWTracking, MAT, Test
-path=length(ARGS)>0 ? ARGS[1] : joinpath(@__DIR__,"..","test","fixtures","llc90_topology.mat")
-topology=load_seam_edges(path); edges=topology.seam_edges; grid=topology.grid_size
-n2=prod(grid); nz=3; batch_size=16
-cases=(("same",1,1,0,0,1),("forwardDiagonal",1,2,0,1,1),
-    ("reverseDiagonal",2,1,1,0,1),("depthGapTwo",1,3,0,0,2),("timeGapTwo",1,1,0,2,2))
-start=time()
-@testset "All $(size(edges,1)) actual LLC90 seam edges" begin
-    for (name,za,zb,ta,tb,expected) in cases
-        @testset "$name" begin
-            for first in 1:batch_size:size(edges,1)
-                last=min(first+batch_size-1,size(edges,1)); n=last-first+1
-                dims=(grid...,nz,4n); ps=Int[]; expected_memberships=Vector{Vector{UInt64}}()
-                for (j,row) in enumerate(first:last)
-                    t0=1+4(j-1); a,b=edges[row,:]
-                    ia=a+(za-1)*n2+(t0+ta-1)*n2*nz
-                    ib=b+(zb-1)*n2+(t0+tb-1)*n2*nz
-                    append!(ps,[ia,ib])
-                    if expected==1; push!(expected_memberships,sort!(UInt64[ia,ib]))
-                    else; push!(expected_memberships,[UInt64(ia)]); push!(expected_memberships,[UInt64(ib)])
-                    end
-                end
-                tracks,info=track_mhw_4d_llc(SparseMask(dims,ps),topology;min_duration=1)
-                @test info.n_raw_components==expected*n
-                @test event_partition(tracks)==sort!(expected_memberships)
-            end
+function validate_boundaries()
+    topo=load_seam_edges()
+    f=matread(joinpath(@__DIR__,"..","test","fixtures","boundaries.mat"))
+    edges=topo.seam_edges
+    oracle=readlines(joinpath(@__DIR__,"..","data","llc_grid","spherical_vertex_pairs.csv"))[2:end]
+    pairs=Set(minmax(parse.(Int,split(row,','))...) for row in oracle)
+    @test Set(minmax(a,b) for (a,b) in eachrow(edges))==pairs
+    @test size(edges)==(6910,2)
+    @test size(load_seam_edges(key="sharedEdges").seam_edges,1)==2314
+    @test size(load_seam_edges(key="cornerEdges").seam_edges,1)==4596
+    nh=prod(topo.grid_size)
+    dims=(topo.grid_size...,3,3)
+    batch=Int.(vec(f["batches"]))
+    @test length(batch)==size(edges,1) && minimum(batch)==1
+    for (k,(dz,dt)) in enumerate(eachrow(Int.(f["offsets"])))
+        for b in 1:maximum(batch)
+            ids=findall(==(b),batch)
+            a=edges[ids,1].+nh*(max(0,-dz)+3*max(0,-dt))
+            c=edges[ids,2].+nh*(max(0,dz)+3*max(0,dt))
+            tracks,info=track_mhw_4d_llc(SparseMask(dims,vcat(a,c)),topo;min_duration=1)
+            expected=max(abs(dz),abs(dt))<=1 ? [sort!([x,y]) for (x,y) in zip(a,c)] : [[x] for x in vcat(a,c)]
+            @test event_partition(tracks)==sort!(expected)
+            @test length(tracks)==info.n_raw_components==f["llc_count"][k,b]
         end
-        println(name," passed for ",size(edges,1)," edges"); flush(stdout)
     end
+    a=45+90*44
+    @test event_partition(first(track_mhw_4d_llc(SparseMask(dims,[a,a+8100]);min_duration=1)))==[[a],[a+8100]]
+    for dt=-2:2,dz=-2:2,dy=-2:2
+        dims=(8,5,5,5); ix=LinearIndices(dims)
+        i=ix[1,3,3,3]; j=ix[8,3+dy,3+dz,3+dt]
+        tracks,info=track_mhw_4d_lonlat(SparseMask(dims,[i,j]);min_duration=1)
+        expected=max(abs(dy),abs(dz),abs(dt))<=1 ? [sort!([i,j])] : sort!([[i],[j]])
+        @test event_partition(tracks)==expected
+        @test info.n_raw_components==f["regular_count"][dy+3,dz+3,dt+3]
+    end
+    @test event_partition(first(track_mhw_4d_lonlat(SparseMask((8,5,5,5),[1,40]);min_duration=1)))==[[1],[40]]
+    println("Compared ",length(batch)*size(f["offsets"],1)," LLC90 pairs, 125 longitude offsets and two controls.")
 end
-open(joinpath(@__DIR__,"results","seam_metrics.txt"),"w") do io
-    println(io,"edges = ",size(edges,1)); println(io,"cases = ",length(cases))
-    println(io,"isolated_pairs = ",size(edges,1)*length(cases)); println(io,"seconds = ",time()-start)
-end
+@testset "MATLAB and Julia boundary membership" validate_boundaries()

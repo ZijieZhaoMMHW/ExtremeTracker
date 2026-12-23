@@ -1,0 +1,12 @@
+.DS_Store
+__pycache__/
+.ipynb_checkpoints/
+.jupyter/
+.julia_depot/
+*.asv
+*.log
+validation/results/
+data/tasman_sea/*.mat
+examples/output/
+*.mem
+/grid.mat
