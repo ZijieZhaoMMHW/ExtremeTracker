@@ -37,4 +37,4 @@ Set `MATLAB_BIN` to the MATLAB executable when it is outside PATH. Older Intel M
 
 ## Refresh the plots
 
-Run `julia --project=notebooks validation/make_figure.jl` after [setting up the notebook environment](../notebooks/README.md). The script writes the manuscript PNG. Cached numerical results include a fingerprint of the event, anomaly, coordinates and Julia source. Set `MHW_TASMAN_RECOMPUTE=1` to ignore the cache and `MHW_TASMAN_RENDER_GIFS=1` to regenerate the three animations in notebook 07.
+Run `julia --project=notebooks validation/make_figure.jl` after [setting up the notebook environment](../notebooks/README.md). The script saves the [README figure](tasman_normalization.png) in `docs/` and leaves the original paper figure untouched. Cached numerical results include a fingerprint of the event, anomaly, coordinates and Julia source. Set `MHW_TASMAN_RECOMPUTE=1` to ignore the cache and `MHW_TASMAN_RENDER_GIFS=1` to regenerate the three animations in notebook 07.

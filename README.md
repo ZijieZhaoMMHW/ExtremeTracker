@@ -4,7 +4,7 @@ Track marine heatwaves on regular longitude–latitude and tiled LLC ocean grids
 
 [Example gallery](notebooks/README.md) · [Function guide](functions/README.md) · [Validation results](docs/validation_report.md) · [Tasman Sea walkthrough](docs/tasman_sea_example.md) · [JOSS draft](paper.md)
 
-![Geographic snapshots and event-centered views of the 2015–2016 Tasman Sea event](tasman_normalization.png)
+![Geographic snapshots and event-centered views of the 2015–2016 Tasman Sea event](docs/tasman_normalization.png)
 
 ## Choose an event definition
 

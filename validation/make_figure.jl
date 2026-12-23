@@ -45,9 +45,9 @@ Colorbar(fig[2, 4]; colormap=:thermal, limits=(0, 5),
 rowgap!(fig.layout, 22)
 colgap!(fig.layout, 15)
 
-destination = PACKAGE_ROOT
+destination = joinpath(PACKAGE_ROOT, "docs")
 mkpath(destination)
 save(joinpath(destination, "tasman_normalization.png"), fig; px_per_unit=3)
 
-println("Paper figure written; complete-event radius = ", only(result[1]),
-    " km; verified cache reused = ", measured.cached)
+println("Saved the README figure. Complete-event radius = ", only(result[1]),
+    " km. Verified cache reused = ", measured.cached)
