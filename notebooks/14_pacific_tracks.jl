@@ -12,17 +12,17 @@ dates=case_dates(p)
 println("Active cell-days ",count(p.mask),". First and last longitude columns are inactive.")
 # %% [markdown]
 # ## Follow three dates under two definitions
-# The two inactive columns keep the crop edges separate. Daily overlap links patches when the shared area reaches half the size of the smaller patch. Direct tracking allows paths through all 26 neighbors in space and time. Both retain tracks lasting at least five days. IDs and colors are local to each row.
+# The two inactive columns keep the crop edges separate. Daily overlap links patches when the shared area reaches half the size of the smaller patch. Direct tracking allows paths through all 26 neighbors in space and time. Both retain tracks lasting at least five days. IDs and colors are local to each row. White cells have no retained track. The plot omits the two inactive columns.
 # %%
-fig=Figure(size=(1190,650))
+fig=Figure(size=(1120,590))
 for (row,(name,M)) in enumerate([("Overlap",p.byday),("Direct",p.bypath)])
     for (col,d) in enumerate([1,40,61])
-        ax=Axis(fig[row,col];title="$name   ·   $(shortday(dates[d]))",
+        ax=Axis(fig[row,col];title=panel(3*(row-1)+col,"$name, $(shortday(dates[d]))"),
             xlabel="Longitude (°E)",ylabel=col==1 ? "Latitude (°N)" : "")
+        geographic!(ax,-130:15:-85,-15:5:15;row,col,nrows=2)
         identities!(ax,p.lon[2:end-1].-360,p.lat,M[2:end-1,:,d],Int(maximum(M)))
     end
 end
-heading(fig,"Eastern tropical Pacific  /  May–June 1997","Colors follow a single identity across dates within a row. Pale cells have no retained track. The maps omit both guard columns.")
 emit_figure(fig,"14_pacific_identities")
 # %% [markdown]
 # ## Trace the overlap tracks inside each direct component
@@ -31,16 +31,15 @@ emit_figure(fig,"14_pacific_identities")
 @test all(k->only(unique(p.bypath[p.byday.==k]))==p.parent[k], eachindex(p.overlap))
 parent_counts=[count(==(k),p.parent) for k in eachindex(p.direct)]
 println("Overlap identities per direct component ",parent_counts)
-fig=Figure(size=(1060,590))
-ax=Axis(fig[1,1],ylabel="Overlap track ID",yticks=1:length(p.overlap),yreversed=true,
+fig=Figure(size=(1050,610))
+ax=Axis(fig[1,1],title="Overlap tracks by connected component",ylabel="Overlap track ID",yticks=1:length(p.overlap),yreversed=true,
     xlabel="Date in 1997",xticks=dayticks(dates),xgridvisible=true)
 for (i,t) in enumerate(p.overlap)
-    lines!(ax,[first(t.day),last(t.day)],[i,i];color=case_colors[p.parent[i]],linewidth=8)
-    isempty(t.split_day) || scatter!(ax,t.split_day,fill(i,length(t.split_day));marker=:utriangle,color=ink,markersize=11)
+    lines!(ax,[first(t.day),last(t.day)],[i,i];color=case_colors[p.parent[i]],linewidth=11)
+    isempty(t.split_day) || scatter!(ax,t.split_day,fill(i,length(t.split_day));marker=:utriangle,color=ink,markersize=16)
 end
 Legend(fig[1,2],[PolyElement(color=case_colors[k]) for k in eachindex(p.direct)],
-    ["Direct $k" for k in eachindex(p.direct)];framevisible=false)
-heading(fig,"$(length(p.overlap)) overlap tracks inside $(length(p.direct)) direct components","Triangles mark recorded splits. A bar touching either end can continue outside this time window.")
+    ["Direct $k" for k in eachindex(p.direct)];framevisible=true)
 emit_figure(fig,"14_pacific_lifetimes")
 # %% [markdown]
 # ## Separate ownership from filtering

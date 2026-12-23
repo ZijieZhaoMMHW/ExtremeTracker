@@ -6,9 +6,9 @@
     "total_seconds": 115.0,
     "size": [
       880,
-      430
+      416
     ],
-    "bytes": 119467
+    "bytes": 329775
   },
   {
     "file": "07_tasman_norm0.gif",
@@ -16,10 +16,10 @@
     "duration_ms": 500,
     "total_seconds": 115.0,
     "size": [
-      1100,
-      470
+      1160,
+      370
     ],
-    "bytes": 1396223
+    "bytes": 1017586
   },
   {
     "file": "07_tasman_norm1.gif",
@@ -27,9 +27,9 @@
     "duration_ms": 500,
     "total_seconds": 115.0,
     "size": [
-      1100,
-      470
+      1160,
+      370
     ],
-    "bytes": 7893290
+    "bytes": 4853295
   }
 ]

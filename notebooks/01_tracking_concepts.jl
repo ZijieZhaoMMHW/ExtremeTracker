@@ -23,15 +23,15 @@ concept_tracks=[track_mhw_3d(mask,vec(fixture["lon"]),vec(fixture["lat"])) for m
     end
 end
 # %%
-fig=Figure(size=(1200,720))
-for (r,name) in enumerate(["Periodic seam","Split","Merge"])
+fig=Figure(size=(1150,750))
+for (r,name) in enumerate(["Seam","Split","Merge"])
     lab=labels(concept_tracks[r],size(concept_masks[r]))
     days=unique(round.(Int,range(1,size(lab,3);length=4)))
     for (c,day) in enumerate(days)
-        label_panel(fig[r,c],lab[:,:,day];title="$name · day $day",maxlabel=length(concept_tracks[r]))
+        ax=label_panel(fig[r,c],lab[:,:,day];title=panel(4(r-1)+c,"$name, day $day"),maxlabel=length(concept_tracks[r]))
+        outside!(ax,r,c,3)
     end
 end
-Label(fig[0,:],"Daily overlap tracker: MATLAB-verified event ownership",fontsize=21)
 emit_figure(fig,"01_overlap_evolution")
 # %% [markdown]
 # ## Why the two three-dimensional methods differ
@@ -43,11 +43,12 @@ overlap=track_mhw_3d(mask,1:4,1:3;min_duration=1)
 direct,_=track_mhw_3d_connected(mask;min_duration=1)
 @test length(overlap)==2
 @test length(direct)==1
-fig=Figure(size=(850,420))
-for (r,(name,result)) in enumerate([("Overlap: 2 events",overlap),("Direct 26: 1 event",direct)])
+fig=Figure(size=(740,670))
+for (r,(name,result)) in enumerate([("Overlap",overlap),("Direct",direct)])
     lab=labels(result,size(mask))
     for day in 1:2
-        label_panel(fig[r,day],lab[:,:,day];title="$name · day $day",maxlabel=2)
+        ax=label_panel(fig[r,day],lab[:,:,day];title=panel(2(r-1)+day,"$name, day $day"),maxlabel=2)
+        outside!(ax,r,day,2)
     end
 end
 emit_figure(fig,"01_method_difference")

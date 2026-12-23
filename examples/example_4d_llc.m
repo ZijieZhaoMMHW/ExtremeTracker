@@ -8,10 +8,12 @@ mask=false(90,90,13,2,3); mask(ab(1))=true; mask(ab(2)+nh+2*nh)=true;
 tracks=track_mhw_4d_llc(mask,'MinDuration',1,'Verbose',false);
 assert(numel(tracks)==1);
 if show_plot
-    [i,j,tile,z,t]=ind2sub(size(mask),find(mask));
-    scatter(t,z,120,tile,'filled'); set(gca,'YDir','reverse'); colorbar
-    text(t+0.02,z,compose('Tile %d (%d,%d)',tile,i,j));
-    xlabel('Local day'); ylabel('Depth index'); axis([0.5 3 0.5 2.5]);
-    title('One event across two LLC tiles')
+    [~,~,tile,z,t]=ind2sub(size(mask),find(mask));
+    ax=example_axes(1,1,720,420);
+    scatter(t,z,175,tile,'filled'); set(gca,'YDir','reverse');
+    text(t+.07,z,compose('Tile %d',tile),'FontSize',16);
+    xlabel('Local day'); ylabel('Depth index'); axis([0.5 2.5 0.5 2.5]);
+    xticks(1:2); yticks(1:2); grid on
+    example_panel(ax,0,'One event across two LLC tiles');
 end
 end

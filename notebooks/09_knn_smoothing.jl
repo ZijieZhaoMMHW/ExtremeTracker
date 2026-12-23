@@ -8,16 +8,17 @@ include(joinpath(ROOT,"examples","example_smoothing.jl"))
 # ## Check which cells influence a boundary center
 # White outlines identify the selected ocean neighbors at 0°E, 75°N. Gray cells are excluded land. Both means omit missing samples after defining their neighborhoods.
 # %%
-fig=Figure(size=(1100,390))
+fig=Figure(size=(1180,315))
 for (j,(name,field)) in enumerate((("Presence",data),("Coordinate window",window),("Nine ocean centers",spherical)))
-    ax=Axis(fig[1,j],title=name,xlabel="Longitude (°E)",ylabel="Latitude (°)")
+    ax=Axis(fig[1,j],title=panel(j,name))
+    geographic!(ax,0:90:270,-60:30:60;col=j)
     heatmap!(ax,collect(lon),collect(lat),field;colormap=:viridis,colorrange=(0,1),nan_color=:gray75)
     if j==3
         near=CartesianIndices(ocean)[neighbors[1,end]]
         scatter!(ax,[lon[p[1]] for p in near],[lat[p[2]] for p in near];color=:transparent,strokecolor=:white,strokewidth=2,markersize=13)
     end
 end
-Colorbar(fig[2,:];vertical=false,limits=(0,1),colormap=:viridis,label="Active fraction")
+Colorbar(fig[1,4];limits=(0,1),colormap=:viridis,label="Active fraction")
 emit_figure(fig,"09_neighbor_selection")
 # %% [markdown]
 # ## Verify tie handling at the poles

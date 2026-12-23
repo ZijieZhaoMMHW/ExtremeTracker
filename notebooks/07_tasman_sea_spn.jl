@@ -19,20 +19,22 @@ println("SST anomaly input: ",size(tasman.anomaly)," | units: °C, as documented
 # %% [markdown]
 # ## Event history and input SST anomaly
 # Calendar dates follow the original example's 1982-01-01 origin. `data_anom[:,:,1]` aligns with absolute track day 12329, not day 1 of the full 1982–2020 record. No tracking is repeated: this is the supplied event itself.
-# Daily size is a count of grid cells, not an area estimate. The SST average uses the event's occupied input cells with finite values. Split records retain the original algorithm's definition.
+# Daily size is a count of grid cells, not an area estimate. The SST average uses the event's occupied input cells with finite values. Vertical lines mark split records. Split records retain the original algorithm's definition.
 # %%
 daily_size=length.(tasman.track.xloc)
 mean_sst=[mean(filter(isfinite,[tasman.anomaly[Int(x),Int(y),j] for (x,y) in zip(tasman.track.xloc[j],tasman.track.yloc[j])])) for j in 1:230]
 persistent_missing=dropdims(all(isnan,tasman.anomaly;dims=3);dims=3)
 chosen=[1,77,154,230]
-ticks=([1,31,62,93,124,155,186,217],string.(dates[[1,31,62,93,124,155,186,217]]))
-fig=Figure(size=(1150,440))
-ax=Axis(fig[1,1],title="Original event size",xlabel="Calendar date",ylabel="Occupied grid cells",xticks=ticks,xticklabelrotation=pi/4)
-lines!(ax,1:230,daily_size;color=:crimson,linewidth=2)
+marks=[1,62,124,186,230]
+ticks=(marks,Dates.format.(dates[marks],"d u"))
+fig=Figure(size=(1150,370))
+ax=Axis(fig[1,1],title="(a) Event size",ylabel="Grid cells",xticks=ticks)
+gridlines!(ax)
+lines!(ax,1:230,daily_size;color="#0072BD",linewidth=3)
 vlines!(ax,tasman.track.split_day.-first(tasman.track.day).+1;color=(:gray30,0.18),linewidth=1)
-ax2=Axis(fig[1,2],title="SST anomaly within the tracked event",xlabel="Calendar date",ylabel="Mean SST anomaly (°C)",xticks=ticks,xticklabelrotation=pi/4)
-lines!(ax2,1:230,mean_sst;color=:darkorange,linewidth=2)
-Label(fig[0,:],"Tasman Sea · 2015-10-03 to 2016-05-19 · 230 days · 38 split records",fontsize=20)
+ax2=Axis(fig[1,2],title="(b) Mean SST anomaly",ylabel="SST anomaly (°C)",xticks=ticks)
+gridlines!(ax2)
+lines!(ax2,1:230,mean_sst;color="#D95319",linewidth=3)
 emit_figure(fig,"07_tasman_history")
 # %% [markdown]
 # ## Run the full spatial and temporal normalization
@@ -77,34 +79,38 @@ println("Full event MATLAB comparisons: ",tasman_errors)
 # ## Geographic event evolution on the original grid
 # Four snapshots show the full source domain, SST anomaly in °C, and the tracked event outline. Gray means missing input values; geographic land and missing data are not inferred from the unrelated global ocean mask. CairoMakie replaces MATLAB's `m_map` plotting dependency. Scientific coordinates and values are retained; styling is adapted to Julia.
 # %%
-fig=Figure(size=(1200,720))
+fig=Figure(size=(1200,565))
 for (p,j) in enumerate(chosen)
-    ax=Axis(fig[cld(p,2),mod1(p,2)],title="$(dates[j]) · $(daily_size[j]) MHW cells",xlabel="Longitude (deg E)",ylabel="Latitude (deg N)",aspect=DataAspect())
+    ax=Axis(fig[cld(p,2),mod1(p,2)],title=panel(p,Dates.format(dates[j],"d u yyyy")),aspect=DataAspect())
+    geographic!(ax,90:20:170,-50:10:-30;row=cld(p,2),col=mod1(p,2),nrows=2)
     heatmap!(ax,tasman.lon,tasman.lat,tasman.anomaly[:,:,j];colormap=:balance,colorrange=(-5,5),nan_color=:lightgray)
+    contour!(ax,tasman.lon,tasman.lat,Float32.(persistent_missing);levels=[0.5],color=:black,linewidth=1)
     contour!(ax,tasman.lon,tasman.lat,tasman_mask(tasman,j);levels=[0.5],color=:black,linewidth=1.5)
 end
 Colorbar(fig[:,3];colormap=:balance,limits=(-5,5),label="SST anomaly (°C)")
-Label(fig[0,:],"Original geographic input · black outline: supplied MHW event",fontsize=20)
 emit_figure(fig,"07_tasman_geographic")
 # %% [markdown]
 # ## With and without the surrounding field
 # The upper row is `norm_flag=0`: values outside the compact event boundary are zero. The lower row is `norm_flag=1`: surrounding SST anomalies remain, with missing input shown gray. This is not a land-mask switch.
 # A triangular mesh uses the actual polar x/y coordinates; the radial/angular indices are never plotted as a Cartesian heatmap. As in the source example, the color scale is 0–5 °C. Values below 0 or above 5 are retained numerically and clipped only by this display scale.
 # %%
-fig=Figure(size=(1350,750))
+fig=Figure(size=(1300,705))
 for flag in 0:1, (c,j) in enumerate(chosen)
-    polar_panel(fig[flag+1,c],geometry,tasman_results[flag+1][2][1][:,:,j];title="flag=$flag · $(dates[j])")
+    disk,_=polar_panel(fig[flag+1,c],geometry,tasman_results[flag+1][2][1][:,:,j];title=panel(4flag+c,Dates.format(dates[j],"d u yyyy")))
+    outside!(disk,flag+1,c,2)
+    disk.ylabel=flag==0 ? "Event only   y / R" : "Full field   y / R"
 end
 Colorbar(fig[:,5];colormap=:thermal,limits=(0,5),label="SST anomaly (°C)",ticks=0:1:5)
-Label(fig[0,:],@sprintf("Full-event maximum radius: %.2f km · same radius on all 230 days",only(tasman_results[1][1])),fontsize=20)
 emit_figure(fig,"07_tasman_spatial_flags")
 # %% [markdown]
 # ## Five normalized times for composite analysis
 # Daily polar fields are resampled to 0, 0.25, 0.5, 0.75, and 1, reproducing the original five-time output. Onset and end use days 1 and 230 exactly. Intermediate positions follow 1 + 229t.
 # %%
-fig=Figure(size=(1450,630))
+fig=Figure(size=(1430,625))
 for flag in 0:1, j in 1:5
-    polar_panel(fig[flag+1,j],geometry,tasman_results[flag+1][3][:,:,j,1,1];title="flag=$flag · normalized t=$((j-1)/4)")
+    disk,_=polar_panel(fig[flag+1,j],geometry,tasman_results[flag+1][3][:,:,j,1,1];title=panel(5flag+j,"t = $((j-1)/4)"))
+    outside!(disk,flag+1,j,2)
+    disk.ylabel=flag==0 ? "Event only   y / R" : "Full field   y / R"
 end
 Colorbar(fig[:,6];colormap=:thermal,limits=(0,5),label="SST anomaly (°C)",ticks=0:1:5)
 emit_figure(fig,"07_tasman_normalized_time")
@@ -130,17 +136,18 @@ if isfile(path)
 else
     println("NOT RUN: original global smoothing MATLAB reference absent")
 end
-fig=Figure(size=(1350,390))
-for (c,(name,field)) in enumerate((("Raw presence",binary),("5° neighborhood fraction",fraction),("Threshold ≥0.5",smoothed)))
+fig=Figure(size=(1350,290))
+for (c,(name,field)) in enumerate((("Raw presence",binary),("5° mean",fraction),("Threshold ≥0.5",smoothed)))
     shown=copy(field); shown[.!ocean].=NaN
-    ax=Axis(fig[1,c],title=name,xlabel="Longitude (deg E)",ylabel="Latitude (deg N)",aspect=DataAspect())
+    ax=Axis(fig[1,c],title=panel(c,name),aspect=DataAspect())
+    geographic!(ax,60:60:300,-60:30:60;col=c)
     heatmap!(ax,global_lon,global_lat,shown;colormap=[:white,:royalblue],colorrange=(0,1),nan_color=:lightgray)
 end
-Colorbar(fig[2,:];vertical=false,colormap=[:white,:royalblue],limits=(0,1),label="Active fraction / binary presence")
+Colorbar(fig[1,4];colormap=[:white,:royalblue],limits=(0,1),label="Fraction")
 emit_figure(fig,"07_original_global_smoothing")
 # %% [markdown]
 # ## All 230 days as three animations
-# Reproduce the original three GIFs: event geometry, geometry beside `norm_flag=0`, and geometry beside `norm_flag=1`. Every animation contains all 230 calendar dates at two frames per second, matching the original 0.5-second delay. The geographic background marks values missing on every input day; it does not substitute the unrelated global ocean mask.
+# Reproduce the original three GIFs: event geometry, geometry beside `norm_flag=0`, and geometry beside `norm_flag=1`. Every animation contains all 230 calendar dates at two frames per second, matching the original 0.5-second delay. Red marks the daily footprint. Gray on the geographic background marks values missing on every input day; it does not substitute the unrelated global ocean mask.
 # GIFs are generated by Julia/CairoMakie and linked below. Set `MHW_TASMAN_RENDER_GIFS=1` to force regeneration when the three GIFs already exist. Standalone PNG/PDF snapshots are also saved above.
 # %%
 animations=joinpath(ROOT,"notebooks","animations"); mkpath(animations)

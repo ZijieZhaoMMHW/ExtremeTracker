@@ -9,8 +9,12 @@ mask=isfinite(a.mhw_ts) & a.mhw_ts>0;
 assert(all(audit(:,1)==audit(:,2)) && all(all(audit(:,3:6)==0)));
 fprintf('%d retained events over %d days\n',numel(tracks),size(mask,3));
 if show_plot
-    subplot(2,1,1); imagesc(b.lon_used,b.lat_used,mean(mask,3)'); axis xy; colorbar
-    xlabel('Longitude (degrees E)'); ylabel('Latitude'); title('Fraction of days active')
-    subplot(2,1,2); plot(audit(:,7)); xlabel('Day'); ylabel('Active tracks before duration filter')
+    ax=example_axes(1,2,1170,430,false,197);
+    axes(ax(1)); imagesc(b.lon_used,b.lat_used,mean(mask,3)'); axis xy;
+    example_scale(ax(1),'Fraction of days');
+    example_panel(gca,1,'MHW occurrence',90:20:170,-50:10:-30);
+    axes(ax(2)); plot(audit(:,7),'LineWidth',2); grid on
+    xlabel('Day'); ylabel('Tracks');
+    example_panel(gca,2,'Before duration filtering');
 end
 end

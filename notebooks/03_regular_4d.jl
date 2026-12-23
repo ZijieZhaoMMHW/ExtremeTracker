@@ -7,7 +7,7 @@ include(isfile("bootstrap.jl") ? "bootstrap.jl" : "notebooks/bootstrap.jl")
 # %% [markdown]
 # ## Longitude seams and depth/time diagonals
 # A and B differ by one step across the longitude seam, latitude, depth, and time, so they connect. C is two depth levels away from B and distant from A, so it remains separate.
-# In the three-dimensional view, z is a depth index, not depth in meters. Colors represent event labels, and point annotations show the local day.
+# The first panel projects all three cells onto the longitude and depth indices. The other panels show the two horizontal slices that join across the seam. Color identifies the event.
 # %%
 mask=falses(8,6,4,4)
 mask[1,3,1,1]=true # A
@@ -17,18 +17,19 @@ tracks,info=track_mhw_4d_lonlat(mask;min_duration=1)
 @test length(tracks)==2
 lab=labels(tracks,size(mask)); coords=findall(mask)
 println(info)
-fig=Figure(size=(1050,470))
-ax=Axis3(fig[1,1],title="Event membership",
-    xlabel="Longitude index",ylabel="Latitude index",zlabel="Depth index")
+fig=Figure(size=(1130,395))
+ax=Axis(fig[1,1],title="(a) All days",xlabel="Longitude index",ylabel="Depth index",
+    yreversed=true,xticks=1:8,yticks=1:4,limits=(0.5,8.5,0.5,4.5))
+gridlines!(ax)
 for event_id in 1:length(tracks)
     pts=filter(p->lab[p]==event_id,coords)
-    scatter!(ax,[p[1] for p in pts],[p[2] for p in pts],[p[3] for p in pts];
+    scatter!(ax,[p[1] for p in pts],[p[3] for p in pts];
         color=EVENT_COLORS[event_id+1],markersize=18,label="Event $event_id")
-    text!(ax,[Point3f(p[1],p[2],p[3]) for p in pts];text=["day $(p[4])" for p in pts],offset=(7,7),fontsize=13)
 end
 Legend(fig[2,1:3],ax;orientation=:horizontal)
-label_panel(fig[1,2],lab[:,:,1,1];title="Day 1 · depth 1",maxlabel=2)
-label_panel(fig[1,3],lab[:,:,2,2];title="Day 2 · depth 2",maxlabel=2)
+label_panel(fig[1,2],lab[:,:,1,1];title="(b) Day 1, layer 1",maxlabel=2)
+ax3=label_panel(fig[1,3],lab[:,:,2,2];title="(c) Day 2, layer 2",maxlabel=2)
+outside!(ax3,1,2,1)
 emit_figure(fig,"03_regular_4d_connections")
 # %% [markdown]
 # ## Synthetic MATLAB references: full event-field validation
@@ -46,8 +47,8 @@ counts=Int[]
     end
 end
 fig=Figure(size=(700,350))
-ax=Axis(fig[1,1],title="MATLAB-verified synthetic workloads",xlabel="Fixture index",ylabel="Events")
-barplot!(ax,1:length(counts),counts;color=:royalblue)
+ax=Axis(fig[1,1],title="Event count by test case",xlabel="Fixture index",ylabel="Events",xticks=eachindex(counts))
+barplot!(ax,1:length(counts),counts;color=:royalblue,strokecolor=:black,strokewidth=1.3)
 emit_figure(fig,"03_regular_4d_fixture_counts")
 # %% [markdown]
 # ## Mapping local time to global day labels

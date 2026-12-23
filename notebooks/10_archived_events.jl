@@ -20,15 +20,18 @@ end
 # The color gives the number of active horizontal cells at a given depth and time. Grid cells differ in area, so the two panels use independent count scales.
 # %%
 fig=Figure(size=(1150,380))
-for (k,(name,e)) in enumerate((("Regular grid · event 1154",regular_case),("LLC90 · event 18",llc_case)))
+for (k,(name,e)) in enumerate((("Regular grid, event 1154",regular_case),("LLC90, event 18",llc_case)))
     nz,nt=e.dims[end-1:end]; h=prod(e.dims[1:end-2])
     hist=zeros(Int,nt,nz)
     for i in e.cells
         hist[1+fld(i-1,h*nz),mod1(1+fld(i-1,h),nz)]+=1
     end
     @test vec(sum(hist;dims=2))==e.track.nvoxels
-    ax=Axis(fig[1,2k-1],title=name,xlabel="Archive day",ylabel="Depth index",yreversed=true)
-    hm=heatmap!(ax,e.first_day .+ (0:nt-1),e.first_depth .+ (0:nz-1),hist;colormap=:viridis)
+    days=e.first_day .+ (0:nt-1)
+    layers=e.first_depth .+ (0:nz-1)
+    ax=Axis(fig[1,2k-1],title=panel(k,name),xlabel="Archive day",ylabel="Depth index",
+        xticks=days[1:cld(nt,6):end],yticks=layers,yreversed=true)
+    hm=heatmap!(ax,days,layers,hist;colormap=:viridis)
     Colorbar(fig[1,2k],hm,label="Cells")
 end
 emit_figure(fig,"10_archived_depth_time")

@@ -7,8 +7,11 @@ tracks=track_mhw_4d_lonlat(mask,'MinDuration',1,'Verbose',false);
 assert(numel(tracks)==1);
 if show_plot
     [i,j,z,t]=ind2sub(size(mask),find(mask));
-    scatter3(i,j,z,125,t,'filled'); set(gca,'ZDir','reverse'); colorbar
+    ax=example_axes(1,1,820,550,true);
+    scatter3(i,j,z,170,t,'filled'); set(gca,'ZDir','reverse');
     xlabel('Longitude index'); ylabel('Latitude index'); zlabel('Depth index');
-    title('One cross-seam event colored by day');
+    xticks(1:8); yticks(3:4); zticks(1:2); grid on
+    bar=example_scale(ax,'Day'); bar.Ticks=1:2;
+    example_panel(gca,0,'One event across the longitude seam');
 end
 end

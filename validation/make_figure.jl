@@ -4,6 +4,8 @@ using MHWTracking, CairoMakie, MAT, Dates, Printf
 
 const PACKAGE_ROOT = normpath(joinpath(@__DIR__, ".."))
 include(joinpath(PACKAGE_ROOT, "examples", "tasman_data.jl"))
+include(joinpath(PACKAGE_ROOT, "notebooks", "plot_style.jl"))
+set_theme!(tracker_theme())
 include(joinpath(PACKAGE_ROOT, "notebooks", "tasman_visuals.jl"))
 
 data_dir = get(ENV, "MHW_TASMAN_DATA_DIR", joinpath(PACKAGE_ROOT, "data", "tasman_sea"))
@@ -15,12 +17,12 @@ result = measured.output
 geometry = polar_mesh(result[4], result[5])
 dates = Date(1982, 1, 1) .+ Day.(tasman.track.day .- 1)
 
-fig = Figure(size=(1020, 650), fontsize=18)
+fig = Figure(size=(1170, 625))
+rowsize!(fig.layout, 1, Relative(0.29))
 for (column, day) in enumerate((1, 115, 230))
     letter = ('a', 'b', 'c')[column]
-    ax = Axis(fig[1, column]; title="($letter) $(dates[day])",
-        xlabel="Longitude (°E)", ylabel="Latitude (°N)", aspect=DataAspect(),
-        xticks=80:25:180, yticks=-55:15:-25)
+    ax = Axis(fig[1, column]; title="($letter) "*Dates.format(dates[day],"d u yyyy"), aspect=DataAspect())
+    geographic!(ax,100:30:160,-50:10:-30;col=column)
     heatmap!(ax, tasman.lon, tasman.lat, tasman.anomaly[:, :, day];
         colormap=:balance, colorrange=(-5, 5), nan_color=:lightgray)
     contour!(ax, tasman.lon, tasman.lat, tasman_mask(tasman, day);
@@ -34,16 +36,12 @@ Colorbar(fig[1, 4]; colormap=:balance, limits=(-5, 5),
 for (column, time_index) in enumerate((1, 3, 5))
     letter = ('d', 'e', 'f')[column]
     ax, _ = polar_panel(fig[2, column], geometry, result[3][:, :, time_index, 1, 1];
-        title="($letter) Normalized t = $((time_index - 1) / 4)")
-    ax.xlabel = "x / maximum radius"
-    ax.ylabel = "y / maximum radius"
-    ax.xticks = -1:1:1
-    ax.yticks = -1:1:1
+        title="($letter) t = $((time_index - 1) / 4)")
+    outside!(ax,1,column,1)
 end
 Colorbar(fig[2, 4]; colormap=:thermal, limits=(0, 5),
     ticks=(0:2.5:5), label="SST anomaly (°C)")
-rowgap!(fig.layout, 22)
-colgap!(fig.layout, 15)
+tidy!(fig)
 
 destination = joinpath(PACKAGE_ROOT, "docs")
 mkpath(destination)

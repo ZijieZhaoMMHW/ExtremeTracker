@@ -9,10 +9,13 @@ a=load(fullfile(folder,'data_anom.mat'));
 [radius,daily,normalized,x,y]=spn(tr.tracks,c.lon_used,c.lat_used,a.data_anom,flag,1,100,'none');
 assert(isequaln(normalized(:,:,1),daily{1}(:,:,1)) && isequaln(normalized(:,:,5),daily{1}(:,:,end)));
 if show_plot
+    ax=example_axes(1,5,1360,335,true);
     for k=1:5
-        subplot(1,5,k); surf(x,y,normalized(:,:,k),'EdgeColor','none'); view(2);
-        axis equal tight; caxis([0 5]); title(sprintf('t = %.2f',(k-1)/4))
+        axes(ax(k)); surf(x,y,normalized(:,:,k),'EdgeColor','none'); view(2);
+        axis equal; axis([-1.03 1.03 -1.03 1.03]); grid off; caxis([0 5]); xticks(-1:1); yticks(-1:1); xlabel('x / R');
+        if k==1, ylabel('y / R'); else, yticklabels({}); end
+        example_panel(gca,k,sprintf('t = %.2f',(k-1)/4));
     end
-    colorbar; sgtitle(sprintf('SST anomaly (°C), radius %.1f km',radius));
+    example_scale(ax,'SST anomaly (°C)');
 end
 end

@@ -14,7 +14,7 @@ println("Layer centers in m ",round.(v.depth;digits=1))
 # ## Use the actual LLC center coordinates
 # A point represents a native grid center. We skip regridding, interpolation and area weighting. Two events can occupy a similar horizontal location while occupying different layers.
 # %%
-emit_figure(volume_overview(v,"North Atlantic  /  2–26 March 1995"),"16_llc_volumes")
+emit_figure(volume_overview(v),"16_llc_volumes")
 # %% [markdown]
 # ## Separate tile identity from event identity
 # The map sequence colors native tiles within a single recovered track. Each pair of bars counts occupied cells through the water column on the two tiles for one date.

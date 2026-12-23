@@ -10,23 +10,24 @@ x,y=a.ix,a.iy
 println("Input ",size(a.raw)," with a three-cell margin. Wet centers in the interior ",count(a.wet[x,y]))
 # %% [markdown]
 # ## Restore the original window
-# At 0.5° spacing, ±1.5° covers up to 49 grid centers. A dry point is missing, while an inactive wet point contributes zero. Compare only the interior to the result computed on the full grid. Spherical KNN uses the 49 nearest wet points available in this excerpt, including the target.
+# At 0.5° spacing, ±1.5° covers up to 49 grid centers. A dry point is missing, while an inactive wet point contributes zero. Compare only the interior to the result computed on the full grid. Gray marks unavailable or dry centers. Spherical KNN uses the 49 nearest wet points available in this excerpt, including the target.
 # %%
 box=convzz(a.raw,grid_nearby_index(a.lon,a.lat,1.5),a.wet)
 source=matread(joinpath(ROOT,"data","cases","atlantic.mat"))
 @test isequal(box[x,y],source["window_reference"][x,y])
 @test all(isnan,box[.!a.wet])
-fig=Figure(size=(1130,420))
-for (j,(title,field)) in enumerate(zip(["A   Input mask","B   Window fraction","C   KNN fraction"],[a.raw,box,a.near]))
+fig=Figure(size=(1180,387))
+for (j,(title,field)) in enumerate(zip(["(a) MHW mask","(b) 3° window","(c) 49 nearest neighbors"],[a.raw,box,a.near]))
     ax=Axis(fig[1,j];title,xlabel="Longitude (°E)",ylabel=j==1 ? "Latitude (°N)" : "")
-    heatmap!(ax,a.lon[x].-360,a.lat[y],field[x,y];colorrange=(0,1),colormap=:viridis,nan_color="#d9dee2")
+    geographic!(ax,-70:5:-55,30:5:45;col=j)
+    heatmap!(ax,a.lon[x].-360,a.lat[y],field[x,y];colorrange=(0,1),colormap=:viridis,nan_color=:gray75)
+    contour!(ax,a.lon[x].-360,a.lat[y],Float64.(a.wet[x,y]);levels=[0.5],linewidth=1.6,color=:black)
 end
 Colorbar(fig[1,4];colormap=:viridis,limits=(0,1),label="Active fraction")
-heading(fig,"Western North Atlantic  /  1 July 2015","Gray indicates dry or unavailable centers. The input is binary. Both smoothers average over wet neighbors.")
 emit_figure(fig,"13_atlantic_fractions")
 # %% [markdown]
 # ## Inspect one changed decision
-# Use the same inclusive 0.5 threshold for both smoothers. Pick the first changed center with the largest difference in fraction. Each dot below is an actual wet neighbor. A cross marks the target. All selections use the supplied crop.
+# Use the same inclusive 0.5 threshold for both smoothers. Pick the first changed center with the largest difference in fraction. Each dot below is an actual wet neighbor. Orange indicates active cells, blue indicates inactive cells and the black cross marks the target. All selections use the supplied crop.
 # %%
 changed=findall(a.changed[x,y])
 @test !isempty(changed)
@@ -37,15 +38,16 @@ fig=Figure(size=(960,450))
 for (j,(title,ids)) in enumerate([("Window",a.window[p]),("Spherical KNN",a.neighbors[p])])
     q=filter(i->a.wet[i],ids)
     pts=CartesianIndices(a.wet)[q]
-    ax=Axis(fig[1,j],title="$title   ·   $(Int(sum(a.raw[q]))) of $(length(q)) active",
+    ax=Axis(fig[1,j],title=panel(j,"$title ($(Int(sum(a.raw[q])))/$(length(q)) active)"),
         xlabel="Longitude (°E)",ylabel="Latitude (°N)",backgroundcolor=sea)
+    geographic!(ax,-78:2:-70,38:2:44;col=j)
+    gridlines!(ax)
     scatter!(ax,a.lon[getindex.(pts,1)].-360,a.lat[getindex.(pts,2)];
-        color=[a.raw[i]>0 ? "#d05d2f" : "#1e7792" for i in q],markersize=13)
-    scatter!(ax,[a.lon[p[1]]-360],[a.lat[p[2]]];marker=:xcross,markersize=24,color=:black)
+        color=[a.raw[i]>0 ? "#d05d2f" : "#1e7792" for i in q],markersize=17)
+    scatter!(ax,[a.lon[p[1]]-360],[a.lat[p[2]]];marker=:xcross,markersize=25,color=:black)
     xlims!(ax,a.lon[p[1]]-364.2,a.lon[p[1]]-355.8)
     ylims!(ax,a.lat[p[2]]-3.5,a.lat[p[2]]+3.5)
 end
-heading(fig,"One target, two sets of wet neighbors","Orange denotes active cells. Blue denotes inactive cells. The black cross is included in each calculation.")
 emit_figure(fig,"13_neighbor_decision")
 # %% [markdown]
 # ## Audit against MATLAB

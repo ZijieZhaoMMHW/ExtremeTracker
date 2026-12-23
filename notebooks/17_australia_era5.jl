@@ -12,44 +12,44 @@ dates=Date(1982,1,1) .+ Day.(a.track.day.-1)
 println("Day ",a.track.day[1]," of the full record is slice 1 here. Active cell-days ",count(a.mask))
 # %% [markdown]
 # ## Recover the footprint and locate the peak
-# Each pair of xloc and yloc indices identifies a tracked pixel. Rebuild the mask before using its cells to sample the air anomalies. The daily score sums anomaly times cell area inside the moving mask. UTC daily anomalies use the supplied 1982–2014 seasonal climatology. Area is in square kilometers.
+# Each pair of xloc and yloc indices identifies a tracked pixel. Rebuild the mask before using its cells to sample the air anomalies. The daily score sums anomaly times cell area inside the moving mask. UTC daily anomalies use the supplied 1982–2014 seasonal climatology. Area is in square kilometers. Orange marks the peak of the area-integrated anomaly in both panels.
 # %%
 @test event_partition(a.replay)==[findall(vec(a.mask))]
 area=[sum(a.area[a.mask[:,:,j]])/1e6 for j in eachindex(dates)]
 @test all(>(0),area)
 peak=a.peak
 @test dates[peak]==Date(2013,1,7)
-fig=Figure(size=(1010,370))
-for (j,(title,values,unit)) in enumerate([("A   Footprint",area,"Million km²"),
-                                        ("B   Area-integrated anomaly",a.score./1e6,"Million K km²")])
-    ax=Axis(fig[1,j];title,ylabel=unit,xticks=dayticks(dates),ygridvisible=true)
-    lines!(ax,eachindex(dates),values;color="#177978",linewidth=3)
-    scatter!(ax,eachindex(dates),values;color="#177978",markersize=8)
-    scatter!(ax,[peak],[values[peak]];color="#cd612d",markersize=16)
+fig=Figure(size=(1050,370))
+for (j,(title,values,unit)) in enumerate([("(a) Heatwave area",area,"Million km²"),
+                                        ("(b) Area-integrated anomaly",a.score./1e6,"Million K km²")])
+    ax=Axis(fig[1,j];title,ylabel=unit,xticks=dayticks(dates),xgridvisible=true,ygridvisible=true)
+    lines!(ax,eachindex(dates),values;color="#0072BD",linewidth=3)
+    scatter!(ax,eachindex(dates),values;color="#0072BD",markersize=10)
+    scatter!(ax,[peak],[values[peak]];color="#D95319",markersize=16)
 end
-heading(fig,"Australia  /  4–16 January 2013","Orange marks the day of maximum area-integrated anomaly in both panels. The temporal midpoint is 10 January.")
 emit_figure(fig,"17_australia_peak")
 # %% [markdown]
 # ## Compare the original field and the moving disk
 # The upper panels show the tracked outline in black. The lower panels use the same dates and color scale on a disk of radius 2R centered on the daily mean coordinates. R is the largest center-to-cell distance over the entire event. The dashed circle indicates R. The 223 km buffer supplies points for interpolation near the rim. Spatial extrapolation is disabled.
 # %%
 geometry=polar_mesh(a.x,a.y)
-fig=Figure(size=(1160,710))
+fig=Figure(size=(1170,700))
 for (col,j) in enumerate((1,peak,13))
-    ax=Axis(fig[1,col];title=shortday(dates[j]),xlabel="Longitude (°E)",ylabel=col==1 ? "Latitude (°N)" : "")
+    ax=Axis(fig[1,col];title=panel(col,Dates.format(dates[j],"d u yyyy")),xlabel="Longitude (°E)",ylabel=col==1 ? "Latitude (°N)" : "")
+    geographic!(ax,110:15:155,-50:10:-10;col)
     heatmap!(ax,a.lon,a.lat,a.anomaly[:,:,j];colormap=:balance,colorrange=(-10,10))
     contour!(ax,a.lon,a.lat,Float64.(a.mask[:,:,j]);levels=[0.5],linewidth=1.8,color=:black)
     xlims!(ax,100,165)
     ylims!(ax,-52,-8)
-    disk,_=polar_panel(fig[2,col],geometry,a.daily[:,:,j];title="Day $j   ·   2R",limits=(-10,10),colormap=:balance)
+    disk,_=polar_panel(fig[2,col],geometry,a.daily[:,:,j];title=panel(col+3,("Onset","Peak","End")[col]),limits=(-10,10),colormap=:balance)
+    outside!(disk,1,col,1)
     disk.xlabel="East / R"
     disk.ylabel=col==1 ? "North / R" : ""
-    disk.xticks=disk.yticks=([-1,-0.5,0,0.5,1],["−2","−1","0","1","2"])
+    disk.xticks=disk.yticks=([-1,0,1],["−2","0","2"])
     θ=range(0,2pi;length=181)
     lines!(disk,cos.(θ)./2,sin.(θ)./2;linestyle=:dash,color=ink)
 end
-Colorbar(fig[1:2,4];colormap=:balance,limits=(-10,10),label="2 m air temperature anomaly (K)")
-heading(fig,"From geographic coordinates to the event center","Same-day snapshots include the surrounding field. Gray lies outside the sampled disk. R = $(round(Int,a.r)) km.")
+Colorbar(fig[1:2,4];colormap=:balance,limits=(-10,10),label="2 m air anomaly (K)")
 emit_figure(fig,"17_australia_moving_disk")
 # %% [markdown]
 # ## Does normalized time 0.25 align with the peak?

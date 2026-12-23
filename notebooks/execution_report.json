@@ -4,118 +4,118 @@
     "code_cells": 5,
     "png_outputs": 2,
     "errors": 0,
-    "seconds": 27.4
+    "seconds": 67.46
   },
   {
     "notebook": "02_real_3d.ipynb",
     "code_cells": 7,
     "png_outputs": 3,
     "errors": 0,
-    "seconds": 45.42
+    "seconds": 87.18
   },
   {
     "notebook": "03_regular_4d.ipynb",
     "code_cells": 4,
     "png_outputs": 2,
     "errors": 0,
-    "seconds": 10.46
+    "seconds": 33.95
   },
   {
     "notebook": "04_llc_seams.ipynb",
     "code_cells": 6,
     "png_outputs": 3,
     "errors": 0,
-    "seconds": 7.76
+    "seconds": 40.82
   },
   {
     "notebook": "05_auxiliary_spn.ipynb",
     "code_cells": 5,
     "png_outputs": 3,
     "errors": 0,
-    "seconds": 16.55
+    "seconds": 57.41
   },
   {
     "notebook": "06_validation_performance.ipynb",
     "code_cells": 4,
     "png_outputs": 3,
     "errors": 0,
-    "seconds": 9.29
+    "seconds": 40.39
   },
   {
     "notebook": "07_tasman_sea_spn.ipynb",
     "code_cells": 9,
     "png_outputs": 5,
     "errors": 0,
-    "seconds": 220.64
+    "seconds": 180.01
   },
   {
     "notebook": "08_direct_motion.ipynb",
     "code_cells": 3,
     "png_outputs": 1,
     "errors": 0,
-    "seconds": 26.41
+    "seconds": 46.23
   },
   {
     "notebook": "09_knn_smoothing.ipynb",
     "code_cells": 3,
     "png_outputs": 1,
     "errors": 0,
-    "seconds": 7.13
+    "seconds": 40.55
   },
   {
     "notebook": "10_archived_events.ipynb",
     "code_cells": 3,
     "png_outputs": 1,
     "errors": 0,
-    "seconds": 13.43
+    "seconds": 35.56
   },
   {
     "notebook": "11_corner_contacts.ipynb",
     "code_cells": 2,
     "png_outputs": 1,
     "errors": 0,
-    "seconds": 1.41
+    "seconds": 34.31
   },
   {
     "notebook": "12_spn_dateline.ipynb",
     "code_cells": 2,
     "png_outputs": 1,
     "errors": 0,
-    "seconds": 11.36
+    "seconds": 45.85
   },
   {
     "notebook": "13_atlantic_neighbors.ipynb",
     "code_cells": 4,
     "png_outputs": 2,
     "errors": 0,
-    "seconds": 25.03
+    "seconds": 40.81
   },
   {
     "notebook": "14_pacific_tracks.ipynb",
     "code_cells": 5,
     "png_outputs": 2,
     "errors": 0,
-    "seconds": 31.5
+    "seconds": 36.7
   },
   {
     "notebook": "15_dateline_tracks.ipynb",
     "code_cells": 5,
     "png_outputs": 2,
     "errors": 0,
-    "seconds": 35.92
+    "seconds": 31.36
   },
   {
     "notebook": "16_llc_tracks.ipynb",
     "code_cells": 6,
     "png_outputs": 2,
     "errors": 0,
-    "seconds": 30.94
+    "seconds": 55.39
   },
   {
     "notebook": "17_australia_era5.ipynb",
     "code_cells": 4,
     "png_outputs": 2,
     "errors": 0,
-    "seconds": 32.09
+    "seconds": 38.01
   }
 ]

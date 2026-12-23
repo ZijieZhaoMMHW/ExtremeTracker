@@ -37,20 +37,24 @@ println("Tracks: ",length(tracks)," | seconds: ",measurement.time,
 # %%
 frequency=dropdims(sum(mask;dims=3);dims=3)./size(mask,3)
 daily=[count(@view mask[:,:,day]) for day in axes(mask,3)]
-fig=Figure(size=(1100,450))
-ax=Axis(fig[1,1],title="MHW occurrence fraction",xlabel="Longitude (deg E)",ylabel="Latitude (deg N)")
+fig=Figure(size=(1150,355))
+ax=Axis(fig[1,1],title="(a) MHW occurrence")
+geographic!(ax,90:20:170,-50:10:-30)
 hm=heatmap!(ax,lon,lat,frequency;colormap=:viridis,colorrange=(0,maximum(frequency)))
-Colorbar(fig[1,2],hm,label="Fraction of 731 days")
-ax2=Axis(fig[1,3],title="Daily active input cells",xlabel="Day index",ylabel="Grid cells")
-lines!(ax2,1:length(daily),daily,color=:royalblue,linewidth=2)
+Colorbar(fig[1,2],hm,label="Fraction of days")
+ax2=Axis(fig[1,3],title="(b) Daily coverage",xlabel="Day index",ylabel="Grid cells")
+gridlines!(ax2)
+lines!(ax2,1:length(daily),daily,color=:royalblue,linewidth=2.8)
 emit_figure(fig,"02_real_occurrence")
 # %%
 duration=length.(getproperty.(tracks,:day))
 coverage=[sum(length,t.xloc) for t in tracks]
 fig=Figure(size=(1050,410))
-ax=Axis(fig[1,1],title="Retained event durations",xlabel="Occupied days",ylabel="Events",yscale=log10)
+ax=Axis(fig[1,1],title="(a) Event duration",xlabel="Occupied days",ylabel="Events",yscale=log10)
+gridlines!(ax)
 hist!(ax,duration;bins=collect(4.5:1:maximum(duration)+0.5),color=:royalblue)
-ax2=Axis(fig[1,2],title="Event duration and cell-days",xlabel="Occupied days",ylabel="Cell-days",yscale=log10)
+ax2=Axis(fig[1,2],title="(b) Cumulative coverage",xlabel="Occupied days",ylabel="Cell-days",yscale=log10)
+gridlines!(ax2)
 scatter!(ax2,duration,coverage;markersize=5,color=(:darkorange,0.4))
 emit_figure(fig,"02_real_event_statistics")
 # %% [markdown]
@@ -66,13 +70,14 @@ println("Event #",event_id," | days ",first(event.day),"–",last(event.day),
 chosen=unique(round.(Int,range(1,length(event.day);length=4)))
 fig=Figure(size=(1150,750))
 for (p,j) in enumerate(chosen)
-    ax=Axis(fig[cld(p,2),mod1(p,2)],title="Event #$event_id · day $(event.day[j])",
-        xlabel="Longitude (deg E)",ylabel="Latitude (deg N)")
+    ax=Axis(fig[cld(p,2),mod1(p,2)],title=panel(p,"Day $(event.day[j])"))
+    geographic!(ax,90:20:170,-50:10:-30;row=cld(p,2),col=mod1(p,2),nrows=2)
     heatmap!(ax,lon,lat,Float32.(mask[:,:,event.day[j]]);colormap=[:white,:lightgray],colorrange=(0,1))
     scatter!(ax,lon[Int.(event.xloc[j])],lat[Int.(event.yloc[j])];color=:crimson,markersize=3)
 end
-ax=Axis(fig[3,1:2],title="Selected event daily size",xlabel="Day index",ylabel="Grid cells")
-lines!(ax,event.day,length.(event.xloc);color=:crimson,linewidth=2)
+ax=Axis(fig[3,1:2],title="(e) Size of event $event_id",xlabel="Day index",ylabel="Grid cells")
+gridlines!(ax)
+lines!(ax,event.day,length.(event.xloc);color=:crimson,linewidth=2.8)
 scatter!(ax,event.day,length.(event.xloc);color=:crimson,markersize=6)
 emit_figure(fig,"02_real_event_evolution")
 # %% [markdown]

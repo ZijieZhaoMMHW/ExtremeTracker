@@ -1,6 +1,14 @@
 # Paired examples
 
-From the repository root run `julia --project=. examples/example_connected.jl`. In MATLAB run `setup_extremetracker` once, then `example_connected`. Open a new figure between MATLAB examples. Their optional display argument accepts false for headless runs.
+From the repository root run `julia --project=. examples/example_connected.jl`. In MATLAB run `setup_extremetracker` once, then `example_connected`. Each example opens its own figure. Set the final display argument to `false` to run just the calculations.
+
+To export a figure without opening the MATLAB desktop or any figure windows on macOS or Linux, run this command from the project root.
+
+```sh
+matlab -nodisplay -batch "setup_extremetracker; set(groot,'DefaultFigureVisible','off'); example_pacific(true); print(gcf,'pacific.png','-dpng','-r200')"
+```
+
+The [panel settings](private/example_panel.m) use MATLAB's default font and apply only to the example axes.
 
 | Task | Julia script | MATLAB script | What to inspect |
 |---|---|---|---|

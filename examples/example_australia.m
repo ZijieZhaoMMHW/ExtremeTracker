@@ -16,16 +16,23 @@ assert(isequaln(stages,daily{1}(:,:,1:3:end)));
 fprintf('Peak day %d of %d, R = %.3f km\n',peak,n,r);
 out=struct('peak',peak,'score',score,'r',r,'daily',daily{1},'stages',stages,'x',x,'y',y,'replay',replay);
 if show_plot
-    figure('Color','w','Position',[80 120 1080 640]);
-    days=[1 peak n];
+    ax=example_axes(2,3,1160,775,true);
+    colormap(interp1([-10 0 10],[.09 .22 .47;1 1 1;.65 .06 .09],linspace(-10,10,257)));
+    days=[1 peak n]; stages={'Onset','Peak','End'};
     for k=1:3
-        j=days(k); subplot(2,3,k);
+        j=days(k); axes(ax(1,k));
         imagesc(s.lon_used,s.lat_used,s.data_anom(:,:,j)'); axis xy; caxis([-10 10]); hold on
-        contour(s.lon_used,s.lat_used,double(mask(:,:,j))',[.5 .5],'k','LineWidth',1.3);
-        xlim([100 165]); ylim([-52 -8]); xlabel('Longitude (degrees east)'); ylabel('Latitude');
-        title(datestr(datenum(1982,1,1)+tr.day(j)-1,'dd mmm yyyy'));
-        subplot(2,3,k+3); pcolor(2*x,2*y,daily{1}(:,:,j)); shading flat; axis equal tight
-        caxis([-10 10]); xlabel('East / R'); ylabel('North / R'); title('2 m air anomaly (K)'); colorbar
+        contour(s.lon_used,s.lat_used,double(mask(:,:,j))',[.5 .5],'k','LineWidth',1.5);
+        xlim([100 165]); ylim([-52 -8]);
+        day=datestr(datenum(1982,1,1)+tr.day(j)-1,'dd mmm yyyy');
+        example_panel(gca,k,day,110:15:155,-50:10:-10,false,k>1);
+        axes(ax(2,k)); pcolor(2*x,2*y,daily{1}(:,:,j)); shading flat; axis equal; axis([-2.05 2.05 -2.05 2.05]);
+        hold on; theta=linspace(0,2*pi,180);
+        plot(cos(theta),sin(theta),'k--','LineWidth',1.1);
+        caxis([-10 10]); xlabel('East / R'); xticks(-2:2:2); yticks(-2:2:2);
+        if k==1, ylabel('North / R'); else, yticklabels({}); end
+        example_panel(gca,k+3,stages{k});
     end
+    example_scale(ax,'2 m air anomaly (K)');
 end
 end

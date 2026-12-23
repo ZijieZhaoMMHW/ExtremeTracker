@@ -28,15 +28,19 @@ for k=1:numel(overlap), assert(numel(unique(byPath(byDay==k)))==1); end
 fprintf('Overlap %d, axial %d, direct %d, unfiltered %d\n',numel(overlap),numel(axial),numel(direct),numel(allPaths));
 out=struct('overlap',overlap,'audit',audit,'axial',axial,'direct',direct,'byDay',byDay,'byPath',byPath);
 if show_plot
-    figure('Color','w','Position',[80 120 1130 630]);
-    views={byDay,byPath}; names={'Daily overlap','26 neighbors'}; days=[1 31 61];
+    ax=example_axes(2,3,1180,625);
+    views={byDay,byPath}; names={'Overlap','Direct'}; days=[1 40 61];
+    % Use the same 19 event colors as the corresponding Julia notebook.
+    colors=[20 117 110;208 96 50;57 91 154;191 69 116;113 86 159;188 137 27;...
+        95 133 52;0 154 179;128 53 53;9 104 154;238 147 69;41 125 96;...
+        155 114 189;206 71 99;131 174 71;65 56 136;0 134 148;171 106 54;99 121 151]/255;
     for j=1:2
         for k=1:3
-            ax=subplot(2,3,3*(j-1)+k);
+            axes(ax(j,k));
             imagesc(s.lon-360,s.lat,views{j}(2:end-1,:,days(k))'); axis xy;
-            n=double(max(views{j}(:))); colormap(ax,[1 1 1;lines(n)]); caxis([-.5 n+.5]);
-            title([names{j} '   ' datestr(datenum(s.start,'yyyy-mm-dd')+days(k)-1,'dd mmm')]);
-            xlabel('Longitude (degrees east)'); ylabel('Latitude (degrees north)');
+            n=double(max(views{j}(:))); colormap(gca,[1 1 1;colors(1:n,:)]); caxis([-.5 n+.5]);
+            day=datestr(datenum(s.start,'yyyy-mm-dd')+days(k)-1,'dd mmm');
+            example_panel(gca,3*(j-1)+k,[names{j} ', ' day],-130:15:-85,-15:5:15,j==1,k>1);
         end
     end
 end

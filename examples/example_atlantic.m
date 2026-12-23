@@ -15,13 +15,15 @@ changed=(box>=0.5)~=(near>=0.5);
 fprintf('Wet interior cells %d, threshold decisions changed %d\n',nnz(wet(ix,iy)),nnz(changed(ix,iy)));
 out=struct('box',box,'near',near,'neighbors',{neighbors},'changed',changed);
 if show_plot
-    values={a,box,near}; names={'Presence','3-degree window','49 nearest wet centers'};
-    figure('Color','w','Position',[80 120 1140 360]);
+    values={a,box,near}; names={'MHW mask','3° window','49 nearest neighbors'};
+    ax=example_axes(1,3,1240,405,true);
     for j=1:3
-        subplot(1,3,j); z=values{j}(ix,iy)';
+        axes(ax(j)); z=values{j}(ix,iy)';
         imagesc(s.lon(ix)-360,s.lat(iy),z,'AlphaData',isfinite(z));
-        axis xy; caxis([0 1]); colorbar; set(gca,'Color',[.82 .83 .85]);
-        title(names{j}); xlabel('Longitude (degrees east)'); ylabel('Latitude (degrees north)');
+        axis xy; caxis([0 1]); set(gca,'Color',[.78 .78 .78]); hold on
+        contour(s.lon(ix)-360,s.lat(iy),double(wet(ix,iy))',[.5 .5],'k','LineWidth',1.1);
+        example_panel(gca,j,names{j},-70:5:-55,30:5:45,false,j>1);
     end
+    example_scale(ax,'Active fraction');
 end
 end

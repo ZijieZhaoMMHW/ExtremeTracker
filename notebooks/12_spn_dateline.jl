@@ -17,10 +17,11 @@ println("Lifetime radius in km ",only(r)," • sampling radius ",1.2*only(r))
 # Both rows sample the same disk. The lower row uses an extra 225 km of source points. The gray background marks locations without a finite interpolated sample. No spatial extrapolation is used.
 # %%
 plain=spn(tracks,lon,lat,f["data"],1;radius_factor=1.2,res=27)
-fig=Figure(size=(1000,650))
+fig=Figure(size=(1000,720))
 for (j,resampled) in enumerate((plain[3],n)), (k,t) in enumerate((1,3,5))
     a=resampled[:,:,t,1,1]; ok=isfinite.(a)
-    ax=Axis(fig[j,k],title="$(j==1 ? 0 : 225) km buffer · t = $((t-1)/4)",aspect=DataAspect(),backgroundcolor=:gray90,xlabel="x / disk radius",ylabel="y / disk radius")
+    ax=Axis(fig[j,k],title=panel(3(j-1)+k,"$(j==1 ? 0 : 225) km, t = $((t-1)/4)"),aspect=DataAspect())
+    disk_axes!(ax;row=j,col=k,nrows=2)
     scatter!(ax,x[ok],y[ok];color=a[ok],colormap=:balance,colorrange=(-1,1),markersize=6)
     xlims!(ax,-1.05,1.05); ylims!(ax,-1.05,1.05)
 end

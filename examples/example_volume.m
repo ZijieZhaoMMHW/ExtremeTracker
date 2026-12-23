@@ -30,13 +30,20 @@ fprintf('%s, %d cells through time, %d components before joining, %d after\n',..
     grid,numel(idx),before,numel(tracks));
 out=struct('tracks',tracks,'info',info,'predicted',predicted);
 if show_plot
-    x=s.lon(:); if strcmp(grid,'dateline'), x=mod(x,360); end
+    x=s.lon(:); periodic=strcmp(grid,'dateline');
+    if periodic, x=mod(x,360); end
     [~,z,t]=ind2sub([prod(dims(1:end-2)) dims(end-1:end)],idx);
-    figure('Color','w','Position',[80 120 1100 430]);
-    subplot(1,2,1); scatter(x,s.lat(:),12,predicted,'filled');
-    xlabel('Longitude (degrees east)'); ylabel('Latitude (degrees north)'); title('Occupied centers');
-    subplot(1,2,2); scatter(t,s.depth(z),14,predicted,'filled'); set(gca,'YDir','reverse');
-    xlabel(['Day from ' s.start ' (day 1)']); ylabel('Depth (m)'); title('Occupied layers by event');
+    ax=example_axes(1,2,1120,465,false,100);
+    axes(ax(1)); scatter(x,s.lat(:),35,predicted,'filled'); caxis([.5 numel(tracks)+.5]);
+    if periodic
+        xline(180,'k--','LineWidth',1.4);
+        example_panel(gca,1,'Event footprints',171:3:183,-74:3:-59);
+    else
+        example_panel(gca,1,'Event footprints',-38:3:-26,26:3:41);
+    end
+    axes(ax(2)); scatter(t,s.depth(z),35,predicted,'filled'); set(gca,'YDir','reverse');
+    xlabel(['Day 1 = ' s.start]); ylabel('Depth (m)'); set(gca,'XGrid','on','YGrid','on');
+    example_panel(gca,2,'Vertical extent');
     colormap(lines(numel(tracks))); caxis([.5 numel(tracks)+.5]);
 end
 end

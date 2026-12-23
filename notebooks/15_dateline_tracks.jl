@@ -14,7 +14,7 @@ println(v.dims," from ",first(case_dates(v))," to ",last(case_dates(v)))
 # In storage the first column sits at 179.75°W and the last at 179.75°E. For a continuous display, convert the former to 180.25°E. The dashed line marks 180°. At right, depth is measured at the actual level centers.
 # %%
 @test all(i->v.lon[i]==-179.75+0.5*(v.cells[i][1]-1),eachindex(v.idx))
-emit_figure(volume_overview(v,"Southern Ocean  /  17 July – 4 August 1995"),"15_dateline_volumes")
+emit_figure(volume_overview(v),"15_dateline_volumes")
 # %% [markdown]
 # ## Look above and below the surface
 # Select the most populated event in this small example. Collapse repeated horizontal locations in the maps, then restore the depth dimension for the daily counts. The color changes at the storage boundary, even when both sides belong to the same event.

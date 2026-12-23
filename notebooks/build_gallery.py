@@ -25,10 +25,12 @@ topics = [
 ]
 cards = []
 for stem, title, description in topics:
-    images = sorted((directory / "figures").glob(stem[:2] + "_*.png"))
+    source = (directory / (stem + ".jl")).read_text()
+    images = sorted((directory / "figures").glob(stem[:2] + "_*.png"),
+                    key=lambda p: source.find(p.stem))
     figures = "".join(
         f'<figure><a href="figures/{escape(p.name)}"><img loading="lazy" src="figures/{escape(p.name)}" alt="{escape(p.stem)}"></a>'
-        f'<figcaption>{escape(p.stem)} · <a href="figures/{escape(p.with_suffix(".pdf").name)}">PDF</a></figcaption></figure>'
+        f'<figcaption><a href="figures/{escape(p.name)}">PNG</a> · <a href="figures/{escape(p.with_suffix(".pdf").name)}">PDF</a></figcaption></figure>'
         for p in images)
     animations = sorted((directory / "animations").glob(stem[:2] + "_*.gif"))
     animation_links = "".join(f'<a href="animations/{escape(p.name)}">{escape(p.stem)} · GIF</a>' for p in animations)
@@ -40,7 +42,7 @@ page = '''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewp
 *{box-sizing:border-box}body{margin:0;background:#f3f6f9;color:#162635;font-family:system-ui,-apple-system,sans-serif;line-height:1.65}
 header{background:#102e45;color:white;padding:48px max(24px,calc((100vw - 1250px)/2)) 36px}header p{max-width:850px;color:#cddfe9}
 h1{font-size:34px;letter-spacing:-.5px;margin:4px 0}main{max-width:1300px;margin:auto;padding:28px 24px}section{background:white;margin-bottom:28px;padding:24px;border:1px solid #dde5eb;border-radius:14px}
-.topic{display:flex;align-items:center;gap:14px}.topic span{background:#e4f3f2;color:#066f71;font-size:22px;font-weight:700;padding:8px 14px;border-radius:8px}h2{margin:0;font-size:24px}nav{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}a{color:#056977}nav a{background:#edf6f6;padding:8px 16px;text-decoration:none;border-radius:7px}.figures{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:18px}figure{margin:0;border:1px solid #e4e9ed;border-radius:8px;overflow:hidden}img{width:100%;display:block;background:white}figcaption{font-size:12px;padding:9px 12px;background:#f8fafb;color:#52616d}footer{padding:10px 0 30px;color:#52616d;font-size:14px}.tag{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#8bd3ce}
+.topic{display:flex;align-items:center;gap:14px}.topic span{background:#e4f3f2;color:#066f71;font-size:22px;font-weight:700;padding:8px 14px;border-radius:8px}h2{margin:0;font-size:24px}nav{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}a{color:#056977}nav a{background:#edf6f6;padding:8px 16px;text-decoration:none;border-radius:7px}.figures{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}figure{margin:0}img{width:100%;max-width:1120px;margin:auto;display:block;background:white}figcaption{font-size:16px;text-align:center;margin:2px auto 10px}footer{padding:10px 0 30px;color:#52616d;font-size:14px}.tag{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#8bd3ce}
 </style><header><div class="tag">Julia · MATLAB validation · ocean events</div><h1>MHWTracking · Notebooks & Figures</h1><p>Start with five compact cases from ECCO and ERA5. The collection also includes the Tasman Sea event, algorithm demonstrations and MATLAB comparisons.</p><nav><a href="explorer.html">Explore daily tracks ↗</a></nav></header><main>'''
 
 page += "".join(cards)

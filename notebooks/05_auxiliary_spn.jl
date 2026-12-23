@@ -15,11 +15,17 @@ smoothed=convzz(aux["data"],near,aux["ocean"])
 @test all(near[k]==vecmat(aux["near"][k]) for k in eachindex(near))
 @test float_match(smoothed,aux["smooth"])
 println("Longitude coordinates: ",vec(aux["lon_aux"]))
-fig=Figure(size=(1050,380))
-for (c,(name,field)) in enumerate([("Input field",aux["data"]),("Ocean center mask",aux["ocean"]),("convzz nanmean",smoothed)])
-    ax=Axis(fig[1,c],title=name,xlabel="Longitude index",ylabel="Latitude index",aspect=DataAspect())
+fig=Figure(size=(1070,370))
+for (c,(name,field)) in enumerate([("Input field",aux["data"]),("Ocean mask",aux["ocean"]),("Local mean",smoothed)])
+    ax=Axis(fig[1,c],title=panel(c,name),xlabel="Longitude index",ylabel="Latitude index",
+        xticks=axes(field,1),yticks=axes(field,2))
+    outside!(ax,1,c,1)
     hm=heatmap!(ax,field;colormap=:viridis,nan_color=:lightgray)
-    Colorbar(fig[2,c],hm;vertical=false,label="Value")
+    if c==2
+        Colorbar(fig[2,c],hm;vertical=false,ticks=([0,1],["Land","Ocean"]))
+    else
+        Colorbar(fig[2,c],hm;vertical=false,ticks=c==1 ? (4:4:16) : (8:2:16))
+    end
 end
 emit_figure(fig,"05_smoothing")
 # %% [markdown]
@@ -62,32 +68,38 @@ days=event_tracks[event_id].day
 selected=unique(round.(Int,range(1,length(days);length=3)))
 finite_values=vcat([vec(snapshots[event_id][isfinite.(snapshots[event_id])]) for (_,snapshots,_,_,_) in results]...)
 limits=extrema(finite_values)
-fig=Figure(size=(1150,700))
+fig=Figure(size=(1100,775))
 for flag in 0:1, (c,j) in enumerate(selected)
     field=results[flag+1][2][event_id][:,:,j]; finite=isfinite.(field)
-    ax=Axis(fig[flag+1,c],title="norm_flag=$flag · day $(days[j])",xlabel="x / event radius",ylabel="y / event radius",aspect=DataAspect(),backgroundcolor=:lightgray)
+    ax=Axis(fig[flag+1,c],title=panel(3flag+c,"Day $(days[j])"),aspect=DataAspect())
+    disk_axes!(ax;row=flag+1,col=c,nrows=2)
+    ax.ylabel=flag==0 ? "Event only   y / R" : "Full field   y / R"
+    ax.backgroundcolor=:lightgray
     scatter!(ax,xunit[finite],yunit[finite];color=field[finite],colormap=:viridis,colorrange=limits,markersize=3)
     xlims!(ax,-1.03,1.03); ylims!(ax,-1.03,1.03)
 end
-Colorbar(fig[:,4];colormap=:viridis,limits,label="Input field value")
-Label(fig[0,:],@sprintf("Real event %d · maximum radius %.1f km",event_id,radius[event_id]),fontsize=21)
+Colorbar(fig[:,4];colormap=:viridis,limits,label="Field value")
 emit_figure(fig,"05_spn_spatial")
 # %% [markdown]
 # ## Five normalized times and MATLAB residuals
 # The top row shows Julia norm_flag=0 values; the bottom shows finite Julia − MATLAB residuals. NaN masks are checked separately and exactly, so missing-value discrepancies cannot be hidden in the residual plot.
 # %%
 reference=reshape(references[1]["normalized"],size(normalized))
-fig=Figure(size=(1300,550))
+fig=Figure(size=(1350,614))
 for j in 1:5
     actual=normalized[:,:,j,event_id,1]; expected=reference[:,:,j,event_id,1]
     finite=isfinite.(actual); both=finite.&isfinite.(expected)
-    ax=Axis(fig[1,j],title="Normalized t=$((j-1)/4)",xlabel="x / radius",ylabel="y / radius",aspect=DataAspect(),backgroundcolor=:lightgray)
+    ax=Axis(fig[1,j],title=panel(j,"t = $((j-1)/4)"),aspect=DataAspect())
+    disk_axes!(ax;row=1,col=j,nrows=2)
+    ax.backgroundcolor=:lightgray
     scatter!(ax,xunit[finite],yunit[finite];color=actual[finite],colormap=:viridis,colorrange=limits,markersize=2.5)
-    ax2=Axis(fig[2,j],title="Julia − MATLAB",xlabel="x / radius",ylabel="y / radius",aspect=DataAspect(),backgroundcolor=:lightgray)
+    ax2=Axis(fig[2,j],title=panel(j+5,"Residual"),aspect=DataAspect())
+    disk_axes!(ax2;row=2,col=j,nrows=2)
+    ax2.backgroundcolor=:lightgray
     scatter!(ax2,xunit[both],yunit[both];color=actual[both].-expected[both],colormap=:balance,colorrange=(-1e-14,1e-14),markersize=2.5)
     xlims!(ax,-1.03,1.03); ylims!(ax,-1.03,1.03)
     xlims!(ax2,-1.03,1.03); ylims!(ax2,-1.03,1.03)
 end
-Colorbar(fig[1,6];colormap=:viridis,limits,label="Input field value")
-Colorbar(fig[2,6];colormap=:balance,limits=(-1e-14,1e-14),label="Residual")
+Colorbar(fig[1,6];colormap=:viridis,limits,label="Field value")
+Colorbar(fig[2,6];colormap=:balance,limits=(-1e-14,1e-14),ticks=([-1e-14,0,1e-14],["−1","0","1"]),label="Residual (10⁻¹⁴)")
 emit_figure(fig,"05_spn_normalized_and_residual")

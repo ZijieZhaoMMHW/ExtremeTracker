@@ -24,6 +24,10 @@ Start with the [five real-data walkthroughs](../docs/field_cases.md) below. Open
 | [16 · Subsurface North Atlantic](16_llc_tracks.ipynb) | Recover four native LLC events and trace a contact between tiles 3 and 11. | [Included data](../data/cases) |
 | [17 · Australian heatwave](17_australia_era5.ipynb) | Replay 13 days of ERA5 air temperature and sample a moving disk out to 2R. | [Included data](../data/cases) |
 
+## Figure settings
+
+[The shared Makie theme](plot_style.jl) controls label sizes, frame widths, inward ticks and panel spacing. The maps label longitude and latitude in degrees on the outer axes. Coordinates on a normalized disk are relative to the radius defined in that example. For a larger view, open a PNG from the gallery or use its PDF link.
+
 ## Reproduce
 
 Use Julia 1.12 for the pinned notebook environment. From the repository root run the following commands. Skip the download when using `MHW_TASMAN_DATA_DIR` or working only with the other examples.

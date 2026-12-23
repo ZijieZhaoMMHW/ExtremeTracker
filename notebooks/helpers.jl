@@ -1,6 +1,7 @@
 """Save publication/export files and show the actual figure in the notebook."""
 function emit_figure(fig, name)
-    save(joinpath(FIGURES, name * ".png"), fig; px_per_unit=1.5)
+    tidy!(fig)
+    save(joinpath(FIGURES, name * ".png"), fig; px_per_unit=2)
     save(joinpath(FIGURES, name * ".pdf"), fig)
     display(fig)
     nothing
