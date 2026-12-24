@@ -28,20 +28,6 @@
     "seconds": 35.92
   },
   {
-    "notebook": "05_auxiliary_spn.ipynb",
-    "code_cells": 6,
-    "png_outputs": 3,
-    "errors": 0,
-    "seconds": 106.02
-  },
-  {
-    "notebook": "06_validation_performance.ipynb",
-    "code_cells": 7,
-    "png_outputs": 4,
-    "errors": 0,
-    "seconds": 53.29
-  },
-  {
     "notebook": "07_tasman_sea_spn.ipynb",
     "code_cells": 10,
     "png_outputs": 5,

@@ -8,13 +8,13 @@
 
 ![Pacific heatwave footprints in May and June 1997. The top row uses daily overlap and the lower row uses connected components.](figures/14_pacific_identities.png)
 
-Look at **9 June** in the middle column. Daily overlap preserves several track identities after patches meet. Following connected paths through space and time puts those patches in one event. Both methods retain the same **199,070 cell-days**. [Trace the 19 tracks into six groups](14_pacific.md) or [check the daily cell counts](06_audit.md).
+Look at **9 June** in the middle column. Daily overlap preserves several track identities after patches meet. Following connected paths through space and time puts those patches in one event. Both methods retain the same **199,070 cell-days**. [Trace the 19 tracks into six groups and check the daily cell counts](14_pacific.md).
 
 ## Real events and observations
 
 Each MATLAB section corresponds to one Julia code cell. Both versions use the same English explanations, inputs, figure sequence and checks. Start with a data file or a small constructed mask, call the functions directly and plot the results. The diagrams use the same colors and panel order. Fonts, tick marks, local timings and floating-point residuals can differ.
 
-All 17 examples are readable on GitHub. The repository includes everything needed for 16 of them. Only **07** requires a [separate data download](07_tasman.md). Examples 02 and 07 also support optional checks against [large reference files](../../docs/validation_report.md).
+All 15 examples are readable on GitHub. The repository includes everything needed for 14 of them. Only **07** requires a [separate data download](07_tasman.md). Examples 02 and 07 also support optional checks against [large reference files](../../docs/validation_report.md).
 
 | MATLAB walkthrough | What to try | MATLAB code | Julia |
 |---|---|---|---|
@@ -32,7 +32,6 @@ All 17 examples are readable on GitHub. The repository includes everything neede
 | [01 · Splits and mergers](01_overlap.md) | Follow two identities through a merger | [walk_01_overlap.m](code/walk_01_overlap.m) | [Notebook](../../notebooks/01_tracking_concepts.ipynb) |
 | [02 · 731 days of surface heatwaves](02_surface.md) | Build a finite-positive mask and reproduce 4,277 tracks | [walk_02_surface.m](code/walk_02_surface.m) | [Notebook](../../notebooks/02_real_3d.ipynb) |
 | [08 · Motion across 0°](08_motion.md) | Compare overlap, 6 neighbors and 26 neighbors | [walk_08_motion.m](code/walk_08_motion.m) | [Notebook](../../notebooks/08_direct_motion.ipynb) |
-| [06 · Daily ownership and duration](06_audit.md) | Account for all 61 discarded cell-days | [walk_06_audit.m](code/walk_06_audit.m) | [Notebook](../../notebooks/06_validation_performance.ipynb) |
 | [03 · 4-D longitude crossing](03_lonlat.md) | Change longitude, latitude, depth and day in one step | [walk_03_lonlat.m](code/walk_03_lonlat.m) | [Notebook](../../notebooks/03_regular_4d.ipynb) |
 | [04 · A single LLC90 seam](04_llc.md) | Decode a pair of native horizontal indices | [walk_04_llc.m](code/walk_04_llc.m) | [Notebook](../../notebooks/04_llc_seams.ipynb) |
 | [11 · LLC90 corner contacts](11_contacts.md) | Separate edge contacts from vertex-only pairs | [walk_11_contacts.m](code/walk_11_contacts.m) | [Notebook](../../notebooks/11_corner_contacts.ipynb) |
@@ -43,7 +42,6 @@ All 17 examples are readable on GitHub. The repository includes everything neede
 | MATLAB walkthrough | What to try | MATLAB code | Julia |
 |---|---|---|---|
 | [09 · Spherical KNN](09_smoothing.md) | Inspect the nearest wet centers at 75°N | [walk_09_smoothing.m](code/walk_09_smoothing.m) | [Notebook](../../notebooks/09_knn_smoothing.ipynb) |
-| [05 · Event boundaries in SPN](05_normalization.md) | Compare event-only and surrounding fields | [walk_05_normalization.m](code/walk_05_normalization.m) | [Notebook](../../notebooks/05_auxiliary_spn.ipynb) |
 | [12 · SPN interpolation buffer](12_buffer.md) | Change the source region while holding the radius fixed | [walk_12_buffer.m](code/walk_12_buffer.m) | [Notebook](../../notebooks/12_spn_dateline.ipynb) |
 
 ## Run the examples
@@ -65,4 +63,4 @@ To export the six figures for the Pacific, Southern Ocean and North Atlantic exa
 matlab -nodisplay -batch "setup_extremetracker; render_matlab_examples([], [14 15 16])"
 ```
 
-The [export function](../render_matlab_examples.m) runs the scripts in separate workspaces. Replace `[]` with a folder path to change the destination. Use `render_matlab_examples()` for the 32 figures with bundled inputs. After [preparing the Tasman Sea files](07_tasman.md), use `render_matlab_examples([],1:17)` for all 37.
+The [export function](../render_matlab_examples.m) runs the scripts in separate workspaces. Replace `[]` with a folder path to change the destination. Use `render_matlab_examples()` for the 25 figures with bundled inputs. After [preparing the Tasman Sea files](07_tasman.md), use `render_matlab_examples([],[1:4 7:17])` for all 30.

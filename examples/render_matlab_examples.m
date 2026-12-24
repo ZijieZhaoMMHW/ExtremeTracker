@@ -3,8 +3,12 @@ function files = render_matlab_examples(folder,topics)
 % Default to bundled cases. Add topic 7 after fetching the Tasman Sea files.
 here = fileparts(mfilename('fullpath'));
 if nargin<1 || isempty(folder), folder = fullfile(here,'output','matlab'); end
-if nargin<2, topics = [1:6 8:17]; end
-validateattributes(topics,{'numeric'},{'vector','integer','>=',1,'<=',17});
+available = [1:4 7:17];
+if nargin<2, topics = available(available~=7); end
+validateattributes(topics,{'numeric'},{'vector','integer'});
+if ~all(ismember(topics,available))
+    error('ExtremeTracker:UnknownTopic','Choose walkthroughs 01-04 or 07-17.');
+end
 if ~isfolder(folder), mkdir(folder); end
 [ok,attr] = fileattrib(folder);
 assert(ok && isscalar(attr) && attr.directory,'Expected one output directory.');

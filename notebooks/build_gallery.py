@@ -14,8 +14,6 @@ topics = [
     ("02_real_3d", "Real three-dimensional data", "400×160×731: occurrence frequency, event statistics, and real event evolution."),
     ("03_regular_4d", "Regular four-dimensional connectivity", "Periodic longitude and depth/time diagonals; exact event membership comparisons."),
     ("04_llc_seams", "Actual LLC90 topology", "Locations, orientation, and exhaustive connectivity checks for 6,910 seams."),
-    ("05_auxiliary_spn", "Event boundaries in SPN", "Compare two boundary rules and check the normalized fields against saved results."),
-    ("06_validation_performance", "Daily ownership and timing", "Account for 61 cell-days removed by the duration filter, then time two 4-D cases."),
     ("07_tasman_sea_spn", "The full Tasman Sea normalization example", "230 days of SST anomaly, both norm_flag modes, five normalized times, and three complete GIF animations."),
     ("08_direct_motion", "Moving surface cells", "Compare six and 26 neighbors with the overlap tracker."),
     ("09_knn_smoothing", "Ocean neighbors", "Contrast angular windows with spherical KNN at high latitudes."),

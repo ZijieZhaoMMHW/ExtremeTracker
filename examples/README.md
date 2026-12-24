@@ -10,8 +10,6 @@ Choose a topic below. Read the MATLAB walkthrough on GitHub or open the executed
 | 02 · 731 days of surface heatwaves | [Walkthrough](matlab/02_surface.md) | [Script](matlab/code/walk_02_surface.m) | [Notebook](../notebooks/02_real_3d.ipynb) | [Source](../notebooks/02_real_3d.jl) |
 | 03 · 4-D longitude crossing | [Walkthrough](matlab/03_lonlat.md) | [Script](matlab/code/walk_03_lonlat.m) | [Notebook](../notebooks/03_regular_4d.ipynb) | [Source](../notebooks/03_regular_4d.jl) |
 | 04 · A single LLC90 seam | [Walkthrough](matlab/04_llc.md) | [Script](matlab/code/walk_04_llc.m) | [Notebook](../notebooks/04_llc_seams.ipynb) | [Source](../notebooks/04_llc_seams.jl) |
-| 05 · Event boundaries in SPN | [Walkthrough](matlab/05_normalization.md) | [Script](matlab/code/walk_05_normalization.m) | [Notebook](../notebooks/05_auxiliary_spn.ipynb) | [Source](../notebooks/05_auxiliary_spn.jl) |
-| 06 · Daily ownership and duration | [Walkthrough](matlab/06_audit.md) | [Script](matlab/code/walk_06_audit.m) | [Notebook](../notebooks/06_validation_performance.ipynb) | [Source](../notebooks/06_validation_performance.jl) |
 | 07 · Tasman Sea SST anomalies | [Walkthrough](matlab/07_tasman.md) | [Script](matlab/code/walk_07_tasman.m) | [Notebook](../notebooks/07_tasman_sea_spn.ipynb) | [Source](../notebooks/07_tasman_sea_spn.jl) |
 | 08 · Motion across 0° | [Walkthrough](matlab/08_motion.md) | [Script](matlab/code/walk_08_motion.m) | [Notebook](../notebooks/08_direct_motion.ipynb) | [Source](../notebooks/08_direct_motion.jl) |
 | 09 · Spherical KNN | [Walkthrough](matlab/09_smoothing.md) | [Script](matlab/code/walk_09_smoothing.m) | [Notebook](../notebooks/09_knn_smoothing.ipynb) | [Source](../notebooks/09_knn_smoothing.jl) |
