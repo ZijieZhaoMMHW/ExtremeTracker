@@ -2,7 +2,7 @@
 
 Average the k nearest ocean centers on a sphere.
 
-[Julia source](julia/knn_smooth.jl) · [MATLAB source](matlab/knn_smooth.m) · [Julia example](../../examples/example_smoothing.jl) · [MATLAB example](../../examples/example_smoothing.m) · [MATLAB walkthrough](../../examples/matlab/09_smoothing.md) · [Julia notebook](../../notebooks/09_knn_smoothing.ipynb) · [Tests](../../test/test_direct.jl)
+[Julia source](julia/knn_smooth.jl) · [MATLAB source](matlab/knn_smooth.m) · [Julia example](../../examples/example_smoothing.jl) · [MATLAB example](../../examples/example_smoothing.m) · [MATLAB walkthrough](../../examples/matlab/07_smoothing.md) · [Julia notebook](../../notebooks/07_knn_smoothing.ipynb) · [Tests](../../test/test_direct.jl)
 
 ## Julia
 
@@ -26,4 +26,4 @@ The search compares every wet target to all wet centers. Reuse the returned tabl
 
 ## Real-data walkthrough
 
-[Coastal smoothing](../../notebooks/13_atlantic_neighbors.ipynb) · Reproduce a saved surface fraction and inspect one coastal neighborhood. [Julia](../../examples/example_atlantic.jl) · [MATLAB walkthrough](../../examples/matlab/13_atlantic.md) · [MATLAB code](../../examples/example_atlantic.m)
+[Coastal smoothing](../../notebooks/11_atlantic_neighbors.ipynb) · Reproduce a saved surface fraction and inspect one coastal neighborhood. [Julia](../../examples/example_atlantic.jl) · [MATLAB walkthrough](../../examples/matlab/11_atlantic.md) · [MATLAB code](../../examples/example_atlantic.m)

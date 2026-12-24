@@ -2,7 +2,7 @@
 
 Compare surface events using a common polar disk and five lifetime stages.
 
-[Julia source](julia/spn.jl) · [MATLAB source](matlab/spn.m) · [Julia example](../../examples/example_tasman_spn.jl) · [MATLAB example](../../examples/example_tasman_spn.m) · [MATLAB walkthrough](../../examples/matlab/07_tasman.md) · [Julia notebook](../../notebooks/07_tasman_sea_spn.ipynb) · [Tests](../../test/test_auxiliary.jl)
+[Julia source](julia/spn.jl) · [MATLAB source](matlab/spn.m) · [Julia example](../../examples/example_tasman_spn.jl) · [MATLAB example](../../examples/example_tasman_spn.m) · [MATLAB walkthrough](../../examples/matlab/05_tasman.md) · [Julia notebook](../../notebooks/05_tasman_sea_spn.ipynb) · [Tests](../../test/test_auxiliary.jl)
 
 ## Julia
 
@@ -22,10 +22,10 @@ The first anomaly slice is the earliest event day. Longitude is unwrapped around
 
 Optional arguments after the flag are radius_factor, res, extrap_method and buffer_km. Defaults are 1, 100, none and 0. A positive buffer extends the interpolation source domain only. A zero-radius event samples its occupied cell. A one-day event repeats its field five times.
 
-The bundled MATLAB spn_reference preserves the upstream linear default. Both public spn front ends default to none. For linear extrapolation Julia invokes MATLAB in batch mode via MATLAB_BIN, optionally with MATLAB_ARCH. See [the full walkthrough](../../docs/tasman_sea_example.md) and [the 0° crossing](../../notebooks/12_spn_dateline.ipynb).
+The bundled MATLAB spn_reference preserves the upstream linear default. Both public spn front ends default to none. For linear extrapolation Julia invokes MATLAB in batch mode via MATLAB_BIN, optionally with MATLAB_ARCH. See [the full walkthrough](../../docs/tasman_sea_example.md) and [the 0° crossing](../../notebooks/10_spn_dateline.ipynb).
 
 [Comparison protocol and results](../../docs/validation_report.md)
 
 ## Real-data walkthrough
 
-[Australian heatwave](../../notebooks/17_australia_era5.ipynb) · Replay 13 days of ERA5 air temperature and sample a moving disk out to 2R. [Julia](../../examples/example_australia.jl) · [MATLAB walkthrough](../../examples/matlab/17_australia.md) · [MATLAB code](../../examples/example_australia.m)
+[Australian heatwave](../../notebooks/15_australia_era5.ipynb) · Replay 13 days of ERA5 air temperature and sample a moving disk out to 2R. [Julia](../../examples/example_australia.jl) · [MATLAB walkthrough](../../examples/matlab/15_australia.md) · [MATLAB code](../../examples/example_australia.m)

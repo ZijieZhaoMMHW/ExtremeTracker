@@ -26,7 +26,7 @@ GC.gc()
 # %% [markdown]
 # ## 3. Track daily patches
 #
-# Keep initial patches of at least four cells and link days when overlap reaches 50% of the smaller patch. This benchmark preserves periodic longitude on a regional crop. For an isolated crop use the inactive margins in example 14. The five-day filter retains **4,277 events**.
+# Keep initial patches of at least four cells and link days when overlap reaches 50% of the smaller patch. This benchmark preserves periodic longitude on a regional crop. For an isolated crop use the inactive margins in example 12. The five-day filter retains **4,277 events**.
 # %%
 tracks, audit = track_mhw_3d(mask,lon,lat,4;return_audit=true)
 @test length(tracks)==4277 && all(iszero,audit[:,3:6])

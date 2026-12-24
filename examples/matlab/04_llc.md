@@ -145,4 +145,4 @@ end
 
 ## What to look for
 
-The four panels give 1, 1, 2 and 2 events. A location on another tile is reachable only through a supplied contact. Example 11 isolates corner contacts and example 16 follows an observed crossing.
+The four panels give 1, 1, 2 and 2 events. A location on another tile is reachable only through a supplied contact. Example 09 isolates corner contacts and example 14 follows an observed crossing.

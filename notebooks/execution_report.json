@@ -28,77 +28,77 @@
     "seconds": 35.92
   },
   {
-    "notebook": "07_tasman_sea_spn.ipynb",
+    "notebook": "05_tasman_sea_spn.ipynb",
     "code_cells": 10,
     "png_outputs": 5,
     "errors": 0,
     "seconds": 201.43
   },
   {
-    "notebook": "08_direct_motion.ipynb",
+    "notebook": "06_direct_motion.ipynb",
     "code_cells": 5,
     "png_outputs": 1,
     "errors": 0,
     "seconds": 49.62
   },
   {
-    "notebook": "09_knn_smoothing.ipynb",
+    "notebook": "07_knn_smoothing.ipynb",
     "code_cells": 5,
     "png_outputs": 1,
     "errors": 0,
     "seconds": 55.87
   },
   {
-    "notebook": "10_archived_events.ipynb",
+    "notebook": "08_archived_events.ipynb",
     "code_cells": 4,
     "png_outputs": 1,
     "errors": 0,
     "seconds": 81.56
   },
   {
-    "notebook": "11_corner_contacts.ipynb",
+    "notebook": "09_corner_contacts.ipynb",
     "code_cells": 4,
     "png_outputs": 1,
     "errors": 0,
     "seconds": 66.76
   },
   {
-    "notebook": "12_spn_dateline.ipynb",
+    "notebook": "10_spn_dateline.ipynb",
     "code_cells": 4,
     "png_outputs": 1,
     "errors": 0,
     "seconds": 54.66
   },
   {
-    "notebook": "13_atlantic_neighbors.ipynb",
+    "notebook": "11_atlantic_neighbors.ipynb",
     "code_cells": 6,
     "png_outputs": 2,
     "errors": 0,
     "seconds": 53.93
   },
   {
-    "notebook": "14_pacific_tracks.ipynb",
+    "notebook": "12_pacific_tracks.ipynb",
     "code_cells": 7,
     "png_outputs": 2,
     "errors": 0,
     "seconds": 91.13
   },
   {
-    "notebook": "15_dateline_tracks.ipynb",
+    "notebook": "13_dateline_tracks.ipynb",
     "code_cells": 8,
     "png_outputs": 2,
     "errors": 0,
     "seconds": 96.28
   },
   {
-    "notebook": "16_llc_tracks.ipynb",
+    "notebook": "14_llc_tracks.ipynb",
     "code_cells": 9,
     "png_outputs": 2,
     "errors": 0,
     "seconds": 73.26
   },
   {
-    "notebook": "17_australia_era5.ipynb",
+    "notebook": "15_australia_era5.ipynb",
     "code_cells": 7,
     "png_outputs": 2,
     "errors": 0,

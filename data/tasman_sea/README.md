@@ -14,4 +14,4 @@ The Tasman Sea event occupies absolute days 12329–12558. With the original 198
 
 `snaps` and `ocean_idx` use a separate 2.5° global grid: longitude 1.25:2.5:358.75 and latitude −88.75:2.5:88.75. They must not be used as a land mask for the 400×160 Tasman Sea data.
 
-Run `python3 examples/fetch_tasman.py` from the repository root to retrieve the verified files, or set `MHW_TASMAN_DATA_DIR` to another directory containing them. See [notebook 07](../../notebooks/07_tasman_sea_spn.ipynb) and [the reproduction guide](../../docs/tasman_sea_example.md).
+Run `python3 examples/fetch_tasman.py` from the repository root to retrieve the verified files, or set `MHW_TASMAN_DATA_DIR` to another directory containing them. See [notebook 05](../../notebooks/05_tasman_sea_spn.ipynb) and [the reproduction guide](../../docs/tasman_sea_example.md).

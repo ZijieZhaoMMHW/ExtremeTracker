@@ -26,4 +26,4 @@ Each track has day, xloc, yloc, ori_day, ori_order, split_num and split_day. Aud
 
 ## Real-data walkthrough
 
-[Eastern tropical Pacific](../../notebooks/14_pacific_tracks.ipynb) · Track the same 61-day field by daily overlap and direct connectivity. [Julia](../../examples/example_pacific.jl) · [MATLAB walkthrough](../../examples/matlab/14_pacific.md) · [MATLAB code](../../examples/example_pacific.m)
+[Eastern tropical Pacific](../../notebooks/12_pacific_tracks.ipynb) · Track the same 61-day field by daily overlap and direct connectivity. [Julia](../../examples/example_pacific.jl) · [MATLAB walkthrough](../../examples/matlab/12_pacific.md) · [MATLAB code](../../examples/example_pacific.m)

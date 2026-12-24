@@ -1,6 +1,6 @@
 [
   {
-    "file": "07_tasman_event.gif",
+    "file": "05_tasman_event.gif",
     "frames": 230,
     "duration_ms": 500,
     "total_seconds": 115.0,
@@ -11,7 +11,7 @@
     "bytes": 329775
   },
   {
-    "file": "07_tasman_norm0.gif",
+    "file": "05_tasman_norm0.gif",
     "frames": 230,
     "duration_ms": 500,
     "total_seconds": 115.0,
@@ -22,7 +22,7 @@
     "bytes": 1017586
   },
   {
-    "file": "07_tasman_norm1.gif",
+    "file": "05_tasman_norm1.gif",
     "frames": 230,
     "duration_ms": 500,
     "total_seconds": 115.0,

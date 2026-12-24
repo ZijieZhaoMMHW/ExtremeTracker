@@ -25,4 +25,4 @@ full = grid.seamEdges;
 edge_only = grid.sharedEdges;
 ```
 
-[Inspect corner contacts](../../notebooks/11_corner_contacts.ipynb) · [Read the test protocol](../../docs/validation_report.md)
+[Inspect corner contacts](../../notebooks/09_corner_contacts.ipynb) · [Read the test protocol](../../docs/validation_report.md)

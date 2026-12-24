@@ -1,13 +1,13 @@
 function files = render_matlab_examples(folder,topics)
 %RENDER_MATLAB_EXAMPLES Run the same sections shown in the MATLAB guides.
-% Default to bundled cases. Add topic 7 after fetching the Tasman Sea files.
+% Default to bundled cases. Add topic 5 after fetching the Tasman Sea files.
 here = fileparts(mfilename('fullpath'));
 if nargin<1 || isempty(folder), folder = fullfile(here,'output','matlab'); end
-available = [1:4 7:17];
-if nargin<2, topics = available(available~=7); end
+available = 1:15;
+if nargin<2, topics = available(available~=5); end
 validateattributes(topics,{'numeric'},{'vector','integer'});
 if ~all(ismember(topics,available))
-    error('ExtremeTracker:UnknownTopic','Choose walkthroughs 01-04 or 07-17.');
+    error('ExtremeTracker:UnknownTopic','Choose a walkthrough number from 01 to 15.');
 end
 if ~isfolder(folder), mkdir(folder); end
 [ok,attr] = fileattrib(folder);

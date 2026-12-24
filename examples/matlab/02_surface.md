@@ -32,7 +32,7 @@ clear a
 
 ## 3. Track daily patches
 
-Keep initial patches of at least four cells and link days when overlap reaches 50% of the smaller patch. This benchmark preserves periodic longitude on a regional crop. For an isolated crop use the inactive margins in example 14. The five-day filter retains **4,277 events**.
+Keep initial patches of at least four cells and link days when overlap reaches 50% of the smaller patch. This benchmark preserves periodic longitude on a regional crop. For an isolated crop use the inactive margins in example 12. The five-day filter retains **4,277 events**.
 
 ```matlab
 [tracks,audit] = mhwtrack(mask,lon,lat,4);

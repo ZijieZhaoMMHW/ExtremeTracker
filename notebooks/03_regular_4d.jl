@@ -84,4 +84,4 @@ println("First mapped event days: ",isempty(mapped) ? Int[] : mapped[1].day)
 # %% [markdown]
 # ## What to look for
 #
-# A and B form one event while C remains separate. Example 15 applies the same boundary rule to real Southern Ocean tracks and checks the result by rotating the grid.
+# A and B form one event while C remains separate. Example 13 applies the same boundary rule to real Southern Ocean tracks and checks the result by rotating the grid.
