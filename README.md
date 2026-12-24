@@ -79,3 +79,4 @@ Each of the [15 examples](examples/README.md) has a [MATLAB walkthrough](example
 ## Provenance and contribution
 
 The MATLAB reference is [MHW_tracking](https://github.com/ZijieZhaoMMHW/MHW_tracking). For upstream temperature-threshold detection see [m_mhw1.0](https://github.com/ZijieZhaoMMHW/m_mhw1.0). See [NOTICE](NOTICE) for attribution and [LICENSE](LICENSE) for GPL-3.0 terms. When reporting differences, include a minimal mask, grid order, versions, arguments and the mismatching event or day. Please run the [validation checks](docs/validation_report.md) with changes to either language.
+
