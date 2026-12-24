@@ -4,11 +4,9 @@
 
 ## Why do 19 tracks and six events cover the same ocean?
 
-[Follow the Pacific example](14_pacific.md) · [Open the MATLAB script](code/walk_14_pacific.m) · [Compare the Julia notebook](../../notebooks/14_pacific_tracks.ipynb)
+In the [eastern tropical Pacific example](14_pacific.md), both methods retain the same **199,070 cell-days**. Daily overlap preserves 19 track identities through splits and mergers. Direct connectivity groups those tracks into six events by following connected paths through space and time.
 
-![Pacific heatwave footprints in May and June 1997. The top row uses daily overlap and the lower row uses connected components.](figures/14_pacific_identities.png)
-
-Look at **9 June** in the middle column. Daily overlap preserves several track identities after patches meet. Following connected paths through space and time puts those patches in one event. Both methods retain the same **199,070 cell-days**. [Trace the 19 tracks into six groups and check the daily cell counts](14_pacific.md).
+[Open the MATLAB script](code/walk_14_pacific.m) · [Compare the Julia notebook](../../notebooks/14_pacific_tracks.ipynb)
 
 ## Real events and observations
 

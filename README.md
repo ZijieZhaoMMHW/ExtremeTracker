@@ -4,8 +4,6 @@ Track marine heatwaves on regular longitude–latitude and tiled LLC ocean grids
 
 [MATLAB walkthroughs](examples/matlab/README.md) · [Julia notebooks](notebooks/README.md) · [Function guide](functions/README.md) · [Validation results](docs/validation_report.md) · [Tasman Sea walkthrough](docs/tasman_sea_example.md) · [JOSS draft](paper.md)
 
-![Geographic snapshots and event-centered views of the 2015–2016 Tasman Sea event](docs/tasman_normalization.png)
-
 ## Start with real tracks
 
 [Five worked cases](docs/field_cases.md) run offline from the included MAT files. The [daily track explorer](notebooks/explorer.html) runs in a browser after cloning. Scrub through dates, switch layers and compare the recovered IDs with native LLC tiles.
@@ -17,10 +15,6 @@ Track marine heatwaves on regular longitude–latitude and tiled LLC ocean grids
 | North Atlantic, March 1995 | Which two native tile cells connect a subsurface event? | [Inspect the LLC seam](examples/matlab/16_llc.md) | [Notebook 16](notebooks/16_llc_tracks.ipynb) |
 | Western North Atlantic, July 2015 | Which wet neighbors enter a coastal average? | [Check the smoothing](examples/matlab/13_atlantic.md) | [Notebook 13](notebooks/13_atlantic_neighbors.ipynb) |
 | Australia, January 2013 | Does peak intensity coincide with the midpoint of a heatwave? | [Normalize ERA5 anomalies](examples/matlab/17_australia.md) | [Notebook 17](notebooks/17_australia_era5.ipynb) |
-
-![The same Pacific surface mask tracked by daily overlap and by direct connectivity](notebooks/figures/14_pacific_identities.png)
-
-The rows use separate color keys. The first method preserves multiple identities through a merger. The second follows continuous paths through space and time. These counts describe the selected window only.
 
 ## Choose an event definition
 
