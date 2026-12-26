@@ -9,6 +9,32 @@ ExtremeTracker is a **MATLAB and Julia** toolbox for tracking marine heatwaves f
 
 The Wiki covers [input data](https://github.com/ZijieZhaoMMHW/ExtremeTracker/wiki/Input-data), [smoothing and normalization](https://github.com/ZijieZhaoMMHW/ExtremeTracker/wiki/Smoothing-and-normalization), and [validation](https://github.com/ZijieZhaoMMHW/ExtremeTracker/wiki/Validation-and-troubleshooting). Each example pairs a MATLAB walkthrough with a Julia notebook.
 
+## Examples
+
+### Surface tracking in the eastern tropical Pacific
+
+Both methods retain exactly the same cells on all 61 days. Daily overlap distinguishes **19 tracks**, while direct space–time connectivity groups them into **6 events**. Each color identifies a track or event within its panel.
+
+![Daily maps for May and June 1997 show several distinct overlap tracks along the equator forming one connected event.](docs/figures/pacific_tracking.gif)
+
+[MATLAB walkthrough](examples/matlab/12_pacific.md) · [Julia notebook](notebooks/12_pacific_tracks.ipynb)
+
+### Spatial normalization of the Tasman Sea heatwave
+
+The black outline follows the same heatwave in both panels. On the right, `spn` centers the map on the event each day and scales distances by a fixed radius of **3,433 km**. Both panels show sea surface temperature anomalies in °C on 31 selected days of the 230-day event.
+
+![The Tasman Sea heatwave moves and expands on a geographic map while its center stays fixed in the normalized view.](docs/figures/tasman_normalization.gif)
+
+[MATLAB walkthrough](examples/matlab/05_tasman.md) · [Julia notebook](notebooks/05_tasman_sea_spn.ipynb)
+
+### Four-dimensional tracking in the Southern Ocean
+
+Two of the three events cross **180° longitude** (dashed line). Joining the grid across this boundary turns five fragments into three events. The map and latitude–depth view show each day's extent in solid colors and the full 19-day footprint in pale colors.
+
+![Southern Ocean events in July and August 1995. The teal event crosses 180° and stays below the surface, while the blue event reaches the surface.](docs/figures/southern_ocean_4d.gif)
+
+[MATLAB walkthrough](examples/matlab/13_dateline.md) · [Julia notebook](notebooks/13_dateline_tracks.ipynb)
+
 ## Run MATLAB
 
 From the repository root, run `setup_extremetracker`. The trackers require Image Processing Toolbox. [MATLAB quick start](https://github.com/ZijieZhaoMMHW/ExtremeTracker/wiki/Getting-started#matlab)
