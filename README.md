@@ -21,9 +21,9 @@ Both methods retain exactly the same cells on all 61 days. Daily overlap disting
 
 ### Spatial normalization of the Tasman Sea heatwave
 
-The black outline follows the same heatwave in both panels. On the right, `spn` centers the map on the event each day and scales distances by a fixed radius of **3,433 km**. Both panels show sea surface temperature anomalies in °C on 31 selected days of the 230-day event.
+Compare 31 days of the 230-day heatwave. Both `spn` views follow the event center with a fixed radius of **3,433 km**. Outside the black outline, **Event only** sets sea surface temperature anomalies to zero, while **With surroundings** retains the local anomalies. Gray marks missing data.
 
-![The Tasman Sea heatwave moves and expands on a geographic map while its center stays fixed in the normalized view.](docs/figures/tasman_normalization.gif)
+![The original Tasman Sea map and two synchronized views of the same heatwave. The center panel isolates the event and the right panel includes the surrounding ocean.](docs/figures/tasman_normalization.gif)
 
 [MATLAB walkthrough](examples/matlab/05_tasman.md) · [Julia notebook](notebooks/05_tasman_sea_spn.ipynb)
 
