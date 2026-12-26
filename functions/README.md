@@ -4,8 +4,8 @@ Run Julia from the activated package with `using MHWTracking`. In MATLAB run `se
 
 | Guide | Julia | MATLAB | Purpose |
 |---|---|---|---|
-| [track_mhw_3d](track_mhw_3d) | [source](track_mhw_3d/julia/track_mhw_3d.jl) | [mhwtrack](track_mhw_3d/matlab/mhwtrack.m) | Track surface events by daily patch overlap. |
-| [track_mhw_3d_connected](track_mhw_3d_connected) | [source](track_mhw_3d_connected/julia/track_mhw_3d_connected.jl) | [track_mhw_3d_connected](track_mhw_3d_connected/matlab/track_mhw_3d_connected.m) | Join touching cells through longitude, latitude and time. |
+| [track_mhw_3d](track_mhw_3d) | [source](track_mhw_3d/julia/track_mhw_3d.jl) | [mhwtrack](track_mhw_3d/matlab/mhwtrack.m) | Daily patch overlap following [Sun et al. (2023)](https://doi.org/10.1016/j.pocean.2022.102947). |
+| [track_mhw_3d_connected](track_mhw_3d_connected) | [source](track_mhw_3d_connected/julia/track_mhw_3d_connected.jl) | [track_mhw_3d_connected](track_mhw_3d_connected/matlab/track_mhw_3d_connected.m) | Space–time connectivity as in the [Ocetrac](https://github.com/ocetrac/ocetrac) workflow described by [Scannell et al. (2024)](https://doi.org/10.1175/JTECH-D-23-0126.1). |
 | [track_mhw_4d_lonlat](track_mhw_4d_lonlat) | [source](track_mhw_4d_lonlat/julia/track_mhw_4d_lonlat.jl) | [track_mhw_4d_lonlat](track_mhw_4d_lonlat/matlab/track_mhw_4d_lonlat.m) | Track connected volumes on a regular longitude × latitude × depth × time grid. |
 | [track_mhw_4d_llc](track_mhw_4d_llc) | [source](track_mhw_4d_llc/julia/track_mhw_4d_llc.jl) | [track_mhw_4d_llc](track_mhw_4d_llc/matlab/track_mhw_4d_llc.m) | Track connected volumes across LLC tiles. |
 | [grid_nearby_index](grid_nearby_index) | [source](grid_nearby_index/julia/grid_nearby_index.jl) | [grid_nearby_index](grid_nearby_index/matlab/grid_nearby_index.m) | Build a rectangular coordinate window around each grid center. |

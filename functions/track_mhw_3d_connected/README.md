@@ -24,6 +24,12 @@ Each track contains day, idx3 and nvoxels. Indices are one-based in the full col
 
 [Comparison protocol and results](../../docs/validation_report.md)
 
+## Method reference
+
+[Scannell et al. (2024)](https://doi.org/10.1175/JTECH-D-23-0126.1) used the Python package [Ocetrac](https://github.com/ocetrac/ocetrac) to identify marine heatwaves through three-dimensional connectivity. ExtremeTracker applies the same idea directly to a daily binary mask. It skips the morphological filtering and minimum area screening used in that study. The 6- and 26-neighbor options are ExtremeTracker settings.
+
+Scannell, H. A., Cai, C., Thompson, L., Whitt, D. B., Gagne, D. J., & Abernathey, R. P. (2024). [Spatiotemporal evolution of marine heatwaves globally](https://doi.org/10.1175/JTECH-D-23-0126.1). *Journal of Atmospheric and Oceanic Technology, 41*(12), 1247–1263.
+
 ## Real-data walkthrough
 
 [Eastern tropical Pacific](../../notebooks/12_pacific_tracks.ipynb) · Track the same 61-day field by daily overlap and direct connectivity. [Julia](../../examples/example_pacific.jl) · [MATLAB walkthrough](../../examples/matlab/12_pacific.md) · [MATLAB code](../../examples/example_pacific.m)

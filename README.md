@@ -4,7 +4,7 @@
 
 ExtremeTracker is a **MATLAB and Julia** toolbox for tracking marine heatwaves from daily binary masks.
 
-- [Surface tracking (3D)](https://github.com/ZijieZhaoMMHW/ExtremeTracker/wiki/Surface-tracking) follows patches through splits and mergers or groups cells connected across space and time.
+- [Surface tracking (3D)](https://github.com/ZijieZhaoMMHW/ExtremeTracker/wiki/Surface-tracking) uses daily patch overlap following [Sun et al. (2023)](https://doi.org/10.1016/j.pocean.2022.102947) or direct space–time connectivity as in the [Ocetrac](https://github.com/ocetrac/ocetrac) workflow described by [Scannell et al. (2024)](https://doi.org/10.1175/JTECH-D-23-0126.1).
 - [Subsurface tracking (4D)](https://github.com/ZijieZhaoMMHW/ExtremeTracker/wiki/Four-dimensional-tracking) traces events through the water column over time on regular longitude–latitude grids and native ECCO LLC grids.
 
 The Wiki covers [input data](https://github.com/ZijieZhaoMMHW/ExtremeTracker/wiki/Input-data), [smoothing and normalization](https://github.com/ZijieZhaoMMHW/ExtremeTracker/wiki/Smoothing-and-normalization), and [validation](https://github.com/ZijieZhaoMMHW/ExtremeTracker/wiki/Validation-and-troubleshooting). Each example pairs a MATLAB walkthrough with a Julia notebook.

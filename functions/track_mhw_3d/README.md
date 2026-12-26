@@ -24,6 +24,12 @@ Each track has day, xloc, yloc, ori_day, ori_order, split_num and split_day. Aud
 
 [Comparison protocol and results](../../docs/validation_report.md)
 
+## Method reference
+
+The daily overlap method builds on [Sun et al. (2023)](https://doi.org/10.1016/j.pocean.2022.102947). ExtremeTracker links patches on consecutive days using the fraction of the smaller patch that they share.
+
+Sun, D., Jing, Z., Li, F., & Wu, L. (2023). [Characterizing global marine heatwaves under a spatio-temporal framework](https://doi.org/10.1016/j.pocean.2022.102947). *Progress in Oceanography, 211*, 102947.
+
 ## Real-data walkthrough
 
 [Eastern tropical Pacific](../../notebooks/12_pacific_tracks.ipynb) · Track the same 61-day field by daily overlap and direct connectivity. [Julia](../../examples/example_pacific.jl) · [MATLAB walkthrough](../../examples/matlab/12_pacific.md) · [MATLAB code](../../examples/example_pacific.m)
