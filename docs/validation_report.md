@@ -1,6 +1,6 @@
 # MATLAB and Julia validation
 
-This report covers the 0.2.0 revision tested with Julia 1.12.3 and MATLAB R2020a on macOS. The [package test log](../validation/reports/pkg.txt) records 2,419 passing assertions. Larger data comparisons run separately from package tests.
+The tests and saved notebooks used a development build labeled `0.2.0` with Julia 1.12.3 and MATLAB R2020a on macOS. ExtremeTracker v0.1.0 is the first public release. It uses the same tracking code and retains the original run labels. The [package test log](../validation/reports/pkg.txt) records 2,419 passing assertions. Larger data comparisons run separately from package tests.
 
 ## Five portable cases
 
