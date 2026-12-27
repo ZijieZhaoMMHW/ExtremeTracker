@@ -10,6 +10,7 @@ direct_reference(root);
 spn_options_reference(root);
 event_reference(root);
 validate_boundaries(root);
+validate_overlap_llc(root,fullfile(root,'test','fixtures','overlap_llc.mat'));
 real_spn_reference(root);
 if full_data
     real_reference(root,4,'positive');

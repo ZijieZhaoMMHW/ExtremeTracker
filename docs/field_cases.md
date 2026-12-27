@@ -1,4 +1,4 @@
-# Five real-data walkthroughs
+# Seven real-data walkthroughs
 
 Start with a question about the algorithm. Each case includes a processed input, MATLAB and Julia scripts, an executed notebook and a check against MATLAB. All five inputs together occupy about 520 KiB. See [input fields and provenance](../data/cases/README.md) and [validation](validation_report.md).
 
@@ -90,7 +90,25 @@ The [upstream atmospheric example](https://github.com/ZijieZhaoMMHW/MHW_tracking
 
 **Try it.** Compare stages two and three. With 13 daily observations, the five stages land exactly on days 1, 4, 7, 10 and 13. Other track lengths can require temporal interpolation.
 
+## 6. Why does one connected event have two overlap tracks?
+
+[MATLAB walkthrough](../examples/matlab/16_dateline_overlap.md) · [Julia notebook](../notebooks/16_dateline_overlap.ipynb) · [Short MATLAB script](../examples/example_4d_overlap.m) · [Short Julia script](../examples/example_4d_overlap.jl)
+
+Revisit the Southern Ocean mask from Example 13. Compare one connected event of 8,804 voxel-days with its two overlap tracks of 5,766 and 3,038 voxel-days. Both start on 22 July with fewer than 125 voxels. Lower the daily minimum to one to see how they meet at depth on 28 July, then restore the default and compare identities.
+
+![A section along 60.75°S and the daily sizes of two overlap tracks](../notebooks/figures/16_dateline_depth.png)
+
+## 7. How much of a track lies across an LLC seam?
+
+[MATLAB walkthrough](../examples/matlab/17_llc_overlap.md) · [Julia notebook](../notebooks/17_llc_overlap.ipynb) · [Short MATLAB script](../examples/example_4d_overlap_llc.m) · [Short Julia script](../examples/example_4d_overlap_llc.jl)
+
+Use the same 25 days as Example 14 and keep the original LLC grid. The largest connected event contains three overlap tracks. On 13 March two of them occupy the layer centered at 814.47 m. Four cells lie across the seam on tile 11. Disable the seam table and compare every occupied index. Across the whole excerpt that change increases the track count from seven to eight with the daily minimum set to one.
+
+![The layer centered at 814.47 m on 13 March, grouped by connectivity and overlap](../notebooks/figures/17_llc_maps.png)
+
 ## Run the examples
+
+The two overlap comparisons reuse the original excerpts and need no extra data. Run `julia --project=. examples/example_4d_overlap.jl` and `julia --project=. examples/example_4d_overlap_llc.jl` for the summaries. In MATLAB run `setup_extremetracker` followed by `render_matlab_examples([],[16 17])` to export all four figures.
 
 Run Julia from the repository root after installing the [package dependencies](../README.md#run-julia). Each function returns its intermediate results for inspection. The Julia scripts print checks when launched directly. The notebooks supply figures.
 

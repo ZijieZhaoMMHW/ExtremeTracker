@@ -8,11 +8,11 @@ In the [eastern tropical Pacific example](12_pacific.md), both methods retain th
 
 [Open the MATLAB script](code/walk_12_pacific.m) · [Compare the Julia notebook](../../notebooks/12_pacific_tracks.ipynb)
 
-## Walkthroughs 01–15
+## Walkthroughs 01–17
 
 Each MATLAB section corresponds to one Julia code cell. Both versions use the same English explanations, inputs, figure sequence and checks. Start with a data file or a small constructed mask, call the functions directly and plot the results. The diagrams use the same colors and panel order. Fonts, tick marks, local timings and floating-point residuals can differ.
 
-All 15 examples are readable on GitHub. The repository includes everything needed for 14 of them. Only **05** requires a [separate data download](05_tasman.md). Examples 02 and 05 also support optional checks against [large reference files](../../docs/validation_report.md).
+All 17 examples are readable on GitHub. The repository includes everything needed for 16 of them. Only **05** requires a [separate data download](05_tasman.md). Examples 02 and 05 also support optional checks against [large reference files](../../docs/validation_report.md).
 
 | MATLAB walkthrough | What to try | MATLAB code | Julia |
 |---|---|---|---|
@@ -31,6 +31,8 @@ All 15 examples are readable on GitHub. The repository includes everything neede
 | [13 · Southern Ocean date line](13_dateline.md) | Rotate the grid and compare all 9,937 occupied cells | [walk_13_dateline.m](code/walk_13_dateline.m) | [Notebook](../../notebooks/13_dateline_tracks.ipynb) |
 | [14 · Subsurface North Atlantic](14_llc.md) | Find a track that crosses tiles 3 and 11 | [walk_14_llc.m](code/walk_14_llc.m) | [Notebook](../../notebooks/14_llc_tracks.ipynb) |
 | [15 · Australian heatwave](15_australia.md) | Locate the peak in a 13-day ERA5 record | [walk_15_australia.m](code/walk_15_australia.m) | [Notebook](../../notebooks/15_australia_era5.ipynb) |
+| [16 · Southern Ocean overlap](16_dateline_overlap.md) | Separate two tracks inside one connected event | [walk_16_dateline_overlap.m](code/walk_16_dateline_overlap.m) | [Notebook](../../notebooks/16_dateline_overlap.ipynb) |
+| [17 · North Atlantic LLC overlap](17_llc_overlap.md) | Follow a track across a seam and repeat with the tiles disconnected | [walk_17_llc_overlap.m](code/walk_17_llc_overlap.m) | [Notebook](../../notebooks/17_llc_overlap.ipynb) |
 
 ## Run the examples
 
@@ -51,4 +53,4 @@ To export the six figures for the Pacific, Southern Ocean and North Atlantic exa
 matlab -nodisplay -batch "setup_extremetracker; render_matlab_examples([], [12 13 14])"
 ```
 
-The [export function](../render_matlab_examples.m) runs the scripts in separate workspaces. Replace `[]` with a folder path to change the destination. Use `render_matlab_examples()` for the 25 figures with bundled inputs. After [preparing the Tasman Sea files](05_tasman.md), use `render_matlab_examples([],1:15)` for all 30.
+The [export function](../render_matlab_examples.m) runs the scripts in separate workspaces. Replace `[]` with a folder path to change the destination. Use `render_matlab_examples()` for the 29 figures with bundled inputs. After [preparing the Tasman Sea files](05_tasman.md), use `render_matlab_examples([],1:17)` for all 34.

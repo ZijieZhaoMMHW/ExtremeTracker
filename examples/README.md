@@ -1,6 +1,6 @@
 # Examples in MATLAB and Julia
 
-[MATLAB walkthroughs](matlab/README.md) · [Julia notebooks and gallery](../notebooks/README.md) · [Five real-data cases](../docs/field_cases.md)
+[MATLAB walkthroughs](matlab/README.md) · [Julia notebooks and gallery](../notebooks/README.md) · [Seven real-data walkthroughs](../docs/field_cases.md)
 
 Choose a topic below. Read the MATLAB walkthrough on GitHub or open the executed Julia notebook. The same steps, explanations and figures appear in both. The code columns link to the MATLAB sections and Julia cells displayed in each guide.
 
@@ -21,6 +21,12 @@ Choose a topic below. Read the MATLAB walkthrough on GitHub or open the executed
 | 13 · Southern Ocean date line | [Walkthrough](matlab/13_dateline.md) | [Script](matlab/code/walk_13_dateline.m) | [Notebook](../notebooks/13_dateline_tracks.ipynb) | [Source](../notebooks/13_dateline_tracks.jl) |
 | 14 · Subsurface North Atlantic | [Walkthrough](matlab/14_llc.md) | [Script](matlab/code/walk_14_llc.m) | [Notebook](../notebooks/14_llc_tracks.ipynb) | [Source](../notebooks/14_llc_tracks.jl) |
 | 15 · Australian heatwave | [Walkthrough](matlab/15_australia.md) | [Script](matlab/code/walk_15_australia.m) | [Notebook](../notebooks/15_australia_era5.ipynb) | [Source](../notebooks/15_australia_era5.jl) |
+| 16 · Southern Ocean overlap | [Walkthrough](matlab/16_dateline_overlap.md) | [Script](matlab/code/walk_16_dateline_overlap.m) | [Notebook](../notebooks/16_dateline_overlap.ipynb) | [Source](../notebooks/16_dateline_overlap.jl) |
+| 17 · North Atlantic LLC overlap | [Walkthrough](matlab/17_llc_overlap.md) | [Script](matlab/code/walk_17_llc_overlap.m) | [Notebook](../notebooks/17_llc_overlap.ipynb) | [Source](../notebooks/17_llc_overlap.jl) |
+
+For a tracking-only comparison using the same Southern Ocean input as Example 13, see [daily 3-D overlap](../functions/track_mhw_4d_overlap/README.md) and the supplementary [MATLAB](example_4d_overlap.m) and [Julia](example_4d_overlap.jl) scripts.
+
+For the North Atlantic mask in Example 14, compare [daily overlap on native LLC tiles](../functions/track_mhw_4d_overlap_llc/README.md) with and without the seam table. The [MATLAB](example_4d_overlap_llc.m) and [Julia](example_4d_overlap_llc.jl) scripts identify the track that crosses tiles 3 and 11 and show the effect of the daily size threshold.
 
 ## Run a walkthrough
 
