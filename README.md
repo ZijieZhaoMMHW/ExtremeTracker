@@ -27,15 +27,25 @@ Compare 31 days of the 230-day heatwave. Both `spn` views follow the event cente
 
 [MATLAB walkthrough](examples/matlab/05_tasman.md) · [Julia notebook](notebooks/05_tasman_sea_spn.ipynb)
 
-### Four-dimensional tracking in the Southern Ocean
+### Four-dimensional tracking in ECCOv4r4
 
-Two of the three events cross **180° longitude** (dashed line). Joining the grid across this boundary turns five fragments into three events. The map and latitude–depth view show each day's extent in solid colors and the full 19-day footprint in pale colors.
+Each animation shows the same cells under two tracking rules. Direct connectivity groups them into one event on the left. Daily volume overlap follows separate tracks on the right. Both examples use a daily minimum of one voxel to keep all cells.
 
-![Southern Ocean events in July and August 1995. The teal event crosses 180° and stays below the surface, while the blue event reaches the surface.](docs/figures/southern_ocean_4d.gif)
+#### Southern Ocean · Regular grid
 
-[MATLAB walkthrough](examples/matlab/13_dateline.md) · [Julia notebook](notebooks/13_dateline_tracks.ipynb)
+Follow **two tracks** across the date line (dashed). On 28 July, the orange track lies entirely beneath the teal one. Only the depth view reveals both.
 
-Watch the same event under **direct connectivity and daily volume overlap** in two 3D animations. The [Southern Ocean](https://github.com/ZijieZhaoMMHW/ExtremeTracker/wiki/Four-dimensional-tracking#southern-ocean-overlap) event contains two tracks at different depths. In the [North Atlantic](https://github.com/ZijieZhaoMMHW/ExtremeTracker/wiki/Four-dimensional-tracking#north-atlantic-overlap), one of three tracks crosses an LLC tile boundary.
+![A single blue Southern Ocean event on the left corresponds to two tracks that meet near 95 m depth on the right.](notebooks/animations/16_dateline_overlap.gif)
+
+[MATLAB walkthrough](examples/matlab/16_dateline_overlap.md) · [Julia notebook](notebooks/16_dateline_overlap.ipynb) · [Wiki](https://github.com/ZijieZhaoMMHW/ExtremeTracker/wiki/Four-dimensional-tracking#southern-ocean-overlap)
+
+#### North Atlantic · Native LLC grid
+
+Follow **three tracks** at depth. From 7 to 17 March, the orange track spans tiles 3 and 11 across the dashed boundary at 38°W.
+
+![One connected North Atlantic event on the left and three overlap tracks on the right, with the orange track crossing an LLC tile boundary.](notebooks/animations/17_llc_overlap.gif)
+
+[MATLAB walkthrough](examples/matlab/17_llc_overlap.md) · [Julia notebook](notebooks/17_llc_overlap.ipynb) · [Wiki](https://github.com/ZijieZhaoMMHW/ExtremeTracker/wiki/Four-dimensional-tracking#north-atlantic-overlap)
 
 ## Run MATLAB
 
