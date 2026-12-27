@@ -1,11 +1,11 @@
 # ExtremeTracker
 
-## [Read the Wiki](https://github.com/ZijieZhaoMMHW/ExtremeTracker/wiki) · [Get started](https://github.com/ZijieZhaoMMHW/ExtremeTracker/wiki/Getting-started) · [Explore 15 examples](https://github.com/ZijieZhaoMMHW/ExtremeTracker/wiki/Examples)
+## [Read the Wiki](https://github.com/ZijieZhaoMMHW/ExtremeTracker/wiki) · [Get started](https://github.com/ZijieZhaoMMHW/ExtremeTracker/wiki/Getting-started) · [Explore 17 examples](https://github.com/ZijieZhaoMMHW/ExtremeTracker/wiki/Examples)
 
 ExtremeTracker is a **MATLAB and Julia** toolbox for tracking marine heatwaves from daily binary masks.
 
 - [Surface tracking (3D)](https://github.com/ZijieZhaoMMHW/ExtremeTracker/wiki/Surface-tracking) uses daily patch overlap following [Sun et al. (2023)](https://doi.org/10.1016/j.pocean.2022.102947) or direct space–time connectivity as in the [Ocetrac](https://github.com/ocetrac/ocetrac) workflow described by [Scannell et al. (2024)](https://doi.org/10.1175/JTECH-D-23-0126.1).
-- [Subsurface tracking (4D)](https://github.com/ZijieZhaoMMHW/ExtremeTracker/wiki/Four-dimensional-tracking) traces events through the water column over time on regular longitude–latitude grids and native ECCO LLC grids.
+- [Subsurface tracking (4D)](https://github.com/ZijieZhaoMMHW/ExtremeTracker/wiki/Four-dimensional-tracking) supports direct connectivity and daily volume overlap on [regular grids](functions/track_mhw_4d_overlap) and [native ECCO LLC grids](functions/track_mhw_4d_overlap_llc). The overlap method follows [Sun et al. (2023)](https://doi.org/10.1038/s41561-023-01325-w).
 
 The Wiki covers [input data](https://github.com/ZijieZhaoMMHW/ExtremeTracker/wiki/Input-data), [smoothing and normalization](https://github.com/ZijieZhaoMMHW/ExtremeTracker/wiki/Smoothing-and-normalization), and [validation](https://github.com/ZijieZhaoMMHW/ExtremeTracker/wiki/Validation-and-troubleshooting). Each example pairs a MATLAB walkthrough with a Julia notebook.
 
@@ -34,6 +34,8 @@ Two of the three events cross **180° longitude** (dashed line). Joining the gri
 ![Southern Ocean events in July and August 1995. The teal event crosses 180° and stays below the surface, while the blue event reaches the surface.](docs/figures/southern_ocean_4d.gif)
 
 [MATLAB walkthrough](examples/matlab/13_dateline.md) · [Julia notebook](notebooks/13_dateline_tracks.ipynb)
+
+Compare **daily volume overlap** on the same [Southern Ocean mask](https://github.com/ZijieZhaoMMHW/ExtremeTracker/wiki/Four-dimensional-tracking#southern-ocean-overlap) and on the [native North Atlantic LLC grid](https://github.com/ZijieZhaoMMHW/ExtremeTracker/wiki/Four-dimensional-tracking#north-atlantic-overlap). Both examples include the data and step-by-step code in both languages.
 
 ## Run MATLAB
 

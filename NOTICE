@@ -18,6 +18,12 @@ with validation and singleton-axis handling updated. Direct 3-D connectivity
 extends the periodic daily helper into time. Spherical KNN is a separate
 addition. These changes are part of the 23 December 2026 revision.
 
+The two daily 4-D overlap implementations follow the tracking stage of
+Sun et al. (2023), https://doi.org/10.1038/s41561-023-01325-w.
+Reference scripts and comparison details are documented in
+functions/track_mhw_4d_overlap/README.md. The periodic and native LLC
+extensions are specific to ExtremeTracker. Neither tracker smooths its input.
+
 The supplied LLC90 seams and the separate spherical vertex table are from
 LLC_vertex_20261202. The compact NetCDF event excerpts retain occupied cell
 indices and archive metadata only. The Tasman inputs retain their original

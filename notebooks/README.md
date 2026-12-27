@@ -1,10 +1,10 @@
 # Interactive examples
 
-For the same 15 topics in MATLAB, see the [illustrated walkthroughs](../examples/matlab/README.md). Each code cell has a corresponding MATLAB section. Both versions share the same explanations and show figures in the same order.
+For the same 17 topics in MATLAB, see the [illustrated walkthroughs](../examples/matlab/README.md). Each code cell has a corresponding MATLAB section. Both versions share the same explanations and show figures in the same order.
 
-Browse the [local HTML gallery](gallery.html) after cloning, or select any notebook below on GitHub. Each notebook contains its own inputs or links to the required data. The [execution report](execution_report.json) covers 95 code cells and 30 figure outputs. Each figure is also available in [PNG and PDF](figures). The [animation check](animation_qa.json) records 230 frames at 500 ms per frame for each Tasman GIF.
+Browse the [local HTML gallery](gallery.html) after cloning, or select any notebook below on GitHub. Each notebook contains its own inputs or links to the required data. The [execution report](execution_report.json) covers 109 code cells and 34 figure outputs. Each figure is also available in [PNG and PDF](figures). The [animation check](animation_qa.json) records 230 frames at 500 ms per frame for each Tasman GIF.
 
-Start with the [five real-data walkthroughs](../docs/field_cases.md) below. Open the [offline track explorer](explorer.html) locally to step through days in notebooks 12–14.
+Start with the [seven real-data walkthroughs](../docs/field_cases.md) below. Open the [offline track explorer](explorer.html) locally to step through days in notebooks 12–14.
 
 | Julia notebook | Question | Required inputs | MATLAB |
 |---|---|---|---|
@@ -23,6 +23,8 @@ Start with the [five real-data walkthroughs](../docs/field_cases.md) below. Open
 | [13 · Southern Ocean date line](13_dateline_tracks.ipynb) | Recover three events and rotate the grid to check longitude wrapping. | [Included data](../data/cases) | [Guide 13](../examples/matlab/13_dateline.md) |
 | [14 · Subsurface North Atlantic](14_llc_tracks.ipynb) | Recover four native LLC events and trace a contact between tiles 3 and 11. | [Included data](../data/cases) | [Guide 14](../examples/matlab/14_llc.md) |
 | [15 · Australian heatwave](15_australia_era5.ipynb) | Replay 13 days of ERA5 air temperature and sample a moving disk out to 2R. | [Included data](../data/cases) | [Guide 15](../examples/matlab/15_australia.md) |
+| [16 · Southern Ocean overlap](16_dateline_overlap.ipynb) | Separate two tracks inside one connected event. | [Included data](../data/cases) | [Guide 16](../examples/matlab/16_dateline_overlap.md) |
+| [17 · North Atlantic LLC overlap](17_llc_overlap.ipynb) | Follow a track across a seam and repeat with the tiles disconnected. | [Included data](../data/cases) | [Guide 17](../examples/matlab/17_llc_overlap.md) |
 
 ## Figure settings
 
@@ -45,6 +47,6 @@ The full-data MATLAB checks in 02 and 05 run when their large reference files ar
 
 ## Keep the two versions in sync
 
-Edit the English text and Julia cells in the numbered `.jl` file. Edit the matching `%%` sections in [the MATLAB scripts](../examples/matlab/code). Keep each step title and output filename identical. Rebuild and execute the notebooks as above, then run `python3 notebooks/build_walkthroughs.py` to regenerate the MATLAB pages. To refresh MATLAB images, run `setup_extremetracker` and `render_matlab_examples('examples/matlab/figures',1:15)` from the root with the Tasman files available.
+Edit the English text and Julia cells in the numbered `.jl` file. Edit the matching `%%` sections in [the MATLAB scripts](../examples/matlab/code). Keep each step title and output filename identical. Rebuild and execute the notebooks as above, then run `python3 notebooks/build_walkthroughs.py` to regenerate the MATLAB pages. To refresh MATLAB images, run `setup_extremetracker` and `render_matlab_examples('examples/matlab/figures',1:17)` from the root with the Tasman files available.
 
 Run `python3 notebooks/build_walkthroughs.py --check` to compare the published pages and notebooks with their sources and check the figure links. This check does not rerun the calculations.

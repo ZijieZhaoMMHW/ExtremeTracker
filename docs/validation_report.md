@@ -1,6 +1,6 @@
 # MATLAB and Julia validation
 
-The tests and saved notebooks used a development build labeled `0.2.0` with Julia 1.12.3 and MATLAB R2020a on macOS. ExtremeTracker v0.1.0 is the first public release. It uses the same tracking code and retains the original run labels. The [package test log](../validation/reports/pkg.txt) records 2,419 passing assertions. Larger data comparisons run separately from package tests.
+The [original package test log](../validation/reports/pkg.txt) records 2,419 passing assertions from a development build labeled `0.2.0`. ExtremeTracker v0.1.0 was the first public release. The subsequent daily volume overlap additions on `main` were checked with Julia 1.12.3 and MATLAB R2020a on macOS. The extended Julia suite passed 3,141 assertions. Larger data comparisons run separately from package tests.
 
 ## Five portable cases
 
@@ -32,6 +32,8 @@ All three use a five-day minimum. Direct methods join contiguous paths. The over
 
 ## Boundary tests
 
+The following table describes direct space–time connectivity. See [native LLC daily overlap](#native-llc-daily-overlap) for the overlap criteria.
+
 | Grid | Positive cases | Negative cases | Additional control |
 |---|---:|---:|---|
 | Regular 4-D | 27 | 98 | Latitude endpoints remain separate |
@@ -40,6 +42,37 @@ All three use a five-day minimum. Direct methods join contiguous paths. The over
 The [MATLAB validation log](../validation/reports/boundaries.txt) records each completed offset. The regular test exhausts all 125 combinations of latitude, depth and time offsets from −2 to +2 at the longitude seam. The LLC test checks every [horizontal pair](../data/llc_grid/README.md) against the independent spherical-vertex list. Each pair is evaluated at nine adjacent depth and time offsets and at four signed two-step gaps. Sixteen batches isolate each pair from all other active pairs within and across tiles. For each batch, both [MATLAB](../validation/matlab/validate_boundaries.m) and [Julia](../validation/validate_seams.jl) check every active index and its component against the analytic partition. Julia also checks MATLAB's recorded component counts.
 
 The [archived event replay](../notebooks/08_archived_events.ipynb) preserves the full horizontal grid. Regular event 1154 spans days 33–38 and depth indices 40–43. LLC event 18 spans days 1–12 and depth indices 6–8. Both programs reconstructed all [210 and 429 voxels](../validation/reports/events.txt), including their daily groupings. These small extracts test reconstruction of existing tracks. They cannot establish whole-archive detection accuracy. To rebuild them, run [extract_events.py](../validation/extract_events.py) with the regular and LLC sparse NetCDF archives as positional arguments. It requires Python, NumPy, SciPy and netCDF4.
+
+## Regular-grid daily overlap
+
+[Example 16](../notebooks/16_dateline_overlap.ipynb) and its [MATLAB walkthrough](../examples/matlab/16_dateline_overlap.md) compare the same 9,937 voxel-days under both tracking rules. The [regular overlap tests](../test/test_overlap_4d.jl) compare full memberships with the [reference tracking stages](../functions/track_mhw_4d_overlap/README.md#validation-and-provenance) at daily thresholds of one and 125. Repositioning the longitude seam leaves the memberships unchanged. With a five-day duration threshold, direct connectivity gives three events and daily overlap gives four tracks at the one-voxel minimum.
+
+## Native LLC daily overlap
+
+[Example 17](../notebooks/17_llc_overlap.ipynb) and its [MATLAB walkthrough](../examples/matlab/17_llc_overlap.md) trace the crossing at native cell centers.
+
+The [native daily tracker](../functions/track_mhw_4d_overlap_llc) uses the same 6,910 horizontal contacts and 16 isolated batches as the direct tracker. Temporal continuity requires overlap at an identical native voxel. Both languages check the expected partition. Julia then compares the track ID of every input voxel with the [MATLAB reference](../test/fixtures/overlap_llc.mat), including the day and position within each track.
+
+| Test | Coverage | Expected result |
+|---|---:|---|
+| Two voxels at 13 signed depth and time offsets | 89,830 | 20,730 pairs join on the same day. The other 69,100 stay separate. |
+| A → A+B → B | 20,730 | One continuous three-day track per seam pair and allowed depth offset |
+| Fragment repair | 20,730 | Both contact types join at equal depth. Only the 2,314 shared edges permit a depth step. |
+| Temporary merger on tiles 3 and 11 | 7 days | Both parents retain their identities. Each owns four voxels on day 4. |
+| Rotated tiles across 180° | 48 seeded masks | Identical per-voxel IDs and five daily diagnostic columns, including 28 splits and 25 mergers |
+
+With a minimum daily size of one and a minimum duration of five days, the 12-day archive yields one 429-record track with seams and two tracks of 89 and 340 records without them. The 25-day [North Atlantic excerpt](../data/cases/README.md) yields seven tracks with seams and eight without. Both retain all 3,057 records. The default size filter of 125 leaves one 2,131-record track in this excerpt. The [Julia regression tests](../test/test_overlap_llc.jl) compare ordered days, indices, daily counts and diagnostics with MATLAB for each setting. These are selected events, so the counts describe the examples only.
+
+Run the [MATLAB seam checks](../validation/matlab/validate_overlap_llc.m) and [Julia checks](../validation/validate_overlap_llc.jl) from the project root. The Julia suite reads the bundled references. The optional rotated-grid comparison runs in the other direction, with Julia writing a temporary MAT file and MATLAB reading it. See the [recorded run](../validation/reports/overlap_llc.txt).
+
+```sh
+matlab -nodisplay -batch "setup_extremetracker; validate_overlap_llc"
+julia --project=. test/runtests.jl
+julia --project=. validation/overlap_rotated.jl
+matlab -nodisplay -batch "setup_extremetracker; validate_overlap_rotated"
+```
+
+To regenerate the compact MATLAB reference, run `validate_overlap_llc(pwd,fullfile(pwd,'test','fixtures','overlap_llc.mat'))` after setup and repeat the Julia suite.
 
 ## Smoothing and normalization
 

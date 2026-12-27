@@ -1,0 +1,29 @@
+MATLAB R2020a (-nodisplay)
+Daily 4-D overlap and Southern Ocean reference memberships passed.
+With seams: 7 tracks. Without seams: 8 tracks.
+Tiles 3 and 11: 1050 records on days 3 to 21.
+Default size filter: 1 track, 2131 records.
+Exact native labels and all five daily columns matched in 48 rotated-grid cases.
+dz=-1 dt=-1 verified 6910 pairs, join=0
+dz=+0 dt=-1 verified 6910 pairs, join=0
+dz=+1 dt=-1 verified 6910 pairs, join=0
+dz=-1 dt=+0 verified 6910 pairs, join=1
+dz=+0 dt=+0 verified 6910 pairs, join=1
+dz=+1 dt=+0 verified 6910 pairs, join=1
+dz=-1 dt=+1 verified 6910 pairs, join=0
+dz=+0 dt=+1 verified 6910 pairs, join=0
+dz=+1 dt=+1 verified 6910 pairs, join=0
+dz=+2 dt=+0 verified 6910 pairs, join=0
+dz=-2 dt=+0 verified 6910 pairs, join=0
+dz=+0 dt=+2 verified 6910 pairs, join=0
+dz=+0 dt=-2 verified 6910 pairs, join=0
+Verified 89830 pair cases, 20730 crossings over three days and 20730 repair contacts.
+Archive: 429 records over 12 days. With seams 1 track, without seams 2 tracks (89 and 340).
+Native field, all sizes: 7 tracks, 3057 records. Default: 1 track(s), 2131 records. No seams: 8 tracks.
+
+Julia 1.12.3
+48 synthetic rotated-grid cases, splits 28 merges 25
+With seams: 7 tracks. Without seams: 8 tracks.
+Tiles 3 and 11: 1050 records on days 3 to 21.
+Default size filter: 1 track, 2131 records.
+LLC daily overlap: 89,830 two-voxel cases, 20,730 three-day crossings and 20,730 repair checks.

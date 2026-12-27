@@ -19,6 +19,8 @@ topics = [
     ('13_dateline_tracks', 'Southern Ocean date line', 'Recover three events and rotate the grid to check longitude wrapping.'),
     ('14_llc_tracks', 'Subsurface North Atlantic', 'Recover four native LLC events and trace a contact between tiles 3 and 11.'),
     ('15_australia_era5', 'Australian heatwave', 'Replay 13 days of ERA5 air temperature and sample a moving disk out to 2R.'),
+    ("16_dateline_overlap", "Southern Ocean overlap", "Separate two tracks inside one connected event."),
+    ("17_llc_overlap", "North Atlantic LLC overlap", "Follow a track across a seam and repeat with the tiles disconnected."),
 ]
 cards = []
 for stem, title, description in topics:
