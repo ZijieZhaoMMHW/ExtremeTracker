@@ -124,3 +124,11 @@ println("All four reference memberships match.")
 # ## What to look for
 #
 # Both methods retain all 9,937 voxel-days when the daily minimum is one. Within the largest event, the two overlap tracks preserve separate identities through contact. With the default daily minimum the small initial objects disappear and the tracker returns one 8,764-voxel-day track. The size filter can change the history of a large event. These results apply to the selected records in this window.
+#
+# ## Watch the event in three dimensions
+#
+# Follow the largest connected event from 22 July to 4 August. On 28 July the two tracks touch near 95 m. That day all 372 orange voxels lie beneath teal cells. The top view alone hides the entire orange track. The dashed line marks 180°.
+#
+# ![One blue Southern Ocean event separates into teal and orange histories at different depths.](animations/16_dateline_overlap.gif)
+#
+# Both panels show the same occupied cells each day. Blue marks one connected event. Colors on the right follow individual overlap tracks. The top plane shows the shallowest occupied cell in each column.

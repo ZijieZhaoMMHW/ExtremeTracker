@@ -35,7 +35,7 @@ Two of the three events cross **180° longitude** (dashed line). Joining the gri
 
 [MATLAB walkthrough](examples/matlab/13_dateline.md) · [Julia notebook](notebooks/13_dateline_tracks.ipynb)
 
-Compare **daily volume overlap** on the same [Southern Ocean mask](https://github.com/ZijieZhaoMMHW/ExtremeTracker/wiki/Four-dimensional-tracking#southern-ocean-overlap) and on the [native North Atlantic LLC grid](https://github.com/ZijieZhaoMMHW/ExtremeTracker/wiki/Four-dimensional-tracking#north-atlantic-overlap). Both examples include the data and step-by-step code in both languages.
+Watch the same event under **direct connectivity and daily volume overlap** in two 3D animations. The [Southern Ocean](https://github.com/ZijieZhaoMMHW/ExtremeTracker/wiki/Four-dimensional-tracking#southern-ocean-overlap) event contains two tracks at different depths. In the [North Atlantic](https://github.com/ZijieZhaoMMHW/ExtremeTracker/wiki/Four-dimensional-tracking#north-atlantic-overlap), one of three tracks crosses an LLC tile boundary.
 
 ## Run MATLAB
 

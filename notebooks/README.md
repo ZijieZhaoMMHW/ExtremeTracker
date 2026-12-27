@@ -26,6 +26,20 @@ Start with the [seven real-data walkthroughs](../docs/field_cases.md) below. Ope
 | [16 · Southern Ocean overlap](16_dateline_overlap.ipynb) | Separate two tracks inside one connected event. | [Included data](../data/cases) | [Guide 16](../examples/matlab/16_dateline_overlap.md) |
 | [17 · North Atlantic LLC overlap](17_llc_overlap.ipynb) | Follow a track across a seam and repeat with the tiles disconnected. | [Included data](../data/cases) | [Guide 17](../examples/matlab/17_llc_overlap.md) |
 
+## Three-dimensional comparisons
+
+Follow the largest connected event in the [Southern Ocean](animations/16_dateline_overlap.gif) and the [North Atlantic](animations/17_llc_overlap.gif). The animations show each occupied day of that event at 600 ms per frame. Each block marks a cell center. The top plane projects the shallowest occupied cell in each column. The projection can hide a second track at depth.
+
+The GIFs ship with both walkthroughs. To regenerate them from the repository root, instantiate the Julia package and install Pillow in your Python environment.
+
+```sh
+julia --project=. -e 'using Pkg; Pkg.instantiate()'
+python3 -m pip install "Pillow>=10.1"
+python3 notebooks/build_volume_animations.py
+```
+
+The [Julia script](volume_frames.jl) runs both methods on the full bundled masks, checks complete voxel membership, and extracts the largest event. The [renderer](build_volume_animations.py) uses the saved coordinates without spatial interpolation. It checks every decoded frame against its source and updates the [animation checks](animation_qa.json).
+
 ## Figure settings
 
 [The shared Makie theme](plot_style.jl) controls label sizes, frame widths, inward ticks and panel spacing. The maps label longitude and latitude in degrees on the outer axes. Coordinates on a normalized disk are relative to the radius defined in that example. For a larger view, open a PNG from the gallery or use its PDF link.

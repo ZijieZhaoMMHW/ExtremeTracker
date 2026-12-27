@@ -31,5 +31,27 @@
       370
     ],
     "bytes": 4853295
+  },
+  {
+    "file": "16_dateline_overlap.gif",
+    "frames": 14,
+    "duration_ms": 600,
+    "total_seconds": 8.4,
+    "size": [
+      1600,
+      878
+    ],
+    "bytes": 1542557
+  },
+  {
+    "file": "17_llc_overlap.gif",
+    "frames": 22,
+    "duration_ms": 600,
+    "total_seconds": 13.2,
+    "size": [
+      1600,
+      878
+    ],
+    "bytes": 2001689
   }
 ]

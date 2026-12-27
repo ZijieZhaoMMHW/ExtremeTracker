@@ -128,3 +128,11 @@ emit_figure(fig,"17_llc_history")
 # ## What to look for
 #
 # The orange track spans 4–22 March and occupies both tiles from 7 to 17 March. Its 1,050 voxel-days include 1,020 on tile 3 and 30 on tile 11. Disabling the seam also changes how neighboring voxels are assigned during mergers. The results describe these selected records only. The tracking input contains no information about events omitted from the excerpt.
+#
+# ## Watch the event in three dimensions
+#
+# Follow the largest connected event from 2 to 23 March. Watch the orange track cross the dashed boundary at 38°W from 7 to 17 March. On 13 March the purple track occupies six columns at depth. Only three are visible in purple from above.
+#
+# ![Three North Atlantic histories share one connected event, with the orange track extending onto tile 11.](animations/17_llc_overlap.gif)
+#
+# Both panels show the same occupied cells each day. Blue marks one connected event. Colors on the right follow individual overlap tracks. The top plane shows the shallowest occupied cell in each column.

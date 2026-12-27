@@ -38,6 +38,7 @@ def prepare_outputs(notebook):
 def export_html(notebook, path):
     html, _ = HTMLExporter(template_name="lab").from_notebook_node(notebook)
     html = html.replace('href="animations/', 'href="../animations/')
+    html = html.replace('src="animations/', 'src="../animations/')
     path.write_text(html)
 
 
