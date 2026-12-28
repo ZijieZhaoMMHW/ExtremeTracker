@@ -9,6 +9,14 @@ ExtremeTracker is a **MATLAB and Julia** toolbox for tracking marine heatwaves f
 
 The Wiki covers [input data](https://github.com/ZijieZhaoMMHW/ExtremeTracker/wiki/Input-data), [smoothing and normalization](https://github.com/ZijieZhaoMMHW/ExtremeTracker/wiki/Smoothing-and-normalization), and [validation](https://github.com/ZijieZhaoMMHW/ExtremeTracker/wiki/Validation-and-troubleshooting). Each example pairs a MATLAB walkthrough with a Julia notebook.
 
+## Citation
+
+We are preparing a paper describing ExtremeTracker. In the meantime, please cite the software version you used.
+
+> Zhao, Z., & ExtremeTracker contributors. (2026). *ExtremeTracker* (Version 0.1.0) [Computer software]. [GitHub](https://github.com/ZijieZhaoMMHW/ExtremeTracker/releases/tag/v0.1.0).
+
+Select **Cite this repository** in the GitHub sidebar to copy the [citation](CITATION.cff) in APA or BibTeX format. If you used a development version, include the commit hash.
+
 ## Examples
 
 ### Surface tracking in the eastern tropical Pacific

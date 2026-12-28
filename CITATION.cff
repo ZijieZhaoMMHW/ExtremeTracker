@@ -1,0 +1,13 @@
+cff-version: "1.2.0"
+type: software
+title: "ExtremeTracker"
+message: "Please cite the version of ExtremeTracker you used. For a development version, include the Git commit hash."
+authors:
+  - family-names: "Zhao"
+    given-names: "Zijie"
+  - name: "ExtremeTracker contributors"
+version: "0.1.0"
+date-released: "2026-12-26"
+repository-code: "https://github.com/ZijieZhaoMMHW/ExtremeTracker"
+url: "https://github.com/ZijieZhaoMMHW/ExtremeTracker/releases/tag/v0.1.0"
+abstract: "ExtremeTracker is a MATLAB and Julia toolbox for tracking surface and subsurface marine heatwaves from daily binary masks."
